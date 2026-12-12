@@ -6,7 +6,7 @@ import { usePageMeta } from "../hooks/usePageMeta";
 export const Contact: React.FC = () => {
   usePageMeta(
     "Contact MADIO | Furniture, Architectural Plasters & Doors",
-    "Get in touch with MADIO — reach our Furniture, MAP Finishes, or Doors & Windows teams."
+    "Get in touch with MADIO — reach our Furniture, Madio Architectural Plasters, or Doors & Windows teams."
   );
 
   const [searchParams] = useSearchParams();
@@ -30,7 +30,7 @@ export const Contact: React.FC = () => {
     if (productParam) initialMessage += `, Product Code: ${productParam}`;
     initialMessage += ".\n\n";
   } else if (sourceParam === "map") {
-    initialMessage = "Enquiry regarding MAP Finishes";
+    initialMessage = "Enquiry regarding Madio Architectural Plasters";
     if (collectionParam) initialMessage += ` (Collection: ${collectionParam})`;
     initialMessage += ".\n\n";
   } else if (sourceParam === "doors-windows") {
@@ -322,7 +322,7 @@ export const Contact: React.FC = () => {
                   >
                     <option value="General">General Inquiry</option>
                     <option value="Furniture">Madio Furniture</option>
-                    <option value="MAP Finishes">MAP (Premium Architectural Plasters)</option>
+                    <option value="MAP Finishes">Madio Architectural Plasters (MAP)</option>
                     <option value="Doors & Windows">Madio Doors and Windows</option>
                   </select>
                 </div>

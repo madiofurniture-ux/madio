@@ -19,7 +19,7 @@ export const MadioFooter: React.FC = () => {
             />
           </Link>
           <p className="text-[10px] tracking-[0.2em] uppercase font-sans text-[#C5A059] font-medium">
-            Madio Furniture | MAP | Madio Doors and Windows
+            Madio Furniture | Madio Architectural Plasters | Madio Doors and Windows
           </p>
           <p className="text-xs text-[#C4B9A8] font-light leading-relaxed max-w-xs mt-2">
             A design-led house of brands developing premium furniture, architectural finishes, and building products.
@@ -39,7 +39,7 @@ export const MadioFooter: React.FC = () => {
             </li>
             <li>
               <Link to="/map" className="hover:text-white transition-colors duration-300">
-                MAP — Premium Architectural Plasters
+                Madio Architectural Plasters (MAP)
               </Link>
             </li>
             <li>

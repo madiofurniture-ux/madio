@@ -18,7 +18,7 @@ export const Products: React.FC = () => {
   usePageMeta(
     activeCollection
       ? `${activeCollection.name} | MAP Collections`
-      : "MAP Collections | Premium Architectural Plasters & Decorative Surfaces",
+      : "MAP Collections | Madio Architectural Plasters",
     activeCollection?.description ??
       "Explore MAP's collections of premium decorative surfaces, Venetian plasters, and microcement systems."
   );

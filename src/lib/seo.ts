@@ -56,7 +56,7 @@ export const organizationJsonLd = {
   "@type": ["Organization", "LocalBusiness"],
   "@id": `${SITE_URL}/#organization`,
   name: SITE_NAME,
-  alternateName: ["MADIO", "Madio Furniture", "MAP Architectural Plasters", "Madio Doors and Windows"],
+  alternateName: ["MADIO", "Madio Furniture", "Madio Architectural Plasters", "MAP", "Madio Doors and Windows"],
   url: SITE_URL,
   logo: `${SITE_URL}/android-chrome-512x512.png`,
   image: `${SITE_URL}${DEFAULT_OG_IMAGE_PATH}`,
@@ -73,7 +73,7 @@ export const organizationJsonLd = {
   areaServed: "IN",
   department: [
     { "@type": "Organization", name: "Madio Furniture", url: `${SITE_URL}/` },
-    { "@type": "Organization", name: "MAP Architectural Plasters", url: `${SITE_URL}/map` },
+    { "@type": "Organization", name: "Madio Architectural Plasters", url: `${SITE_URL}/map` },
     { "@type": "Organization", name: "Madio Doors and Windows", url: `${SITE_URL}/doors-windows` },
   ],
 };

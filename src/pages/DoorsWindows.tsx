@@ -11,7 +11,6 @@ import {
   dwPerformanceHighlights,
   dwMinInterlock,
   dwMaxHeight,
-  dwAsset,
   dwRenderAsset,
   DW_WARRANTY,
 } from "../data/doorsWindows";
@@ -29,9 +28,11 @@ import {
 import { ConsultBand, DataTable, RenderFeature } from "../components/dw/DWUI";
 import { DW_RENDER_NOTE, dwFeatureRenders } from "../data/dwRenders";
 import { responsiveImg } from "../lib/image";
+import dwLogoOfficial from "../assets/brand/madio-doors-windows-logo-gold.webp";
 
 const DW_ACCENT = "#C5A059";
-const dwLogo = dwAsset("dw-logo");
+// Official logo from the "MADIO Brand Logos (Official)" folder (see assets/brand/README.md).
+const dwLogo: string | undefined = dwLogoOfficial;
 const heroRender = dwRenderAsset("facade-villa");
 
 // Why MADIO D&W — reworded from the source catalogue PDF to remove
@@ -182,7 +183,7 @@ export const DoorsWindows: React.FC = () => {
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-12 text-center text-white flex flex-col items-center">
         {dwLogo ? (
-          <img src={dwLogo} alt="Madio Doors & Windows" width={900} height={268} className="w-52 md:w-72 h-auto mb-6 animate-fade-in" />
+          <img src={dwLogo} alt="Madio Doors & Windows" width={1200} height={320} className="w-52 md:w-72 h-auto mb-6 animate-fade-in" />
         ) : (
           <span className="text-[10px] tracking-[0.3em] uppercase font-sans text-[#EBE8E2] mb-8">{DW_POSITIONING.eyebrow}</span>
         )}
