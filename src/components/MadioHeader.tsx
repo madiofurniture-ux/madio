@@ -75,8 +75,9 @@ export const MadioHeader: React.FC = () => {
             />
           </Link>
 
-          {/* Desktop nav — standard way to choose vertical on every page */}
-          <nav className="hidden md:flex items-center gap-x-6 lg:gap-x-10 flex-1 justify-center">
+          {/* Desktop nav — shown from xl up, where all four full division names fit
+              on one line; narrower screens use the Site Navigation drawer. */}
+          <nav className="hidden xl:flex items-center gap-x-10 flex-1 justify-center">
             {navLinks.map((link) =>
               subLinksFor[link.path] ? (
                 <div key={link.path} className="relative group py-2 -my-2">
