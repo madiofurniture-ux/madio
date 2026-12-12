@@ -6,7 +6,7 @@ import { usePageMeta } from "../hooks/usePageMeta";
 export const MadioContact: React.FC = () => {
   usePageMeta(
     "Contact MADIO | Furniture, Architectural Plasters & Doors",
-    "Get in touch with MADIO — reach our Furniture, MAP Finishes, or Doors & Windows teams."
+    "Get in touch with MADIO — reach our Furniture, Madio Architectural Plasters, or Doors & Windows teams."
   );
 
   return (
@@ -95,7 +95,7 @@ export const MadioContact: React.FC = () => {
           <div className="space-y-4">
             {[
               { path: "/",              label: "Madio Furniture",          accent: "#C5A059", sub: "Design-led furniture" },
-              { path: "/map/quote",     label: "MAP Finishes",             accent: "#C5A059", sub: "Architectural plaster systems" },
+              { path: "/map/quote",     label: "Madio Architectural Plasters", accent: "#C5A059", sub: "Architectural plaster systems" },
               { path: "/doors-windows", label: "Madio Doors and Windows",    accent: "#C5A059", sub: "Fenestration systems" },
             ].map((v) => (
               <Link

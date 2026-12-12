@@ -23,7 +23,7 @@ export const MadioHeader: React.FC = () => {
 
   const navLinks = [
     { path: "/",              label: "Madio Furniture" },
-    { path: "/map",           label: "MAP" },
+    { path: "/map",           label: "Madio Architectural Plasters" },
     { path: "/doors-windows", label: "Madio Doors and Windows" },
     { path: "/contact?source=general",       label: "Contact" },
   ];
@@ -75,8 +75,9 @@ export const MadioHeader: React.FC = () => {
             />
           </Link>
 
-          {/* Desktop nav — standard way to choose vertical on every page */}
-          <nav className="hidden md:flex items-center gap-x-6 lg:gap-x-10 flex-1 justify-center">
+          {/* Desktop nav — shown from xl up, where all four full division names fit
+              on one line; narrower screens use the Site Navigation drawer. */}
+          <nav className="hidden xl:flex items-center gap-x-10 flex-1 justify-center">
             {navLinks.map((link) =>
               subLinksFor[link.path] ? (
                 <div key={link.path} className="relative group py-2 -my-2">
@@ -186,7 +187,7 @@ export const MadioHeader: React.FC = () => {
         </div>
         <div className="p-10 border-t border-white/10 bg-white/5 shrink-0">
           <p className="text-[10px] tracking-[0.2em] uppercase text-[#C5A059] font-sans mb-2">
-            Madio Furniture | MAP | Madio Doors and Windows
+            Madio Furniture | Madio Architectural Plasters | Madio Doors and Windows
           </p>
           <p className="text-xs text-white/50 font-light mt-3">Kondapur, Hyderabad, India</p>
           <p className="text-xs text-white/50 font-light mt-1">info@madio.in</p>
@@ -241,9 +242,9 @@ export const MadioHeader: React.FC = () => {
               ))}
             </nav>
 
-            {/* MAP Finishes — deep links into the MAP vertical */}
+            {/* Madio Architectural Plasters — deep links into the MAP vertical */}
             <span className="text-[10px] tracking-[0.25em] uppercase text-[#C5A059] font-sans font-semibold block mb-6">
-              MAP Finishes
+              Madio Architectural Plasters
             </span>
             <nav className="flex flex-col space-y-4">
               {mapSubLinks.map((sub) => (

@@ -24,7 +24,7 @@ const ssrDir = path.join(root, "dist-ssr");
 const SITE_URL = "https://www.madio.in";
 const DEFAULT_OG_IMAGE_PATH = "/og-default.jpg";
 const DEFAULT_DESCRIPTION =
-  "Madio Gruppo, Hyderabad: design-led furniture, MAP architectural plasters and microcement, and slim aluminium doors and windows for homes, villas and hospitality projects across India.";
+  "Madio Gruppo, Hyderabad: design-led furniture, Madio Architectural Plasters (MAP) and microcement, and slim aluminium doors and windows for homes, villas and hospitality projects across India.";
 
 const escapeHtml = (s: string): string =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

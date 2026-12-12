@@ -1,11 +1,12 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Sparkles, ChevronDown, MapPin, Phone, Clock, MessageCircle, Navigation } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, MapPin, Phone, Clock, MessageCircle, Navigation } from "lucide-react";
 import { furnitureCategories, getProductsByCategory } from "../data/furniture";
 import type { FurnitureCategoryMeta } from "../data/furniture";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { responsiveImg } from "../lib/image";
 import heroImg from "../assets/furniture/home-hero.jpeg";
+import furnitureLogo from "../assets/brand/madio-furniture-logo-cream.webp";
 
 const VERTICALS = [
   {
@@ -24,7 +25,7 @@ const VERTICALS = [
   },
   {
     key: "map",
-    title: "MAP — Premium Architectural Plasters",
+    title: "Madio Architectural Plasters (MAP)",
     desc: "Microcements, Venetian plasters and metallic finishes, formulated and applied in-house.",
     href: "/map",
     current: false,
@@ -155,12 +156,13 @@ export const FurnitureLanding: React.FC = () => {
 
       {/* Hero Content */}
       <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-12 text-center text-white flex flex-col items-center">
-        <div className="flex items-center space-x-2 border border-[#C5A059]/60 px-4 py-1.5 mb-8 animate-fade-in">
-          <Sparkles size={12} className="text-[#C5A059]" />
-          <span className="text-[10px] tracking-[0.3em] uppercase font-sans text-[#EBE8E2]">
-            Furniture Brand
-          </span>
-        </div>
+        <img
+          src={furnitureLogo}
+          alt="Madio Furniture"
+          width={790}
+          height={194}
+          className="w-56 md:w-80 h-auto mb-8 animate-fade-in"
+        />
 
         <h1 className="text-4xl md:text-7xl lg:text-8xl font-serif font-light tracking-wide leading-[1.1] mb-6 animate-fade-in-up">
           Design-led <br />
@@ -195,7 +197,7 @@ export const FurnitureLanding: React.FC = () => {
     </section>
 
     {/* ================================================================
-        VERTICAL SWITCHER — Madio Furniture, Madio Doors and Windows, MAP
+        VERTICAL SWITCHER — Madio Furniture, Madio Doors and Windows, Madio Architectural Plasters
         ================================================================ */}
     <section className="border-t border-[#EBE8E2] bg-white py-16 md:py-20 px-6 md:px-12">
       <div className="max-w-7xl mx-auto">
@@ -299,7 +301,7 @@ export const FurnitureLanding: React.FC = () => {
           </h2>
           <p className="mt-4 max-w-md text-sm text-[#6B6B6B] font-light leading-relaxed">
             Every finish, system and fitting across Madio Furniture, Madio Doors
-            and Windows, and MAP is on display. Walk in for a private design
+            and Windows, and Madio Architectural Plasters is on display. Walk in for a private design
             consultation, or book a slot in advance.
           </p>
 

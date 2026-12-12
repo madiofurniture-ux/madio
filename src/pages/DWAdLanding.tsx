@@ -23,7 +23,6 @@ import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle, ChevronDown, Download, Mail, MessageCircle, Phone, Send } from "lucide-react";
 import {
   DW_WARRANTY,
-  dwAsset,
   dwHardwarePro,
   dwMaxHeight,
   dwMinInterlock,
@@ -47,13 +46,15 @@ import {
 } from "../data/dwArchitect";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { Eyebrow, Hatch } from "../components/dw/DWUI";
+import dwLogoOfficial from "../assets/brand/madio-doors-windows-logo-gold.webp";
 
 const PHONE_DISPLAY = "+91 99486 01899";
 const PHONE_TEL = "tel:+919948601899";
 const LEAD_SOURCE = "doors-windows-ads-landing";
 const WA_TEXT = "Hello Madio Doors and Windows, I saw your page and would like a quote for windows and doors.";
 
-const dwLogo = dwAsset("dw-logo");
+// Official logo from the "MADIO Brand Logos (Official)" folder (see assets/brand/README.md).
+const dwLogo: string | undefined = dwLogoOfficial;
 const warrantyLabel = DW_WARRANTY.replace(" Years", "-year");
 const openingTypesPdf = dwResources.find((r) => r.id === "configuration-diagrams" && r.file);
 
@@ -416,7 +417,7 @@ export const DWAdLanding: React.FC = () => {
       <header className="sticky top-0 z-40 bg-[#121212]/95 backdrop-blur border-b border-white/10">
         <div className="max-w-7xl mx-auto px-5 md:px-12 h-16 flex items-center justify-between gap-6">
           {dwLogo ? (
-            <img src={dwLogo} alt="Madio Doors & Windows" width={900} height={268} className="h-9 md:h-10 w-auto" />
+            <img src={dwLogo} alt="Madio Doors & Windows" width={1200} height={320} className="h-9 md:h-10 w-auto" />
           ) : (
             <span className="text-[11px] tracking-[0.3em] uppercase font-sans text-white">Madio Doors & Windows</span>
           )}

@@ -6,8 +6,8 @@ import { usePageMeta } from "../hooks/usePageMeta";
 
 export const About: React.FC = () => {
   usePageMeta(
-    "About MAP | Premium Architectural Plasters & Decorative Surfaces",
-    "Learn about MAP — India's premium decorative surfaces and architectural finishes brand."
+    "About Madio Architectural Plasters (MAP) | Decorative Plasters & Surfaces",
+    "Learn about Madio Architectural Plasters (MAP) — India's premium decorative surfaces and architectural finishes brand."
   );
 
   return (
@@ -24,7 +24,7 @@ export const About: React.FC = () => {
             To Create <span className="italic font-normal text-[#C5A059]">Architectural Surfaces</span>.
           </h1>
           <p className="text-base md:text-lg text-[#6B6B6B] font-light leading-relaxed">
-            MAP (Premium Architectural Plasters) is an elite decorative surfaces brand. We do not sell paint buckets. We curate and supply high-performance plaster systems, microcements, and mineral washes designed to serve as organic extensions of architectural structures.
+            Madio Architectural Plasters (MAP) is an elite decorative surfaces brand. We do not sell paint buckets. We curate and supply high-performance plaster systems, microcements, and mineral washes designed to serve as organic extensions of architectural structures.
           </p>
         </div>
 

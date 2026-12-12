@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Sparkles, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { collectionsData } from "../data/collections";
 import heroImg from "../assets/products/cimento/8.jpg";
 import editorialMain from "../assets/products/exterior-stucco/2.jpeg";
@@ -9,11 +9,12 @@ import galleryImg1 from "../assets/products/cimento/3.jpg";
 import galleryImg2 from "../assets/products/marbre/3.jpg";
 import galleryImg3 from "../assets/products/exterior-stucco/3.jpeg";
 import { usePageMeta } from "../hooks/usePageMeta";
+import mapLogo from "../assets/brand/map-logo-white.webp";
 
 export const Home: React.FC = () => {
   usePageMeta(
-    "MAP | Premium Architectural Plasters & Decorative Surfaces",
-    "MAP offers premium decorative surfaces, Venetian plasters, microcement systems, and luxury architectural finishes across India."
+    "Madio Architectural Plasters (MAP) | Decorative Plasters & Surfaces",
+    "Madio Architectural Plasters (MAP) offers premium decorative surfaces, Venetian plasters, microcement systems, and luxury architectural finishes across India."
   );
 
   // Select 3 highlight collections for home page
@@ -37,12 +38,13 @@ export const Home: React.FC = () => {
 
         {/* Hero Content */}
         <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-12 text-center text-white flex flex-col items-center">
-          <div className="flex items-center space-x-2 border border-[#C5A059]/60 px-4 py-1.5 mb-8 animate-fade-in">
-            <Sparkles size={12} className="text-[#C5A059]" />
-            <span className="text-[10px] tracking-[0.3em] uppercase font-sans text-[#EBE8E2]">
-              Architectural Surfaces Brand
-            </span>
-          </div>
+          <img
+            src={mapLogo}
+            alt="Madio Architectural Plasters (MAP)"
+            width={1400}
+            height={416}
+            className="w-56 md:w-80 h-auto mb-8 animate-fade-in"
+          />
 
           <h1 className="text-4xl md:text-7xl lg:text-8xl font-serif font-light tracking-wide leading-[1.1] mb-6 animate-fade-in-up">
             Sculpting Space <br />
