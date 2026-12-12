@@ -46,6 +46,7 @@ import {
 } from "../data/dwArchitect";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { Eyebrow, Hatch } from "../components/dw/DWUI";
+import dwLogoOfficial from "../assets/brand/madio-doors-windows-logo-gold.webp";
 
 const PHONE_DISPLAY = "+91 99486 01899";
 const PHONE_TEL = "tel:+919948601899";
