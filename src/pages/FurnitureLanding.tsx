@@ -10,6 +10,7 @@ import { FaqSection } from "../components/FaqSection";
 import { ScrollCue } from "../components/ScrollCue";
 import { responsiveImg } from "../lib/image";
 import heroImg from "../assets/furniture/home-hero.jpeg";
+import experienceImg from "../assets/products/marbre/3.jpg";
 import furnitureLogo from "../assets/brand/madio-furniture-logo-cream.webp";
 
 const VERTICALS = [
@@ -363,10 +364,8 @@ export const FurnitureLanding: React.FC = () => {
 
         <div className="relative min-h-[360px] md:min-h-[480px] bg-[#C4B9A8] overflow-hidden">
           <img
-            src="/og-default.jpg"
-            alt="Leather sofa, armchair and side tables in a living room setting"
-            width={1200}
-            height={630}
+            src={experienceImg}
+            alt="Marbre Venetian plaster finish by Madio Architectural Plasters"
             loading="lazy"
             decoding="async"
             className="absolute inset-0 w-full h-full object-cover"
