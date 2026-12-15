@@ -7,7 +7,7 @@
 // The one place the site's main address is set. Canonical links, the
 // sitemap, robots.txt, llms.txt and structured data all read it, so moving
 // the site to another domain is a one-line change here.
-export const SITE_URL = "https://www.madio.in";
+export const SITE_URL = "https://madio.io";
 export const SITE_NAME = "Madio Gruppo";
 
 // Default share image for pages that don't set their own: a real showroom

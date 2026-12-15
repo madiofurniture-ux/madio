@@ -28,7 +28,7 @@ const distDir = path.join(root, "dist");
 const ssrDir = path.join(root, "dist-ssr");
 
 // Set from the SSR bundle in main(); see SITE_URL in src/lib/seo.ts.
-let SITE_URL = "https://www.madio.in";
+let SITE_URL = "https://madio.io";
 const DEFAULT_OG_IMAGE_PATH = "/og-default.jpg";
 const DEFAULT_DESCRIPTION =
   "Madio Gruppo, Hyderabad: design-led furniture, Madio Architectural Plasters (MAP) and microcement, and slim aluminium doors and windows for homes, villas and hospitality projects across India.";
