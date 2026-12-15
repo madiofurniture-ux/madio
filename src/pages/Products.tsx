@@ -36,7 +36,7 @@ function collectionMeta(c: Collection) {
     name: p.name,
     value: c.specs[p.key],
   }));
-  if (hasValue(c.shadesCount)) props.push({ "@type": "PropertyValue", name: "Shades", value: c.shadesCount });
+  if (hasValue(c.shadesCount)) props.push({ "@type": "PropertyValue", name: "Range", value: c.shadesCount });
   return {
     image: c.image,
     jsonLd: [
@@ -86,7 +86,7 @@ export const Products: React.FC = () => {
       ? `${activeCollection.name} ${activeCollection.tagline}, Hyderabad | Madio Architectural Plasters`
       : "MAP Collections: Microcement, Venetian Plaster & Facade Finishes | Hyderabad",
     activeCollection
-      ? `${activeCollection.name} by Madio Architectural Plasters: ${activeCollection.tagline.toLowerCase()}${hasValue(activeCollection.shadesCount) ? ` in ${activeCollection.shadesCount}` : ""}. Specs, coverage, shades and samples at the Kondapur, Hyderabad Experience Center.`
+      ? `${activeCollection.name} by Madio Architectural Plasters: ${activeCollection.tagline.toLowerCase()}${hasValue(activeCollection.shadesCount) ? `, ${activeCollection.shadesCount}` : ""}. Specs, coverage, shades and samples at the Kondapur, Hyderabad Experience Center.`
       : `All ${collectionsData.length} MAP finishes in one place: ${collectionsData.map((c) => c.name).join(", ")}. Specs, shades and samples in Hyderabad.`,
     activeCollection ? collectionMeta(activeCollection) : listMeta
   );

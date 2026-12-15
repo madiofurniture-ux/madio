@@ -104,7 +104,9 @@ export function collectionFaqs(c: CollectionFaqSource): Faq[] {
   if (filled(s.voc)) {
     out.push({ q: `What is the VOC rating of ${c.name}?`, a: `${c.name} has a VOC rating of: ${s.voc}.` });
   }
-  if (filled(c.shadesCount)) {
+  // Only when the value really is a shade count ("27 shades"); some
+  // collections list finishes or products here instead.
+  if (filled(c.shadesCount) && /\bshades?\b/i.test(c.shadesCount)) {
     out.push({
       q: `How many shades does ${c.name} come in?`,
       a: `${c.name} comes in ${c.shadesCount}${filled(c.shadePrefix) ? ` (${c.shadePrefix})` : ""}. The full set is in the MAP color library.`,
