@@ -9,7 +9,7 @@ import {
 import type { FurnitureProduct } from "../data/furniture";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { responsiveImg, cld } from "../lib/image";
-import { breadcrumbJsonLd } from "../lib/seo";
+import { absoluteUrl, breadcrumbJsonLd } from "../lib/seo";
 
 const FURNITURE_ACCENT = "#C5A059";
 
@@ -114,8 +114,10 @@ export const FurnitureCategoryPage: React.FC = () => {
       : undefined;
 
   usePageMeta(
-    previewMeta ? `${previewMeta.name} | Madio Furniture` : "Madio Furniture",
-    previewMeta?.description ?? "Madio Furniture — design-led furniture for residential and hospitality interiors.",
+    previewMeta ? `${previewMeta.name} in Hyderabad | Madio Furniture` : "Madio Furniture",
+    previewMeta
+      ? `${previewMeta.description ? previewMeta.description.replace(/\.$/, "") + ". " : ""}See ${previewMeta.name.toLowerCase()} from Madio Furniture at the Experience Center in Kondapur, Hyderabad, open daily 10 AM to 8 PM, or enquire online.`
+      : "Madio Furniture — design-led furniture for residential and hospitality interiors.",
     previewMeta
       ? {
           image: cld(getProductsByCategory(previewMeta.id).find((p) => p.images.length > 0)?.images[0], 1200),
@@ -124,6 +126,19 @@ export const FurnitureCategoryPage: React.FC = () => {
               { name: "Madio Furniture", path: "/" },
               { name: previewMeta.name, path: `/furniture/${previewMeta.id}` },
             ]),
+            {
+              "@context": "https://schema.org",
+              "@type": "ItemList",
+              name: `${previewMeta.name} by Madio Furniture`,
+              itemListElement: getProductsByCategory(previewMeta.id)
+                .filter((p) => p.images.length > 0)
+                .map((p, i) => ({
+                  "@type": "ListItem",
+                  position: i + 1,
+                  name: p.name,
+                  url: absoluteUrl(`/furniture/${previewMeta.id}/${p.id}`),
+                })),
+            },
           ],
         }
       : undefined

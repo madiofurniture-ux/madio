@@ -178,7 +178,7 @@ export const Home: React.FC = () => {
                 </div>
                 <div className="px-8 pb-8 pt-0">
                   <Link
-                    to={`/products?collection=${col.id}`}
+                    to={`/map/products/${col.id}`}
                     className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.2em] font-sans text-[#121212] hover:text-[#C5A059] transition-colors font-medium border-b border-[#121212] hover:border-[#C5A059] pb-1"
                   >
                     <span>View Specifications</span>

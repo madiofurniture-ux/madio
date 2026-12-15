@@ -1,42 +1,111 @@
 import React, { useEffect } from "react";
-import { useSearchParams, Link } from "react-router-dom";
+import { useSearchParams, useParams, Link, Navigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Settings } from "lucide-react";
-import { collectionsData } from "../data/collections";
+import { collectionsData, type Collection } from "../data/collections";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { absoluteUrl, breadcrumbJsonLd, faqJsonLd } from "../lib/seo";
+import { collectionFaqs } from "../data/faqs";
+import { FaqSection } from "../components/FaqSection";
 
 const hasValue = (v: string) => v.trim() !== "" && v.trim().toLowerCase() !== "todo";
 
-export const Products: React.FC = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const activeCollectionId = searchParams.get("collection");
+const MAP_BASE = "/map";
+export const collectionPath = (id: string) => `${MAP_BASE}/products/${id}`;
 
-  // If a collection is selected, find its data
-  const activeCollection = collectionsData.find(
-    (c) => c.id === activeCollectionId
-  );
+const SPEC_PROPS: { key: keyof Collection["specs"]; name: string }[] = [
+  { key: "application", name: "Application" },
+  { key: "thickness", name: "Application thickness" },
+  { key: "substrate", name: "Compatible substrate" },
+  { key: "coverage", name: "Average coverage" },
+  { key: "voc", name: "VOC rating" },
+  { key: "packageSizes", name: "Package sizes" },
+  { key: "recommendedTools", name: "Recommended tools" },
+];
+
+const crumbsBase = [
+  { name: "Madio Architectural Plasters", path: MAP_BASE },
+  { name: "Collections", path: `${MAP_BASE}/products` },
+];
+
+// Search and AI answer engines read each finish as its own page: one URL,
+// its own title, the specs as Product properties, and its FAQs.
+function collectionMeta(c: Collection) {
+  const path = collectionPath(c.id);
+  const props = SPEC_PROPS.filter((p) => hasValue(c.specs[p.key])).map((p) => ({
+    "@type": "PropertyValue",
+    name: p.name,
+    value: c.specs[p.key],
+  }));
+  if (hasValue(c.shadesCount)) props.push({ "@type": "PropertyValue", name: "Shades", value: c.shadesCount });
+  return {
+    image: c.image,
+    jsonLd: [
+      breadcrumbJsonLd([...crumbsBase, { name: c.name, path }]),
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: `${c.name} ${c.tagline}`,
+        url: absoluteUrl(path),
+        image: absoluteUrl(c.image),
+        description: c.description,
+        category: "Decorative wall and floor finishes",
+        brand: { "@type": "Brand", name: "Madio Architectural Plasters" },
+        ...(props.length ? { additionalProperty: props } : {}),
+      },
+      faqJsonLd(collectionFaqs(c)),
+    ],
+  };
+}
+
+const listMeta = {
+  jsonLd: [
+    breadcrumbJsonLd(crumbsBase),
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "MAP collections",
+      itemListElement: collectionsData.map((c, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: `${c.name} (${c.tagline})`,
+        url: absoluteUrl(collectionPath(c.id)),
+      })),
+    },
+  ],
+};
+
+export const Products: React.FC = () => {
+  const { collectionId } = useParams<{ collectionId?: string }>();
+  const [searchParams] = useSearchParams();
+  const legacyId = searchParams.get("collection");
+
+  const activeCollection = collectionsData.find((c) => c.id === collectionId);
 
   usePageMeta(
     activeCollection
-      ? `${activeCollection.name} | MAP Collections`
-      : "MAP Collections | Madio Architectural Plasters",
-    activeCollection?.description ??
-      "Explore MAP's collections of premium decorative surfaces, Venetian plasters, and microcement systems."
+      ? `${activeCollection.name} ${activeCollection.tagline}, Hyderabad | Madio Architectural Plasters`
+      : "MAP Collections: Microcement, Venetian Plaster & Facade Finishes | Hyderabad",
+    activeCollection
+      ? `${activeCollection.name} by Madio Architectural Plasters: ${activeCollection.tagline.toLowerCase()}${hasValue(activeCollection.shadesCount) ? ` in ${activeCollection.shadesCount}` : ""}. Specs, coverage, shades and samples at the Kondapur, Hyderabad Experience Center.`
+      : `All ${collectionsData.length} MAP finishes in one place: ${collectionsData.map((c) => c.name).join(", ")}. Specs, shades and samples in Hyderabad.`,
+    activeCollection ? collectionMeta(activeCollection) : listMeta
   );
 
-  // Scroll to top when active collection changes
+  // Scroll to top when the collection changes
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [activeCollectionId]);
+  }, [collectionId]);
 
-  const selectCollection = (id: string | null) => {
-    if (id) {
-      setSearchParams({ collection: id });
-    } else {
-      setSearchParams({});
-    }
-  };
+  // Old links used ?collection=<id>; send them to the collection's own page.
+  if (!collectionId && legacyId && collectionsData.some((c) => c.id === legacyId)) {
+    return <Navigate to={collectionPath(legacyId)} replace />;
+  }
+  if (collectionId && !activeCollection) {
+    return <Navigate to={`${MAP_BASE}/products`} replace />;
+  }
 
   return (
+    <>
     <div className="texture-overlay min-h-screen pt-36 pb-24 bg-[#F4F1EA]">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         {activeCollection ? (
@@ -45,13 +114,13 @@ export const Products: React.FC = () => {
              ========================================== */
           <div className="reveal-on-scroll">
             {/* Back Button */}
-            <button
-              onClick={() => selectCollection(null)}
-              className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#6B6B6B] hover:text-[#121212] transition-colors mb-12 cursor-pointer"
+            <Link
+              to={`${MAP_BASE}/products`}
+              className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#6B6B6B] hover:text-[#121212] transition-colors mb-12"
             >
               <ArrowLeft size={14} />
               <span>Back to All Collections</span>
-            </button>
+            </Link>
 
             {/* Title Block */}
             <div className="max-w-3xl mb-16">
@@ -73,7 +142,7 @@ export const Products: React.FC = () => {
                 <div className="h-[480px] overflow-hidden">
                   <img
                     src={activeCollection.image}
-                    alt={activeCollection.name}
+                    alt={`${activeCollection.name} ${activeCollection.tagline.toLowerCase()} by Madio Architectural Plasters`}
                     className="w-full h-full object-cover shadow-sm hover:scale-105 transition-transform duration-700"
                   />
                 </div>
@@ -241,7 +310,8 @@ export const Products: React.FC = () => {
                     <div className="h-60 overflow-hidden relative">
                       <img
                         src={col.image}
-                        alt={col.name}
+                        alt={`${col.name} ${col.tagline.toLowerCase()}`}
+                        loading="lazy"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
                       <div className="absolute bottom-3 right-3 bg-[#121212]/95 text-white text-[9px] tracking-widest uppercase font-sans px-3 py-1 font-light">
@@ -254,9 +324,9 @@ export const Products: React.FC = () => {
                       <span className="text-[9px] tracking-[0.25em] uppercase text-[#C5A059] font-sans font-semibold mb-2 block">
                         {col.tagline}
                       </span>
-                      <h3 className="text-2xl font-serif font-light text-[#121212] mb-3 group-hover:text-[#C5A059] transition-colors duration-300">
-                        {col.name}
-                      </h3>
+                      <h2 className="text-2xl font-serif font-light text-[#121212] mb-3 group-hover:text-[#C5A059] transition-colors duration-300">
+                        <Link to={collectionPath(col.id)}>{col.name}</Link>
+                      </h2>
                       <p className="text-xs text-[#6B6B6B] font-light leading-relaxed">
                         {col.description.slice(0, 130)}...
                       </p>
@@ -268,13 +338,14 @@ export const Products: React.FC = () => {
                     <span className="text-[10px] font-mono text-[#6B6B6B] tracking-wider">
                       {col.shadePrefix}
                     </span>
-                    <button
-                      onClick={() => selectCollection(col.id)}
-                      className="inline-flex items-center space-x-1.5 text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#121212] hover:text-[#C5A059] transition-colors group/btn cursor-pointer"
+                    <Link
+                      to={collectionPath(col.id)}
+                      aria-label={`${col.name} details`}
+                      className="inline-flex items-center space-x-1.5 text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#121212] hover:text-[#C5A059] transition-colors group/btn"
                     >
                       <span>Details</span>
                       <ArrowRight size={12} className="group-hover/btn:translate-x-1 transition-transform" />
-                    </button>
+                    </Link>
                   </div>
                 </div>
               ))}
@@ -283,5 +354,13 @@ export const Products: React.FC = () => {
         )}
       </div>
     </div>
+    {activeCollection && (
+      <FaqSection
+        items={collectionFaqs(activeCollection)}
+        eyebrow={`${activeCollection.name} questions`}
+        title={<>About <span className="italic text-[#C5A059]">{activeCollection.name}</span>.</>}
+      />
+    )}
+    </>
   );
 };

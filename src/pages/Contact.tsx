@@ -2,11 +2,24 @@ import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Phone, Mail, MapPin, MessageCircle, Send, CheckCircle, Sparkles, ChevronDown } from "lucide-react";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { absoluteUrl, breadcrumbJsonLd } from "../lib/seo";
 
 export const Contact: React.FC = () => {
   usePageMeta(
-    "Contact MADIO | Furniture, Architectural Plasters & Doors",
-    "Get in touch with MADIO — reach our Furniture, Madio Architectural Plasters, or Doors & Windows teams."
+    "Contact MADIO Hyderabad | Experience Center, Kondapur",
+    "Visit or contact MADIO in Kondapur, Hyderabad: Experience Center open daily 10 AM to 8 PM. Call +91 99486 01899, WhatsApp, or send a request for furniture, plasters or doors and windows.",
+    {
+      jsonLd: [
+        breadcrumbJsonLd([{ name: "Madio", path: "/" }, { name: "Contact", path: "/contact" }]),
+        {
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          name: "Contact MADIO",
+          url: absoluteUrl("/contact"),
+          about: { "@id": absoluteUrl("/#organization") },
+        },
+      ],
+    }
   );
 
   const [searchParams] = useSearchParams();

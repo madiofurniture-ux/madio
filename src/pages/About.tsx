@@ -3,11 +3,13 @@ import { Link } from "react-router-dom";
 import { Shield, Sparkles, Compass, MapPin } from "lucide-react";
 import aboutHero from "../assets/products/exterior-stucco/4.jpeg";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { breadcrumbJsonLd } from "../lib/seo";
 
 export const About: React.FC = () => {
   usePageMeta(
-    "About Madio Architectural Plasters (MAP) | Decorative Plasters & Surfaces",
-    "Learn about Madio Architectural Plasters (MAP) — India's premium decorative surfaces and architectural finishes brand."
+    "About Madio Architectural Plasters (MAP) | Decorative Plaster Brand, Hyderabad",
+    "Madio Architectural Plasters (MAP) is MADIO's decorative plaster and architectural surfaces brand in Hyderabad: microcement, Venetian plaster, metallic and facade finishes.",
+    { jsonLd: [breadcrumbJsonLd([{ name: "Madio Architectural Plasters", path: "/map" }, { name: "About", path: "/map/about" }])] }
   );
 
   return (

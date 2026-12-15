@@ -71,3 +71,48 @@ export const dwFaqs: Faq[] = [
     a: "Send a project brief through the consultation page with your project type, stage, openings and timeline, or message Madio on WhatsApp at +91 99486 01899. Madio works with architects, designers, developers and homeowners.",
   },
 ];
+
+// Per-collection questions for each MAP finish page. Built only from the
+// collection's own published specs (src/data/collections.ts); a spec left
+// blank there produces no question here.
+export interface CollectionFaqSource {
+  name: string;
+  tagline: string;
+  shadesCount: string;
+  shadePrefix: string;
+  specs: { thickness: string; substrate: string; coverage: string; voc: string; recommendedTools: string };
+}
+
+const filled = (v: string) => v.trim() !== "" && v.trim().toLowerCase() !== "todo";
+
+export function collectionFaqs(c: CollectionFaqSource): Faq[] {
+  const s = c.specs;
+  const out: Faq[] = [];
+  out.push({
+    q: `What is ${c.name}?`,
+    a: `${c.name} is a ${c.tagline.toLowerCase()} from Madio Architectural Plasters (MAP), the decorative plaster brand of MADIO, Hyderabad.`,
+  });
+  if (filled(s.substrate)) {
+    out.push({ q: `Which surfaces can ${c.name} be applied on?`, a: `${c.name} can be applied on: ${s.substrate}.` });
+  }
+  if (filled(s.thickness)) {
+    out.push({ q: `How thick is a ${c.name} finish?`, a: `${c.name} is applied at ${s.thickness}.` });
+  }
+  if (filled(s.coverage)) {
+    out.push({ q: `How much ${c.name} is needed per square metre?`, a: `Average coverage for ${c.name} is ${s.coverage}.` });
+  }
+  if (filled(s.voc)) {
+    out.push({ q: `What is the VOC rating of ${c.name}?`, a: `${c.name} has a VOC rating of: ${s.voc}.` });
+  }
+  if (filled(c.shadesCount)) {
+    out.push({
+      q: `How many shades does ${c.name} come in?`,
+      a: `${c.name} comes in ${c.shadesCount}${filled(c.shadePrefix) ? ` (${c.shadePrefix})` : ""}. The full set is in the MAP color library.`,
+    });
+  }
+  out.push({
+    q: `Where can I see ${c.name} samples in Hyderabad?`,
+    a: `At the Madio Experience Center, ${ADDRESS}, open every day from 10:00 AM to 8:00 PM. MAP also couriers custom mock-up boards to architecture offices; request one through the contact page or on WhatsApp at +91 99486 01899.`,
+  });
+  return out;
+}

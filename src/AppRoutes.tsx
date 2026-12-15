@@ -75,6 +75,7 @@ export const AppRoutes: React.FC = () => (
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
           <Route path="products" element={<Products />} />
+          <Route path="products/:collectionId" element={<Products />} />
           <Route path="gallery" element={<TextureGallery />} />
           <Route path="colors" element={<ColorCollections />} />
           <Route path="quote" element={<Navigate to="/contact?source=map" replace />} />

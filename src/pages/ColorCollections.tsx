@@ -3,14 +3,16 @@ import { Link } from "react-router-dom";
 import { ArrowRight, X, ZoomIn } from "lucide-react";
 import { collectionsData } from "../data/collections";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { breadcrumbJsonLd } from "../lib/seo";
 
 const EXTERIOR_IDS = ["aar-coat", "cimento", "exterior-stucco"];
 const INTERIOR_IDS = ["texture-bubbles", "metallics-2d", "marbre", "oyster", "matt-decor", "pearl-burst"];
 
 export const ColorCollections: React.FC = () => {
   usePageMeta(
-    "Color Library | Madio Architectural Plasters",
-    "Browse MAP's full shade and color library across all decorative surface collections."
+    "MAP Color Library: Plaster & Microcement Shades | Madio Architectural Plasters",
+    "Browse every shade across the MAP collections, from Cimento microcement and Marbre Venetian plaster to Aar Coat and Exterior Stucco facade finishes. Samples in Hyderabad.",
+    { jsonLd: [breadcrumbJsonLd([{ name: "Madio Architectural Plasters", path: "/map" }, { name: "Color Library", path: "/map/colors" }])] }
   );
 
   const [lightbox, setLightbox] = useState<{ name: string; tagline: string; image: string } | null>(null);
@@ -71,7 +73,7 @@ export const ColorCollections: React.FC = () => {
               </span>
             </div>
             <Link
-              to={`/quote?collection=${col.id}`}
+              to={`/contact?source=map&collection=${col.id}`}
               onClick={(e) => e.stopPropagation()}
               className="shrink-0 ml-4 px-3 py-1.5 text-[9px] uppercase tracking-[0.15em] font-sans font-medium border border-[#C5A059]/60 text-[#C5A059] hover:bg-[#C5A059] hover:text-white"
               style={{ transition: "all 0.3s cubic-bezier(0.16,1,0.3,1)" }}
