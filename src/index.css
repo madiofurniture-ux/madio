@@ -34,15 +34,19 @@
   }
 }
 
-/* Base resets & typography */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif);
-}
+/* Base resets & typography. Inside @layer base so a utility class on the
+   element (e.g. font-sans on a small footer heading) still wins: unlayered
+   CSS would beat every Tailwind utility. */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
 
-body {
-  font-family: var(--font-sans);
-  background-color: var(--color-warm-white);
-  color: var(--color-brand-black);
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-warm-white);
+    color: var(--color-brand-black);
+  }
 }
 
 /* Plaster/stucco subtle texture overlay */
