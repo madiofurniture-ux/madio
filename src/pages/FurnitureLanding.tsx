@@ -1,9 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, ChevronDown, MapPin, Phone, Clock, MessageCircle, Navigation } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MapPin, Phone, Clock, MessageCircle, Navigation } from "lucide-react";
 import { furnitureCategories, getProductsByCategory } from "../data/furniture";
 import type { FurnitureCategoryMeta } from "../data/furniture";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { faqJsonLd } from "../lib/seo";
+import { groupFaqs } from "../data/faqs";
+import { FaqSection } from "../components/FaqSection";
+import { ScrollCue } from "../components/ScrollCue";
 import { responsiveImg } from "../lib/image";
 import heroImg from "../assets/furniture/home-hero.jpeg";
 import furnitureLogo from "../assets/brand/madio-furniture-logo-cream.webp";
@@ -69,12 +73,12 @@ const CategoryCard: React.FC<{ cat: FurnitureCategoryMeta; index: number }> = ({
   return (
   <Link
     to={`/furniture/${cat.id}`}
-    className="group relative flex flex-col overflow-hidden border border-[#EBE8E2] bg-white hover:border-[#C5A059]/30 transition-all duration-500 reveal-on-scroll"
+    className="group relative flex flex-col overflow-hidden border border-[#EBE8E2] bg-white hover:border-[#C5A059]/40 hover:shadow-[0_24px_48px_-28px_rgba(18,18,18,0.35)] transition-all duration-500 reveal-on-scroll"
     style={{ animationDelay: `${index * 60}ms` }}
   >
     {/* Real product photo when available, textured placeholder otherwise */}
     <div
-      className="relative h-52 overflow-hidden shrink-0"
+      className="relative aspect-[4/3] overflow-hidden shrink-0"
       style={{ backgroundColor: "#EBE8E2" }}
     >
       {thumbnail ? (
@@ -82,26 +86,12 @@ const CategoryCard: React.FC<{ cat: FurnitureCategoryMeta; index: number }> = ({
           {...responsiveImg(thumbnail, "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw", 600)}
           alt={cat.name}
           loading="lazy"
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[900ms] ease-out"
         />
       ) : (
         <OliveTexture />
       )}
-      <div className="absolute inset-0 bg-[#C5A059]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-      {/* Coming soon badge for unpopulated categories */}
-      {!cat.isPopulated && (
-        <div className="absolute top-3 right-3 text-[8px] uppercase tracking-[0.25em] font-sans border border-[#2A2A2A] text-[#C4B9A8] px-2.5 py-1">
-          Coming Soon
-        </div>
-      )}
-      {cat.isPopulated && (
-        <div
-          className="absolute top-3 right-3 text-[8px] uppercase tracking-[0.25em] font-sans px-2.5 py-1"
-          style={{ backgroundColor: FURNITURE_ACCENT, color: "#fff" }}
-        >
-          Available
-        </div>
-      )}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#121212]/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       <div className="absolute bottom-4 left-4 right-4">
         <div
           className="w-6 h-[2px] mb-0 transition-all duration-300 group-hover:w-10"
@@ -112,10 +102,10 @@ const CategoryCard: React.FC<{ cat: FurnitureCategoryMeta; index: number }> = ({
 
     {/* Card body */}
     <div className="p-6 flex flex-col flex-grow">
-      <h3 className="text-lg font-serif font-light text-[#121212] mb-2 group-hover:text-[#C5A059] transition-colors duration-300">
+      <h3 className="text-xl md:text-2xl font-serif font-light text-[#121212] mb-2 group-hover:text-[#C5A059] transition-colors duration-300">
         {cat.name}
       </h3>
-      <p className="text-xs text-[#6B6B6B] font-light leading-relaxed flex-grow">
+      <p className="text-[13px] text-[#6B6B6B] font-light leading-relaxed flex-grow">
         {cat.description}
       </p>
       <div className="flex items-center space-x-1.5 mt-5 text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-[#C5A059]">
@@ -132,8 +122,9 @@ const CategoryCard: React.FC<{ cat: FurnitureCategoryMeta; index: number }> = ({
 
 export const FurnitureLanding: React.FC = () => {
   usePageMeta(
-    "Madio Furniture | Design-Led Furniture for Residential & Hospitality Interiors",
-    "Madio Furniture offers a curated collection of beds, seating, tables, and decorative pieces for residential and hospitality interiors across India."
+    "Madio Furniture Hyderabad | Design-Led Furniture, Plasters, Doors & Windows",
+    "Design-led beds, sofas, tables and decor for homes and hospitality interiors across India, from MADIO in Hyderabad. Visit the Madio Experience Center in Kondapur, open daily 10 AM to 8 PM.",
+    { jsonLd: [faqJsonLd(groupFaqs)] }
   );
 
   return (
@@ -189,11 +180,26 @@ export const FurnitureLanding: React.FC = () => {
         </div>
       </div>
 
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center text-white/60 animate-bounce">
-        <span className="text-[9px] uppercase tracking-[0.25em] mb-2 font-sans font-light">Scroll Down</span>
-        <ChevronDown size={14} />
-      </div>
+      <ScrollCue />
+    </section>
+
+    {/* ================================================================
+        FACT STRIP — only details published elsewhere on the site
+        ================================================================ */}
+    <section className="bg-[#121212] text-[#F4F1EA] border-t border-[#2A2A2A]">
+      <dl className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-px bg-[#2A2A2A]">
+        {[
+          ["Experience Center", "Kondapur, Hyderabad"],
+          ["Open daily", "10 AM – 8 PM"],
+          ["Three brands", "Furniture · Plasters · Doors & Windows"],
+          ["Doors & Windows", "10-year system warranty"],
+        ].map(([label, value]) => (
+          <div key={label} className="bg-[#121212] py-7 md:py-9 px-6 md:px-10 text-left">
+            <dt className="text-[10px] uppercase tracking-[0.28em] font-sans text-[#C5A059]">{label}</dt>
+            <dd className="mt-2 font-serif text-base md:text-lg font-light leading-snug">{value}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
 
     {/* ================================================================
@@ -287,6 +293,12 @@ export const FurnitureLanding: React.FC = () => {
       </div>
     </section>
 
+    <FaqSection
+      items={groupFaqs}
+      eyebrow="Good to know"
+      title={<>Questions about <span className="italic text-[#C5A059]">MADIO.</span></>}
+    />
+
     {/* ================================================================
         EXPERIENCE CENTER — Hyderabad showroom, directions, WhatsApp
         ================================================================ */}
@@ -349,16 +361,26 @@ export const FurnitureLanding: React.FC = () => {
           </div>
         </div>
 
-        <div className="relative min-h-[320px] bg-[#C4B9A8] overflow-hidden">
-          <OliveTexture opacity="0.12" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="flex flex-col items-center space-y-2 text-white text-center px-6">
-              <MapPin size={36} className="text-[#C5A059]" strokeWidth={1.5} />
-              <span className="bg-white/90 text-[#121212] px-3 py-1 text-xs font-sans font-medium">
-                Madio Experience Center · Kondapur
-              </span>
-            </div>
-          </div>
+        <div className="relative min-h-[360px] md:min-h-[480px] bg-[#C4B9A8] overflow-hidden">
+          <img
+            src="/og-default.jpg"
+            alt="Leather sofa, armchair and side tables in a living room setting"
+            width={1200}
+            height={630}
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#121212]/60 via-transparent to-transparent" />
+          <a
+            href="https://maps.google.com/?q=Madio+Experience+Center+Shilpa+Hills+Kondapur+Hyderabad"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute bottom-6 left-6 inline-flex items-center space-x-2 bg-white/95 text-[#121212] px-4 py-2.5 text-[11px] uppercase tracking-[0.2em] font-sans font-medium hover:bg-[#C5A059] hover:text-white transition-colors duration-300"
+          >
+            <MapPin size={14} className="text-[#C5A059]" />
+            <span>Shilpa Hills, Kondapur</span>
+          </a>
         </div>
       </div>
     </section>

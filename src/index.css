@@ -156,3 +156,76 @@ h1, h2 {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
+
+/* ============================================================
+   Premium polish (Dec 2026 revamp)
+   ============================================================ */
+
+/* Balanced line breaks on headings: no single orphaned word on a line. */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* Brand-coloured text selection. */
+::selection {
+  background: color-mix(in srgb, var(--color-brand-gold) 35%, transparent);
+  color: var(--color-brand-black);
+}
+
+/* Smooth in-page jumps (e.g. "Explore Collections" -> #categories), with
+   room for the fixed header. */
+html {
+  scroll-behavior: smooth;
+}
+[id] {
+  scroll-margin-top: 96px;
+}
+
+/* Hero scroll cue: a gold line that draws downwards on a loop. */
+.scroll-cue {
+  position: relative;
+}
+.scroll-cue::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-brand-gold);
+  transform-origin: top;
+  animation: scroll-cue-draw 2.4s var(--ease-in-out) infinite;
+}
+@keyframes scroll-cue-draw {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  45%  { transform: scaleY(1); transform-origin: top; }
+  55%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* FAQ accordion: hide the native disclosure triangle (Safari too). */
+.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item > summary::marker {
+  content: "";
+}
+
+/* Respect reduced-motion settings everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
+}
