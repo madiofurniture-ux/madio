@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   dwCategories,
   dwSystems,
@@ -16,7 +16,10 @@ import {
 } from "../data/doorsWindows";
 import type { DWCategoryMeta } from "../data/doorsWindows";
 import { usePageMeta } from "../hooks/usePageMeta";
-import { breadcrumbJsonLd } from "../lib/seo";
+import { breadcrumbJsonLd, faqJsonLd } from "../lib/seo";
+import { dwFaqs } from "../data/faqs";
+import { FaqSection } from "../components/FaqSection";
+import { ScrollCue } from "../components/ScrollCue";
 import {
   DW_BASE,
   DW_POSITIONING,
@@ -148,6 +151,7 @@ export const DoorsWindows: React.FC = () => {
           { name: "Madio", path: "/" },
           { name: "Doors & Windows", path: DW_BASE },
         ]),
+        faqJsonLd(dwFaqs),
       ],
     }
   );
@@ -226,9 +230,8 @@ export const DoorsWindows: React.FC = () => {
         </div>
       </div>
 
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden md:flex flex-col items-center text-white/60 animate-bounce">
-        <span className="text-[9px] uppercase tracking-[0.25em] mb-2 font-sans font-light">Scroll Down</span>
-        <ChevronDown size={14} />
+      <div className="hidden md:block">
+        <ScrollCue />
       </div>
     </section>
 
@@ -528,6 +531,11 @@ export const DoorsWindows: React.FC = () => {
         </div>
       </div>
     </section>
+
+    <FaqSection
+      items={dwFaqs}
+      title={<>Doors &amp; windows, <span className="italic text-[#C5A059]">answered.</span></>}
+    />
 
     <ConsultBand />
 

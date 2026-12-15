@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { collectionsData } from "../data/collections";
 import heroImg from "../assets/products/cimento/8.jpg";
 import editorialMain from "../assets/products/exterior-stucco/2.jpeg";
@@ -9,12 +9,17 @@ import galleryImg1 from "../assets/products/cimento/3.jpg";
 import galleryImg2 from "../assets/products/marbre/3.jpg";
 import galleryImg3 from "../assets/products/exterior-stucco/3.jpeg";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { faqJsonLd } from "../lib/seo";
+import { mapFaqs } from "../data/faqs";
+import { FaqSection } from "../components/FaqSection";
+import { ScrollCue } from "../components/ScrollCue";
 import mapLogo from "../assets/brand/map-logo-white.webp";
 
 export const Home: React.FC = () => {
   usePageMeta(
-    "Madio Architectural Plasters (MAP) | Decorative Plasters & Surfaces",
-    "Madio Architectural Plasters (MAP) offers premium decorative surfaces, Venetian plasters, microcement systems, and luxury architectural finishes across India."
+    "Madio Architectural Plasters (MAP) | Microcement & Venetian Plaster, Hyderabad",
+    "Madio Architectural Plasters (MAP), Hyderabad: microcement, Venetian plaster, exterior stucco and metallic decorative finishes for homes, hotels and commercial interiors across India.",
+    { jsonLd: [faqJsonLd(mapFaqs)] }
   );
 
   // Select 3 highlight collections for home page
@@ -31,6 +36,7 @@ export const Home: React.FC = () => {
           <img
             src={heroImg}
             alt="Luxury architectural space with textured finishes"
+            fetchPriority="high"
             className="w-full h-full object-cover brightness-[0.75] contrast-[1.05]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#121212]/70 via-transparent to-[#121212]/35" />
@@ -71,11 +77,7 @@ export const Home: React.FC = () => {
           </div>
         </div>
 
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center text-white/60 animate-bounce">
-          <span className="text-[9px] uppercase tracking-[0.25em] mb-2 font-sans font-light">Scroll Down</span>
-          <ChevronDown size={14} />
-        </div>
+        <ScrollCue />
       </section>
 
       {/* 2. EDITORIAL INTRO SECTION */}
@@ -250,6 +252,11 @@ export const Home: React.FC = () => {
           </Link>
         </div>
       </section>
+
+      <FaqSection
+        items={mapFaqs}
+        title={<>Plasters &amp; microcement, <span className="italic text-[#C5A059]">answered.</span></>}
+      />
 
       {/* 5. LUXURY QUOTE CTA SECTION */}
       <section className="py-24 md:py-32 bg-[#C4B9A8] text-[#121212] relative overflow-hidden">

@@ -18,7 +18,7 @@
     <meta property="og:site_name" content="Madio Gruppo" />
     <meta property="og:title" content="Madio Gruppo | Furniture, Architectural Plasters, Doors &amp; Windows" />
     <meta property="og:description" content="Design-led furniture, Madio Architectural Plasters (MAP) and slim aluminium doors and windows from Hyderabad." />
-    <meta property="og:image" content="https://www.madio.in/og-default.jpg" />
+    <meta property="og:image" content="https://madio.io/og-default.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <!--head:end-->
 
@@ -26,7 +26,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Fonts load without blocking the first paint (text shows in the
+         fallback face, then swaps). Faster Largest Contentful Paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap"></noscript>
   </head>
   <body class="bg-[#FAFAF7] text-[#1A1A1A] antialiased">
     <div id="root"></div>

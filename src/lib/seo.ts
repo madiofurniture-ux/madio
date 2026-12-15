@@ -4,7 +4,10 @@
 // usePageMeta records what the page asked for here and the prerender script
 // writes it into that route's static HTML.
 
-export const SITE_URL = "https://www.madio.in";
+// The one place the site's main address is set. Canonical links, the
+// sitemap, robots.txt, llms.txt and structured data all read it, so moving
+// the site to another domain is a one-line change here.
+export const SITE_URL = "https://madio.io";
 export const SITE_NAME = "Madio Gruppo";
 
 // Default share image for pages that don't set their own: a real showroom
@@ -50,30 +53,76 @@ export const breadcrumbJsonLd = (items: { name: string; path: string }[]) => ({
   })),
 });
 
-// Business details as published in the site footer.
+// Business details as published in the site footer and the Experience
+// Center section of the home page. Only facts shown on the site go here.
+const BUSINESS_ADDRESS = {
+  "@type": "PostalAddress",
+  streetAddress: "1st Floor, Road No.1, Plot No.25, Shilpa Hills, Kondapur",
+  addressLocality: "Hyderabad",
+  addressRegion: "Telangana",
+  postalCode: "500084",
+  addressCountry: "IN",
+};
+
 export const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": ["Organization", "LocalBusiness"],
-  "@id": `${SITE_URL}/#organization`,
-  name: SITE_NAME,
-  alternateName: ["MADIO", "Madio Furniture", "Madio Architectural Plasters", "MAP", "Madio Doors and Windows"],
-  url: SITE_URL,
-  logo: `${SITE_URL}/android-chrome-512x512.png`,
-  image: `${SITE_URL}${DEFAULT_OG_IMAGE_PATH}`,
-  email: "info@madio.in",
-  telephone: ["+91 99486 01899", "+91 99486 01799"],
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "1st Floor, Road No.1, Plot No.25, Shilpa Hills, Kondapur",
-    addressLocality: "Hyderabad",
-    addressRegion: "Telangana",
-    postalCode: "500084",
-    addressCountry: "IN",
-  },
-  areaServed: "IN",
-  department: [
-    { "@type": "Organization", name: "Madio Furniture", url: `${SITE_URL}/` },
-    { "@type": "Organization", name: "Madio Architectural Plasters", url: `${SITE_URL}/map` },
-    { "@type": "Organization", name: "Madio Doors and Windows", url: `${SITE_URL}/doors-windows` },
+  "@graph": [
+    {
+      "@type": ["Organization", "LocalBusiness", "FurnitureStore", "HomeAndConstructionBusiness"],
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      alternateName: ["MADIO", "Madio Furniture", "Madio Architectural Plasters", "MAP", "Madio Doors and Windows"],
+      description:
+        "Hyderabad house of brands: Madio Furniture (design-led furniture), Madio Architectural Plasters (microcement, Venetian plaster and decorative finishes) and Madio Doors and Windows (architectural aluminium systems). Experience Center in Kondapur, Hyderabad.",
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/android-chrome-512x512.png`,
+      image: `${SITE_URL}${DEFAULT_OG_IMAGE_PATH}`,
+      email: "info@madio.in",
+      telephone: ["+91 99486 01899", "+91 99486 01799", "+91 40 3520 9199"],
+      address: BUSINESS_ADDRESS,
+      hasMap: "https://maps.google.com/?q=Madio+Experience+Center+Shilpa+Hills+Kondapur+Hyderabad",
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          opens: "10:00",
+          closes: "20:00",
+        },
+      ],
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          contactType: "sales",
+          telephone: "+91 99486 01899",
+          email: "info@madio.in",
+          areaServed: "IN",
+        },
+      ],
+      areaServed: "IN",
+      department: [
+        { "@type": "Organization", name: "Madio Furniture", url: `${SITE_URL}/` },
+        { "@type": "Organization", name: "Madio Architectural Plasters", url: `${SITE_URL}/map` },
+        { "@type": "Organization", name: "Madio Doors and Windows", url: `${SITE_URL}/doors-windows` },
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: SITE_NAME,
+      inLanguage: "en-IN",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
   ],
 };
+
+/** FAQPage structured data from the same questions the page shows. */
+export const faqJsonLd = (items: { q: string; a: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((it) => ({
+    "@type": "Question",
+    name: it.q,
+    acceptedAnswer: { "@type": "Answer", text: it.a },
+  })),
+});

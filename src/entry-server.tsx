@@ -67,3 +67,4 @@ export function getRoutes(): string[] {
 }
 
 export { organizationJsonLd } from "./lib/seo";
+export { SITE_URL } from "./lib/seo";

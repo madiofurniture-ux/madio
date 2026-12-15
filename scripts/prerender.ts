@@ -8,6 +8,12 @@
 //   - dist/spa.html     — the untouched empty shell, used as the fallback for
 //                         any URL that wasn't prerendered (see vercel.json)
 //   - dist/sitemap.xml  — every prerendered route
+//   - dist/robots.txt   — crawler rules, pointing at the sitemap
+//   - dist/llms.txt     — a plain-text guide to the site for AI assistants
+//                         and answer engines (https://llmstxt.org)
+//
+// The site's address comes from SITE_URL in src/lib/seo.ts (re-exported by
+// entry-server), so every file here follows a domain change automatically.
 //
 // If a single route fails to render, it's skipped (that URL simply falls back
 // to the SPA shell, exactly as before this change) rather than failing the
@@ -21,7 +27,8 @@ const root = path.resolve(__dirname, "..");
 const distDir = path.join(root, "dist");
 const ssrDir = path.join(root, "dist-ssr");
 
-const SITE_URL = "https://www.madio.in";
+// Set from the SSR bundle in main(); see SITE_URL in src/lib/seo.ts.
+let SITE_URL = "https://madio.io";
 const DEFAULT_OG_IMAGE_PATH = "/og-default.jpg";
 const DEFAULT_DESCRIPTION =
   "Madio Gruppo, Hyderabad: design-led furniture, Madio Architectural Plasters (MAP) and microcement, and slim aluminium doors and windows for homes, villas and hospitality projects across India.";
@@ -96,9 +103,11 @@ async function main() {
   writeFileSync(path.join(distDir, "spa.html"), template);
 
   const entry = await import(pathToFileURL(path.join(ssrDir, "entry-server.js")).href);
+  if (typeof entry.SITE_URL === "string") SITE_URL = entry.SITE_URL.replace(/\/$/, "");
   const routes: string[] = entry.getRoutes();
 
   const ok: string[] = [];
+  const heads = new Map<string, Head>();
   for (const route of routes) {
     try {
       const { html, head } = await entry.render(route);
@@ -106,7 +115,10 @@ async function main() {
       const file = outFileFor(route);
       mkdirSync(path.dirname(file), { recursive: true });
       writeFileSync(file, buildPage(template, route, head, html, entry.organizationJsonLd));
-      if (!head.noindex) ok.push(route);
+      if (!head.noindex) {
+        ok.push(route);
+        heads.set(route, head);
+      }
     } catch (err) {
       console.warn(`[prerender] skipped ${route}: ${(err as Error).message}`);
     }
@@ -120,9 +132,78 @@ async function main() {
       .join("\n") +
     `\n</urlset>\n`;
   writeFileSync(path.join(distDir, "sitemap.xml"), sitemap);
+  writeFileSync(path.join(distDir, "robots.txt"), robotsTxt());
+  writeFileSync(path.join(distDir, "llms.txt"), llmsTxt(heads));
 
   rmSync(ssrDir, { recursive: true, force: true });
   console.log(`[prerender] wrote ${ok.length}/${routes.length} routes + sitemap.xml`);
+}
+
+// Search and AI crawlers are welcome everywhere except the admin tool and API.
+function robotsTxt(): string {
+  const aiBots = [
+    "Googlebot",
+    "Bingbot",
+    "GPTBot",
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "ClaudeBot",
+    "Claude-SearchBot",
+    "Claude-User",
+    "PerplexityBot",
+    "Perplexity-User",
+    "Google-Extended",
+    "Applebot",
+    "Applebot-Extended",
+  ];
+  const rules = "Allow: /\nDisallow: /admin/\nDisallow: /api/\n";
+  return (
+    `User-agent: *\n${rules}\n` +
+    aiBots.map((b) => `User-agent: ${b}\n${rules}`).join("\n") +
+    `\nSitemap: ${SITE_URL}/sitemap.xml\n`
+  );
+}
+
+// llms.txt: who MADIO is, how to reach it, and the main pages with their
+// own titles and descriptions (taken from the prerendered heads, so it never
+// drifts from the site). Individual product pages are left to the sitemap.
+function llmsTxt(heads: Map<string, Head>): string {
+  const line = (route: string) => {
+    const h = heads.get(route);
+    if (!h) return null;
+    const title = h.title.split(" | ")[0];
+    return `- [${title}](${absoluteUrl(route)})${h.description ? `: ${h.description}` : ""}`;
+  };
+  const section = (name: string, routes: string[]) => {
+    const lines = routes.map(line).filter(Boolean);
+    return lines.length ? `## ${name}\n\n${lines.join("\n")}\n` : "";
+  };
+  const all = [...heads.keys()];
+  const furnitureCats = all.filter((r) => /^\/furniture\/[^/]+$/.test(r));
+  const dwPages = all.filter((r) => r.startsWith("/doors-windows/"));
+  const mapPages = all.filter((r) => r.startsWith("/map/"));
+
+  return [
+    `# Madio Gruppo (MADIO)`,
+    ``,
+    `> MADIO is a Hyderabad house of three brands: Madio Furniture (design-led furniture for homes and hospitality interiors), Madio Architectural Plasters, also called MAP (microcement, Venetian plaster, exterior stucco and decorative finishes), and Madio Doors and Windows (architectural aluminium door and window systems with a 10-year warranty per system). All three are on display at the Madio Experience Center in Kondapur, Hyderabad.`,
+    ``,
+    `- Experience Center: 1st Floor, Road No.1, Plot No.25, Shilpa Hills, Kondapur, Hyderabad, Telangana 500084, India`,
+    `- Opening hours: every day, 10:00 AM to 8:00 PM`,
+    `- Phone: +91 99486 01899, +91 99486 01799, landline 040 3520 9199`,
+    `- WhatsApp: +91 99486 01899`,
+    `- Email: info@madio.in`,
+    `- Enquiries and quotes: ${SITE_URL}/contact`,
+    ``,
+    section("Madio Furniture", ["/", ...furnitureCats]),
+    section("Madio Architectural Plasters (MAP)", ["/map", ...mapPages]),
+    section("Madio Doors and Windows", ["/doors-windows", ...dwPages]),
+    section("Contact", ["/contact"]),
+    `## Optional`,
+    ``,
+    `- [Sitemap](${SITE_URL}/sitemap.xml): every page on the site, including individual furniture products`,
+    ``,
+  ].join("\n");
 }
 
 main().catch((err) => {
