@@ -10,7 +10,7 @@ import { FaqSection } from "../components/FaqSection";
 const hasValue = (v: string) => v.trim() !== "" && v.trim().toLowerCase() !== "todo";
 
 const MAP_BASE = "/map";
-export const collectionPath = (id: string) => `${MAP_BASE}/products/${id}`;
+const collectionPath = (id: string) => `${MAP_BASE}/products/${id}`;
 
 const SPEC_PROPS: { key: keyof Collection["specs"]; name: string }[] = [
   { key: "application", name: "Application" },
