@@ -8,6 +8,7 @@ import { headCollector, type PageHead } from "./lib/seo";
 import { furnitureCategories, getProductsByCategory } from "./data/furniture";
 import { dwCategories, getCategoryPhotos } from "./data/doorsWindows";
 import { dwProjects } from "./data/dwArchitect";
+import { collectionsData } from "./data/collections";
 
 export interface RenderResult {
   html: string;
@@ -47,6 +48,9 @@ export function getRoutes(): string[] {
     "/map/colors",
     "/map/stencils",
   ]);
+
+  // Each MAP finish has its own page.
+  for (const c of collectionsData) routes.add(`/map/products/${c.id}`);
 
   for (const cat of furnitureCategories) {
     const products = getProductsByCategory(cat.id).filter((p) => p.images.length > 0);

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { X } from "lucide-react";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { breadcrumbJsonLd } from "../lib/seo";
 
 const stencilModules = import.meta.glob<{ default: string }>(
   "../assets/stencils/ASN*.png",
@@ -35,8 +36,9 @@ const stencils = STENCIL_CODES.map((code) => ({ code, img: resolveImg(code) }));
 
 export const Stencils: React.FC = () => {
   usePageMeta(
-    "Stencils | Madio Architectural Plasters",
-    "Explore MAP's decorative wall stencil designs for interior and exterior applications."
+    "Decorative Wall Stencils | Madio Architectural Plasters, Hyderabad",
+    "Browse the decorative wall stencil designs from Madio Architectural Plasters (MAP), Hyderabad, for interior and exterior applications.",
+    { jsonLd: [breadcrumbJsonLd([{ name: "Madio Architectural Plasters", path: "/map" }, { name: "Stencils", path: "/map/stencils" }])] }
   );
 
   const [lightbox, setLightbox] = useState<{ code: string; img: string } | null>(null);

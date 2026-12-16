@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { X, ZoomIn, Layers } from "lucide-react";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { breadcrumbJsonLd } from "../lib/seo";
 import g1Img from "../assets/products/marbre/1.jpg";
 import g2Img from "../assets/products/cimento/3.jpg";
 import g3Img from "../assets/products/2d-metallics/1.jpg";
@@ -98,8 +99,9 @@ const galleryItems: GalleryItem[] = [
 
 export const TextureGallery: React.FC = () => {
   usePageMeta(
-    "Texture Gallery | Madio Architectural Plasters",
-    "Browse MAP's gallery of Venetian plasters, microcement, and decorative surface textures in real architectural settings."
+    "Texture Gallery: Venetian Plaster & Microcement Finishes | Madio Architectural Plasters",
+    "See MAP's Venetian plaster, microcement, metallic and facade textures in real architectural settings, then view samples at the Experience Center in Kondapur, Hyderabad.",
+    { jsonLd: [breadcrumbJsonLd([{ name: "Madio Architectural Plasters", path: "/map" }, { name: "Texture Gallery", path: "/map/gallery" }])] }
   );
 
   const [activeFilter, setActiveFilter] = useState<string>("all");
