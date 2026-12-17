@@ -17,6 +17,13 @@ import mattDecorHero from "../assets/products/matt-decor/1.jpg";
 import mattDecorTexture from "../assets/products/matt-decor/5.jpg";
 import pearlBurstHero from "../assets/products/pearl-burst/APB-01.jpg";
 import pearlBurstTexture from "../assets/products/pearl-burst/APB-03.jpg";
+// Finishes added Dec 2026 have no licensed photography yet: a labelled
+// swatch card stands in until the client supplies real photos.
+import limewashSwatch from "../assets/products/limewash/swatch.svg";
+import marmarinoSwatch from "../assets/products/marmarino/swatch.svg";
+import urbanPlastSwatch from "../assets/products/urban-plast/swatch.svg";
+import silcolSwatch from "../assets/products/silcol/swatch.svg";
+import earthcreteSwatch from "../assets/products/earthcrete/swatch.svg";
 
 export interface Shade {
   code: string;
@@ -43,6 +50,8 @@ export interface Collection {
   };
   image: string;
   textureImage: string;
+  // True while image/textureImage are placeholder swatch cards, not photos.
+  photoPending?: boolean;
   // Commerce extension point — undefined in Phase 1 (no prices shown).
   // Populate when e-commerce layer is added; Products.tsx will render it automatically.
   price?: string;
@@ -280,6 +289,111 @@ export const collectionsData: Collection[] = [
     },
     image: pearlBurstHero,
     textureImage: pearlBurstTexture
+  },
+  {
+    id: "limewash",
+    name: "Limewash",
+    tagline: "Lime-Based Wall Finish",
+    description: "Limewash is a breathable, mineral lime coating that gives interior walls a soft, cloudy matte surface with gentle tonal movement. Brushed on in thin layers over a dedicated base coat, it suits calm modern interiors and heritage-inspired spaces alike, and works as a quiet backdrop that ties contrasting materials together.",
+    shadesCount: "24 shades",
+    shadePrefix: "ARLW 01 to ARLW 24",
+    shades: [],
+    specs: {
+      application: "Two coats of limewash base coat, then two thin brushed coats of limewash worked in varied or circular strokes, sealed with a clear protective coat. A third, more diluted coat softens the effect further.",
+      thickness: "Under 0.5 mm (2 coats)",
+      substrate: "Interior walls; MDF and wood after two coats of oil-based primer",
+      coverage: "0.27 - 0.36 kg / m² (2 coats; 30-40 sq ft per kg)",
+      voc: "",
+      packageSizes: "1 kg, 5 kg and 20 kg",
+      recommendedTools: "Natural bristle brush, sponge, roller"
+    },
+    image: limewashSwatch,
+    textureImage: limewashSwatch,
+    photoPending: true
+  },
+  {
+    id: "marmarino",
+    name: "Marmarino",
+    tagline: "Polished Lime Plaster",
+    description: "Marmarino is a lime-based plaster finished by hand with a steel trowel to a soft, stone-like sheen. Built up in thin layers and compressed as it sets, it gives walls the depth and quiet lustre of polished natural stone, from a matt chalky surface to a gentle polish depending on how it is worked.",
+    shadesCount: "",
+    shadePrefix: "",
+    shades: [],
+    specs: {
+      application: "",
+      thickness: "",
+      substrate: "",
+      coverage: "",
+      voc: "",
+      packageSizes: "",
+      recommendedTools: "Stainless steel trowel"
+    },
+    image: marmarinoSwatch,
+    textureImage: marmarinoSwatch,
+    photoPending: true
+  },
+  {
+    id: "urban-plast",
+    name: "Urban Plast",
+    tagline: "Lime-Based Decorative Plaster",
+    description: "Urban Plast is a lime-based decorative plaster in the MAP lime range, made for walls that call for a hand-crafted, mineral surface. Samples and application advice are available at the Madio Experience Center in Kondapur.",
+    shadesCount: "",
+    shadePrefix: "",
+    shades: [],
+    specs: {
+      application: "",
+      thickness: "",
+      substrate: "",
+      coverage: "",
+      voc: "",
+      packageSizes: "",
+      recommendedTools: ""
+    },
+    image: urbanPlastSwatch,
+    textureImage: urbanPlastSwatch,
+    photoPending: true
+  },
+  {
+    id: "silcol",
+    name: "Silcol",
+    tagline: "Mineral Stone-Grain Finish",
+    description: "Silcol is a mineral-based texture coating made with natural stone granules, giving walls a grainy, multidimensional finish inspired by cut stone. It works indoors and outdoors, and because it is made from natural minerals, slight variation between batches is part of its character. Mica can be added to any shade for a shimmering version.",
+    shadesCount: "40 shades",
+    shadePrefix: "ASL 01 to ASL 40",
+    shades: [],
+    specs: {
+      application: "Two coats of matching primer, then two trowelled coats of Silcol diluted with 10-15% water, finished with two coats of clear protective coat. Can also be sprayed.",
+      thickness: "2 - 3 mm (2 coats)",
+      substrate: "Interior and exterior walls; MDF and wood after two coats of oil-based primer",
+      coverage: "3.3 - 3.8 kg / m² (2 coats; 80-90 sq ft per 28 kg)",
+      voc: "",
+      packageSizes: "5 kg and 28 kg",
+      recommendedTools: "Trowel, or spray gun with a 4-10 mm nozzle"
+    },
+    image: silcolSwatch,
+    textureImage: silcolSwatch,
+    photoPending: true
+  },
+  {
+    id: "earthcrete",
+    name: "EarthCrete",
+    tagline: "Seamless Microcement System",
+    description: "EarthCrete is a polymer-modified cementitious microcement that creates joint-free, continuous surfaces across walls, floors, bathrooms, furniture and exteriors. Its soft, cloud-like tonal movement recalls natural concrete in a more refined form. Built as a complete multi-layer system with primers, base coats, two microcement topcoats and a PU sealer in matt or gloss, it can go directly over sanded existing tiles, which cuts demolition, dust and time on renovations.",
+    shadesCount: "48 shades",
+    shadePrefix: "ERTH 01 to ERTH 48",
+    shades: [],
+    specs: {
+      application: "Walls: putty and primer, a quartz base coat, two trowelled microcement topcoats with light sanding, then two coats of 1K PU. Floors: epoxy primer with sand broadcast, fibre mesh, two base coats, two microcement topcoats with polymer coats between layers, then three coats of 2K PU.",
+      thickness: "0.5 - 1 mm on walls, 4 - 5 mm on floors",
+      substrate: "Walls, ceilings, floors, bathrooms, furniture, panels and exteriors; existing tiles once the glaze is sanded off and joints are filled",
+      coverage: "100-120 sq ft per 20 kg on walls, 60-80 sq ft per 20 kg on floors",
+      voc: "Low VOC",
+      packageSizes: "",
+      recommendedTools: "Trowel, roller, buffing machine"
+    },
+    image: earthcreteSwatch,
+    textureImage: earthcreteSwatch,
+    photoPending: true
   }
 ];
 

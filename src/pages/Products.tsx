@@ -39,8 +39,11 @@ function collectionMeta(c: Collection) {
     value: c.specs[p.key],
   }));
   if (hasValue(c.shadesCount)) props.push({ "@type": "PropertyValue", name: "Range", value: c.shadesCount });
+  // A placeholder swatch card is not a product photo, so it is not offered
+  // to search engines or link previews as one.
+  const photo = c.photoPending ? undefined : c.image;
   return {
-    image: c.image,
+    ...(photo ? { image: photo } : {}),
     jsonLd: [
       breadcrumbJsonLd([...crumbsBase, { name: c.name, path }]),
       {
@@ -48,7 +51,7 @@ function collectionMeta(c: Collection) {
         "@type": "Product",
         name: `${c.name} ${c.tagline}`,
         url: absoluteUrl(path),
-        image: absoluteUrl(c.image),
+        ...(photo ? { image: absoluteUrl(photo) } : {}),
         description: c.description,
         category: "Decorative wall and floor finishes",
         brand: { "@type": "Brand", name: "Madio Architectural Plasters" },
