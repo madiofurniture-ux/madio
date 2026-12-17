@@ -23,8 +23,9 @@ const ProjectCase: React.FC<{ p: DWProject }> = ({ p }) => {
     <article id={p.slug} className="scroll-mt-24 bg-white border border-[#EBE8E2]">
       {p.photos.length > 0 && (
         <div className="grid grid-cols-2 gap-px bg-[#EBE8E2]">
-          {p.photos.slice(0, 4).map((ph, i) => (
-            <div key={ph.src} className={`relative overflow-hidden ${i === 0 ? "col-span-2 aspect-[16/9]" : "aspect-[4/3]"}`}>
+          {p.photos.slice(0, 4).map((ph, i, shown) => (
+            // With an odd number of photos the first spans both columns, so no cell is left empty.
+            <div key={ph.src} className={`relative overflow-hidden ${i === 0 && shown.length % 2 === 1 ? "col-span-2 aspect-[16/9]" : "aspect-[4/3]"}`}>
               <img {...responsiveImg(ph.src, "(min-width: 1024px) 50vw, 100vw", 1200)} alt={ph.alt} loading="lazy" className="w-full h-full object-cover" />
             </div>
           ))}

@@ -280,10 +280,11 @@ export interface DWProject {
 // From "Madio Portfolio 2026" (client-supplied deck): photos captioned there
 // as Madio installations. Name, location and architect were not given, so
 // they are not stated.
-const projectPhoto = (name: string, alt: string) => {
-  const src = dwAsset(name);
-  return src ? [{ src, alt }] : [];
-};
+const projectPhoto = (...photos: [name: string, alt: string][]) =>
+  photos.flatMap(([name, alt]) => {
+    const src = dwAsset(name);
+    return src ? [{ src, alt }] : [];
+  });
 
 export const dwProjects: DWProject[] = [
   {
@@ -292,9 +293,11 @@ export const dwProjects: DWProject[] = [
     type: "Premium residences",
     systemIds: [],
     configurations: ["Slim sliding systems"],
+    // The second photo is another view of the same site, supplied with the
+    // client's first D&W photos (src/assets/doors-windows/slim-sliding.png).
     photos: projectPhoto(
-      "project-luxury-residence-sliding",
-      "Madio slim sliding system across a full-width living room opening onto a terrace, installed",
+      ["project-luxury-residence-sliding", "Madio slim sliding system across a full-width living room opening onto a terrace, installed"],
+      ["project-luxury-residence-sliding-2", "The same Madio slim sliding installation seen straight on, three panels closed across the terrace opening"],
     ),
     installationNotes: "Installed. Photographed before interior finishing.",
   },
@@ -304,9 +307,10 @@ export const dwProjects: DWProject[] = [
     type: "Premium residences",
     systemIds: [],
     configurations: ["Fixed window system"],
+    // Second photo: another view of the same site (src/assets/doors-windows/casement-50mm.png).
     photos: projectPhoto(
-      "project-fixed-window",
-      "Madio fixed window system during installation in a residence, site protection still in place",
+      ["project-fixed-window", "Madio fixed window system during installation in a residence, site protection still in place"],
+      ["project-fixed-window-2", "Close view of the same Madio installation, glazed frames in place while site work continues"],
     ),
     installationNotes: "Photographed during installation.",
   },

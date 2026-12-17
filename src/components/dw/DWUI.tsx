@@ -5,6 +5,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { DW_BASE, dwWhatsAppLink } from "../../data/dwArchitect";
+import { windowDoorTypologies } from "../../data/doorsWindows";
+import { Elevation, typologyElevation } from "./Elevation";
 
 export const DW_ACCENT = "#C5A059";
 
@@ -157,49 +159,29 @@ export const ConsultBand: React.FC<{ title?: React.ReactNode; body?: string; sys
   </section>
 );
 
-/** Grid of opening-type renders, always captioned as renders. */
-export const RenderGallery: React.FC<{
-  renders: { src: string; title: string }[];
-  note: string;
-  dark?: boolean;
-}> = ({ renders, note, dark }) => (
-  <figure>
-    <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-      {renders.map((r) => (
-        <li key={r.src}>
-          <div className="relative aspect-[6/5] overflow-hidden bg-[#EBE8E2]">
-            <img src={r.src} alt={`Render: ${r.title}`} loading="lazy" width={396} height={328} className="w-full h-full object-cover" />
-            <span className="absolute top-2 left-2 text-[8px] uppercase tracking-[0.2em] font-sans bg-[#121212]/80 text-[#C5A059] px-1.5 py-0.5">
-              Render
-            </span>
-          </div>
-          <p className={`mt-2 text-[11px] font-light leading-snug ${dark ? "text-[#C4B9A8]" : "text-[#6B6B6B]"}`}>{r.title}</p>
+/** The opening types, drawn as elevations (not photographs, not to scale). */
+export const OpeningTypes: React.FC<{ dark?: boolean }> = ({ dark }) => {
+  const types = [
+    ...windowDoorTypologies.slice(0, 2),
+    { configuration: "Slide & Fold", application: "Openings that need to clear completely; living rooms onto terraces" },
+    ...windowDoorTypologies.slice(2),
+  ];
+  return (
+    <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+      {types.map((t) => (
+        <li
+          key={t.configuration}
+          className={`p-5 border ${dark ? "border-[#2A2A2A] text-[#EBE8E2]" : "border-[#EBE8E2] bg-white text-[#121212]"}`}
+        >
+          <Elevation
+            type={t.configuration === "Slide & Fold" ? "slidefold" : typologyElevation[t.configuration] ?? "fixed"}
+            title={`${t.configuration} elevation`}
+            className={`w-full h-auto mb-4 ${dark ? "text-[#C5A059]" : "text-[#121212]"}`}
+          />
+          <h3 className={`text-base font-serif font-light mb-1 ${dark ? "text-white" : "text-[#121212]"}`}>{t.configuration}</h3>
+          <p className={`text-[11px] font-light leading-snug ${dark ? "text-[#C4B9A8]" : "text-[#6B6B6B]"}`}>{t.application}</p>
         </li>
       ))}
     </ul>
-    <figcaption className={`mt-5 text-[11px] font-light ${dark ? "text-[#C4B9A8]" : "text-[#6B6B6B]"}`}>{note}</figcaption>
-  </figure>
-);
-
-/** Large renders, uncropped, always captioned as renders. */
-export const RenderFeature: React.FC<{
-  renders: { src: string; title: string }[];
-  note: string;
-}> = ({ renders, note }) => (
-  <figure>
-    <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
-      {renders.map((r) => (
-        <li key={r.src}>
-          <div className="relative aspect-[896/687] overflow-hidden bg-[#2A2A2A]">
-            <img src={r.src} alt={`Render: ${r.title}`} loading="lazy" width={896} height={687} className="w-full h-full object-cover" />
-            <span className="absolute top-3 left-3 text-[9px] uppercase tracking-[0.2em] font-sans bg-[#121212]/80 text-[#C5A059] px-2 py-1">
-              Render
-            </span>
-          </div>
-          <p className="mt-3 text-sm font-serif font-light text-white">{r.title}</p>
-        </li>
-      ))}
-    </ul>
-    <figcaption className="mt-6 text-[11px] font-light text-[#C4B9A8]">{note}</figcaption>
-  </figure>
-);
+  );
+};
