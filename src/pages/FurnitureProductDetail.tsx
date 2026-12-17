@@ -282,7 +282,7 @@ export const FurnitureProductDetail: React.FC = () => {
             <div className="grid grid-cols-2 gap-4">
               <a
                 href={whatsappLink(
-                  `Hello MADIO, I'd like details on ${product.name} (code ${product.sku}): ${absoluteUrl(path)}`
+                  `Hello MADIO, I'd like details on ${product.name} (code ${product.sku}): ${absoluteUrl(`/furniture/${product.category}/${product.id}`)}`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
