@@ -304,7 +304,7 @@ export const collectionsData: Collection[] = [
       substrate: "Interior walls; MDF and wood after two coats of oil-based primer",
       coverage: "0.27 - 0.36 kg / m² (2 coats; 30-40 sq ft per kg)",
       voc: "",
-      packageSizes: "1 kg, 5 kg and 20 kg",
+      packageSizes: "1 kg, 5 kg, 20 kg",
       recommendedTools: "Natural bristle brush, sponge, roller"
     },
     image: limewashSwatch,
@@ -362,13 +362,13 @@ export const collectionsData: Collection[] = [
     shadePrefix: "ASL 01 to ASL 40",
     shades: [],
     specs: {
-      application: "Two coats of matching primer, then two trowelled coats of Silcol diluted with 10-15% water, finished with two coats of clear protective coat. Can also be sprayed.",
+      application: "Two coats of matching primer, then two trowelled coats of Silcol diluted with 10-15% water, finished with two coats of clear protective coat. For spraying, use a 4 to 10 mm nozzle.",
       thickness: "2 - 3 mm (2 coats)",
       substrate: "Interior and exterior walls; MDF and wood after two coats of oil-based primer",
       coverage: "3.3 - 3.8 kg / m² (2 coats; 80-90 sq ft per 28 kg)",
       voc: "",
-      packageSizes: "5 kg and 28 kg",
-      recommendedTools: "Trowel, or spray gun with a 4-10 mm nozzle"
+      packageSizes: "5 kg, 28 kg",
+      recommendedTools: "Trowel, or spray gun"
     },
     image: silcolSwatch,
     textureImage: silcolSwatch,
