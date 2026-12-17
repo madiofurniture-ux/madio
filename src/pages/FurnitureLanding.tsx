@@ -179,6 +179,13 @@ export const FurnitureLanding: React.FC = () => {
             Request a Quote
           </Link>
         </div>
+        <Link
+          to="/visit"
+          className="mt-6 text-[11px] uppercase tracking-[0.25em] font-sans text-white/80 hover:text-[#C5A059] transition-colors duration-300 animate-fade-in-up"
+          style={{ animationDelay: "0.5s" }}
+        >
+          Or book a visit to the Experience Center &rarr;
+        </Link>
       </div>
 
       <ScrollCue />
@@ -277,19 +284,19 @@ export const FurnitureLanding: React.FC = () => {
         </p>
         <div className="flex flex-col sm:flex-row gap-4">
           <Link
-            to="/contact?source=furniture"
+            to="/architects"
             className="inline-flex items-center space-x-2 text-white px-8 py-3.5 text-xs uppercase tracking-[0.25em] font-sans font-medium hover:opacity-90 transition-opacity duration-300 reveal-on-scroll"
             style={{ backgroundColor: FURNITURE_ACCENT }}
           >
-            <span>Enquire</span>
+            <span>For Architects &amp; Designers</span>
             <ArrowRight size={13} />
           </Link>
-          <a
-            href="#experience-center"
+          <Link
+            to="/visit"
             className="inline-flex items-center space-x-2 border border-[#121212] text-[#121212] px-8 py-3.5 text-xs uppercase tracking-[0.25em] font-sans font-medium hover:border-[#C5A059] hover:text-[#C5A059] transition-all duration-300 reveal-on-scroll"
           >
-            <span>Visit the Experience Center</span>
-          </a>
+            <span>Book a Visit</span>
+          </Link>
         </div>
       </div>
     </section>
@@ -315,7 +322,11 @@ export const FurnitureLanding: React.FC = () => {
           <p className="mt-4 max-w-md text-sm text-[#6B6B6B] font-light leading-relaxed">
             Every finish, system and fitting across Madio Furniture, Madio Doors
             and Windows, and Madio Architectural Plasters is on display. Walk in for a private design
-            consultation, or book a slot in advance.
+            consultation, or{" "}
+            <Link to="/visit" className="text-[#121212] underline underline-offset-4 hover:text-[#C5A059]">
+              book a slot in advance
+            </Link>
+            .
           </p>
 
           <div className="mt-8 space-y-4">
@@ -341,6 +352,13 @@ export const FurnitureLanding: React.FC = () => {
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              to="/visit"
+              className="inline-flex items-center space-x-2 bg-[#C5A059] text-white px-6 py-3 text-xs uppercase tracking-[0.2em] font-sans font-medium hover:bg-[#121212] transition-colors duration-300"
+            >
+              <Clock size={14} />
+              <span>Book a Visit</span>
+            </Link>
             <a
               href="https://wa.me/919948601899"
               target="_blank"

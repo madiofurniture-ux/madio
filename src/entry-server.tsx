@@ -33,6 +33,9 @@ export function getRoutes(): string[] {
   const routes = new Set<string>([
     "/",
     "/contact",
+    "/about",
+    "/architects",
+    "/visit",
     "/doors-windows",
     "/doors-windows/systems",
     "/doors-windows/design-materials",

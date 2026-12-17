@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, useParams, Navigate } from "react-router-dom";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, MessageCircle, MapPin } from "lucide-react";
+import { whatsappLink } from "../data/business";
 import {
   furnitureCategories,
   getProductsByCategory,
@@ -278,6 +279,26 @@ export const FurnitureProductDetail: React.FC = () => {
               <span>Request a Quote</span>
               <ArrowRight size={13} />
             </Link>
+            <div className="grid grid-cols-2 gap-4">
+              <a
+                href={whatsappLink(
+                  `Hello MADIO, I'd like details on ${product.name} (code ${product.sku}): ${absoluteUrl(path)}`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center space-x-2 py-4 text-[10px] uppercase tracking-[0.2em] font-sans font-medium border border-[#25D366] text-[#128C7E] hover:bg-[#25D366] hover:text-white transition-all duration-300"
+              >
+                <MessageCircle size={13} />
+                <span>WhatsApp</span>
+              </a>
+              <Link
+                to="/visit"
+                className="flex items-center justify-center space-x-2 py-4 text-[10px] uppercase tracking-[0.2em] font-sans font-medium border border-[#C5A059] text-[#121212] hover:bg-[#C5A059] hover:text-white transition-all duration-300"
+              >
+                <MapPin size={13} />
+                <span>See it in person</span>
+              </Link>
+            </div>
             <Link
               to={`/furniture/${category}`}
               className="flex items-center justify-center space-x-2 w-full py-4 text-xs uppercase tracking-[0.25em] font-sans font-medium border border-[#EBE8E2] text-[#6B6B6B] hover:border-[#121212] hover:text-[#121212] transition-all duration-300"

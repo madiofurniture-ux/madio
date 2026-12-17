@@ -270,6 +270,12 @@ export const FurnitureCategoryPage: React.FC = () => {
                 <ArrowRight size={13} />
               </Link>
               <Link
+                to="/visit"
+                className="inline-flex items-center space-x-2 px-8 py-4 text-xs uppercase tracking-[0.25em] font-sans font-medium border border-[#C5A059] text-[#121212] hover:bg-[#C5A059] hover:text-white transition-all duration-300"
+              >
+                <span>Book a Visit</span>
+              </Link>
+              <Link
                 to="/"
                 className="inline-flex items-center space-x-2 px-8 py-4 text-xs uppercase tracking-[0.25em] font-sans font-medium border border-[#EBE8E2] text-[#6B6B6B] hover:border-[#121212] hover:text-[#121212] transition-all duration-300"
               >

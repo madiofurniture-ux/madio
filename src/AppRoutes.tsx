@@ -29,6 +29,9 @@ const TextureGallery = page(() => import("./pages/TextureGallery"), "TextureGall
 const ColorCollections = page(() => import("./pages/ColorCollections"), "ColorCollections");
 const Contact = page(() => import("./pages/Contact"), "Contact");
 const Stencils = page(() => import("./pages/Stencils"), "Stencils");
+const AboutMadio = page(() => import("./pages/AboutMadio"), "AboutMadio");
+const Architects = page(() => import("./pages/Architects"), "Architects");
+const VisitExperienceCenter = page(() => import("./pages/VisitExperienceCenter"), "VisitExperienceCenter");
 const AdminUpload = page(() => import("./pages/admin/AdminUpload"), "AdminUpload");
 
 export const AppRoutes: React.FC = () => (
@@ -49,6 +52,11 @@ export const AppRoutes: React.FC = () => (
 
         {/* Contact Page */}
         <Route path="contact" element={<Contact />} />
+
+        {/* Group pages: about MADIO, trade programme, Experience Center visits */}
+        <Route path="about" element={<AboutMadio />} />
+        <Route path="architects" element={<Architects />} />
+        <Route path="visit" element={<VisitExperienceCenter />} />
 
         {/* Furniture Subpages */}
         <Route path="furniture">

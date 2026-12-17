@@ -28,6 +28,14 @@ export const MadioHeader: React.FC = () => {
     { path: "/contact?source=general",       label: "Contact" },
   ];
 
+  // Group pages, listed in the mobile menu and the Site Navigation drawer
+  // (the desktop bar keeps to the three brands plus Contact).
+  const groupLinks = [
+    { path: "/visit",      label: "Book a Visit" },
+    { path: "/architects", label: "For Architects & Designers" },
+    { path: "/about",      label: "About MADIO" },
+  ];
+
   // MAP vertical subpages
   const mapSubLinks = [
     { path: "/map/about",    label: "About" },
@@ -116,10 +124,18 @@ export const MadioHeader: React.FC = () => {
           <div className="flex items-center space-x-6 shrink-0">
             <a
               href="mailto:info@madio.in"
-              className="hidden xl:block text-[11px] tracking-[0.15em] uppercase font-sans transition-colors duration-300 text-white/50 hover:text-[#C5A059]"
+              className="hidden 2xl:block text-[11px] tracking-[0.15em] uppercase font-sans transition-colors duration-300 text-white/50 hover:text-[#C5A059]"
             >
               info@madio.in
             </a>
+
+            {/* Primary walk-in call to action, on every page from tablet up */}
+            <Link
+              to="/visit"
+              className="hidden md:inline-flex items-center px-4 py-2 text-[10px] tracking-[0.2em] uppercase font-sans font-medium border border-[#C5A059] text-[#C5A059] hover:bg-[#C5A059] hover:text-white transition-colors duration-300 whitespace-nowrap"
+            >
+              Book a Visit
+            </Link>
 
             {/* Desktop MAP Hamburger Button — visible on every page so MAP
                 subpages are reachable without first navigating into /map */}
@@ -184,6 +200,21 @@ export const MadioHeader: React.FC = () => {
               )}
             </div>
           ))}
+          <div className="pt-6 border-t border-white/10 flex flex-col space-y-4">
+            {groupLinks.map((link) => (
+              <NavLink
+                key={link.path}
+                to={link.path}
+                className={({ isActive }) =>
+                  `text-lg font-serif tracking-[0.04em] font-light transition-colors duration-300 ${
+                    isActive ? "text-[#C5A059]" : "text-white/75 hover:text-white"
+                  }`
+                }
+              >
+                {link.label}
+              </NavLink>
+            ))}
+          </div>
         </div>
         <div className="p-10 border-t border-white/10 bg-white/5 shrink-0">
           <p className="text-[10px] tracking-[0.2em] uppercase text-[#C5A059] font-sans mb-2">
@@ -231,6 +262,19 @@ export const MadioHeader: React.FC = () => {
                   key={link.path}
                   to={link.path}
                   end={link.path === "/"}
+                  className={({ isActive }) =>
+                    `text-base font-serif tracking-wide font-light transition-all duration-300 ${
+                      isActive ? "text-[#C5A059] pl-4 border-l-2 border-[#C5A059]" : "text-[#121212] hover:text-[#C5A059]"
+                    }`
+                  }
+                >
+                  {link.label}
+                </NavLink>
+              ))}
+              {groupLinks.map((link) => (
+                <NavLink
+                  key={link.path}
+                  to={link.path}
                   className={({ isActive }) =>
                     `text-base font-serif tracking-wide font-light transition-all duration-300 ${
                       isActive ? "text-[#C5A059] pl-4 border-l-2 border-[#C5A059]" : "text-[#121212] hover:text-[#C5A059]"

@@ -118,3 +118,53 @@ export function collectionFaqs(c: CollectionFaqSource): Faq[] {
   });
   return out;
 }
+
+// For Architects & Designers page (/architects). Facts only from elsewhere on
+// the site: the Experience Center, MAP sample boards (MAP finishes page), the
+// Doors & Windows architect services and technical resources.
+export const architectFaqs: Faq[] = [
+  {
+    q: "Does MADIO work with architects, interior designers and builders?",
+    a: "Yes. Architects, interior designers, builders and developers can specify furniture, decorative plaster finishes and aluminium door and window systems from one place: Madio Furniture, Madio Architectural Plasters (MAP) and Madio Doors and Windows.",
+  },
+  {
+    q: "Can I bring my client to the Madio Experience Center?",
+    a: `Yes. The Madio Experience Center at ${ADDRESS} is open every day from 10:00 AM to 8:00 PM, with furniture, MAP finishes and door and window systems on display. Book a slot on the website so a consultant is ready for your client.`,
+  },
+  {
+    q: "Can I get MAP finish samples sent to my office?",
+    a: "Yes. Madio Architectural Plasters couriers customised physical mock-up boards to architecture offices across India. Request them through the For Architects page, the contact page or WhatsApp at +91 99486 01899.",
+  },
+  {
+    q: "Where are specifications and technical documents?",
+    a: "Each MAP finish has its own page with thickness, substrates, coverage and VOC where published. Madio Doors and Windows lists its technical resources, including a downloadable opening types catalogue, on its resources page. Other documents are shared on request.",
+  },
+  {
+    q: "How does MADIO support a door and window specification?",
+    a: "Madio Doors and Windows supports design teams with architectural consultation, system selection, material and dimensional coordination, project quotations, installation coordination and project handover.",
+  },
+];
+
+// Visit page (/visit).
+export const visitFaqs: Faq[] = [
+  {
+    q: "Where is the Madio Experience Center?",
+    a: `${ADDRESS}. Use the Get Directions button on the visit page to open the location in Google Maps.`,
+  },
+  {
+    q: "When is the Madio Experience Center open?",
+    a: "Every day, from 10:00 AM to 8:00 PM.",
+  },
+  {
+    q: "Do I need an appointment to visit?",
+    a: "No. You can walk in any day during opening hours. Booking a slot in advance lets the team prepare for your project and keep a design consultant free for you.",
+  },
+  {
+    q: "What can I see at the Experience Center?",
+    a: "Furniture from Madio Furniture, finishes from Madio Architectural Plasters (MAP) such as microcement and Venetian plaster, and aluminium door and window systems from Madio Doors and Windows, all in one place.",
+  },
+  {
+    q: "What should I bring to a design consultation?",
+    a: "A floor plan, drawings, site photos or rough measurements help the team give specific suggestions for furniture, finishes and openings.",
+  },
+];
