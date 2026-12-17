@@ -50,7 +50,7 @@ export function systemFaqs(s: DWSystem): Faq[] {
     out.push({ q: `What glass does the ${s.name} take?`, a: `${glass.label}: ${glass.value}.` });
   }
 
-  const lock = rowValue(s, /lock/i);
+  const lock = rowValue(s, /locking type/i) ?? rowValue(s, /^(?!.*interlock).*lock/i);
   if (lock && filled(lock.value)) {
     out.push({ q: `What locking does the ${s.name} use?`, a: `${lock.label}: ${lock.value}.` });
   }
