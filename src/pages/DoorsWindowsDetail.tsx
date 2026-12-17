@@ -10,7 +10,11 @@ import {
 } from "../data/doorsWindows";
 import type { DWCategoryPhoto } from "../data/doorsWindows";
 import { usePageMeta } from "../hooks/usePageMeta";
-import { absoluteUrl, breadcrumbJsonLd } from "../lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, faqJsonLd } from "../lib/seo";
+import { imperialOf } from "../lib/units";
+import { systemFaqs } from "../data/dwSystemFaqs";
+import { FaqSection } from "../components/FaqSection";
+import { ExperienceCenterBand } from "../components/ExperienceCenterBand";
 import { madioProcess } from "../data/doorsWindows";
 import { DW_BASE, dwApplicationGroups, hasPublicPage, resourcesForSystem, dwResources } from "../data/dwArchitect";
 import { ConsultBand } from "../components/dw/DWUI";
@@ -140,6 +144,7 @@ export const DoorsWindowsDetail: React.FC = () => {
                     ...(system.images[0] ? { image: system.images[0] } : {}),
                     additionalProperty: system.specRows.map((r) => ({ "@type": "PropertyValue", name: r.label, value: r.value })),
                   },
+                  ...(meta.isPopulated ? [faqJsonLd(systemFaqs(system))] : []),
                 ]
               : []),
           ],
@@ -260,6 +265,24 @@ export const DoorsWindowsDetail: React.FC = () => {
                   </ul>
                 </div>
               )}
+
+              {dwApplicationGroups.some((g) => g.systemIds.includes(system.id)) && (
+                <div className="border-t border-[#EBE8E2] pt-6">
+                  <h2 className="text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#121212] mb-4">
+                    Where it fits
+                  </h2>
+                  <ul className="space-y-4">
+                    {dwApplicationGroups
+                      .filter((g) => g.systemIds.includes(system.id))
+                      .map((g) => (
+                        <li key={g.id}>
+                          <p className="text-sm font-serif text-[#121212] mb-1">{g.title}</p>
+                          <p className="text-xs text-[#6B6B6B] font-light leading-relaxed">{g.body}</p>
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              )}
             </div>
 
             {/* Right: specs + warranty + CTA */}
@@ -274,11 +297,18 @@ export const DoorsWindowsDetail: React.FC = () => {
                   {system.specRows.map((row) => (
                     <div key={row.label} className="grid grid-cols-5 py-3.5 border-b border-[#EBE8E2]">
                       <dt className="col-span-2 text-[#6B6B6B] font-light">{row.label}</dt>
-                      <dd className="col-span-3 text-[#121212] font-medium pl-4 leading-relaxed">{row.value}</dd>
+                      <dd className="col-span-3 text-[#121212] font-medium pl-4 leading-relaxed">
+                        {row.value}
+                        {imperialOf(row.value) && (
+                          <span className="block text-[10px] text-[#6B6B6B] font-light mt-0.5">{imperialOf(row.value)}</span>
+                        )}
+                      </dd>
                     </div>
                   ))}
                 </dl>
-                <p className="mt-3 text-[10px] text-[#6B6B6B] font-light">From the Madio Doors &amp; Windows 2026 product catalogue.</p>
+                <p className="mt-3 text-[10px] text-[#6B6B6B] font-light">
+                  From the Madio Doors &amp; Windows 2026 product catalogue. Metric values are the specification; inch and pound figures are conversions for reference.
+                </p>
               </div>
 
               {/* Warranty callout — hasValue-gated, per-product (see doorsWindows.ts correction note) */}
@@ -438,8 +468,29 @@ export const DoorsWindowsDetail: React.FC = () => {
                 </Link>
               ))}
           </div>
+          <p className="mt-8 text-xs text-[#6B6B6B] font-light">
+            Finishing the walls around the opening?{" "}
+            <Link to="/map/products" className="text-[#C5A059] hover:underline">
+              See Madio Architectural Plasters finishes
+            </Link>
+            .
+          </p>
         </div>
       </section>
+
+      {meta.isPopulated && system && (
+        <FaqSection
+          items={systemFaqs(system)}
+          eyebrow="Specifier questions"
+          title={
+            <>
+              The {system.name}, <span className="italic text-[#C5A059]">answered</span>.
+            </>
+          }
+        />
+      )}
+
+      <ExperienceCenterBand product={`the ${meta.name}`} brand="Madio Doors and Windows" />
 
       <ConsultBand system={meta.id} />
     </div>
