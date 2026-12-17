@@ -553,7 +553,7 @@ export const DWAdLanding: React.FC = () => {
                 )}
                 {g.visual && (
                   <figcaption className="absolute bottom-0 left-0 right-0 bg-[#121212]/70 text-[9px] uppercase tracking-[0.15em] font-sans text-white/80 px-3 py-1.5">
-                    Catalogue imagery, illustrative
+                    From the Madio 2026 catalogue
                   </figcaption>
                 )}
               </figure>
@@ -840,7 +840,7 @@ export const DWAdLanding: React.FC = () => {
             <Link to="/" className="hover:text-white">madio.in</Link>
           </p>
         </div>
-        <p className="max-w-7xl mx-auto mt-4 text-white/30">Catalogue imagery is illustrative. Specifications follow the Madio 2026 catalogue; final configurations are confirmed at site measurement.</p>
+        <p className="max-w-7xl mx-auto mt-4 text-white/30">Pictures and specifications follow the Madio 2026 catalogue; final configurations are confirmed at site measurement.</p>
       </footer>
 
       {/* Sticky action bar on mobile. */}

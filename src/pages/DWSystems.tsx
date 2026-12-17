@@ -7,8 +7,8 @@ import { DW_BASE, dwApplicationGroups, hasPublicPage } from "../data/dwArchitect
 import { usePageMeta } from "../hooks/usePageMeta";
 import { breadcrumbJsonLd, absoluteUrl } from "../lib/seo";
 import { responsiveImg } from "../lib/image";
-import { ConsultBand, DWPageHero, Hatch, RenderGallery, SectionHeading } from "../components/dw/DWUI";
-import { DW_RENDER_NOTE, dwRenders } from "../data/dwRenders";
+import { ConsultBand, DWPageHero, OpeningTypes, SectionHeading } from "../components/dw/DWUI";
+import { Elevation, elevationFor } from "../components/dw/Elevation";
 
 const keySpecs = (id: DWCategoryId): string[] => {
   const s = getSystemById(id);
@@ -32,7 +32,7 @@ const SystemCard: React.FC<{ id: DWCategoryId }> = ({ id }) => {
 
   const body = (
     <>
-      <div className={`relative overflow-hidden bg-[#EBE8E2] ${thumb ? "aspect-[4/3]" : "h-16 md:h-24"}`}>
+      <div className={`relative overflow-hidden bg-[#EBE8E2] ${thumb || system ? "aspect-[4/3]" : "h-16 md:h-24"}`}>
         {thumb ? (
           <img
             {...responsiveImg(thumb, "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw", 600)}
@@ -40,9 +40,15 @@ const SystemCard: React.FC<{ id: DWCategoryId }> = ({ id }) => {
             loading="lazy"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
-        ) : (
-          <Hatch opacity={0.06} />
-        )}
+        ) : system ? (
+          <Elevation
+            type={elevationFor(system.id, system.family)}
+            title={`${meta.name} elevation`}
+            heightLabel={system.specs.maxHeight && `up to ${system.specs.maxHeight}`}
+            noteLabel={system.specs.interlock && `${system.specs.interlock} interlock`}
+            className="w-full h-full p-6 text-[#121212]/70"
+          />
+        ) : null}
       </div>
       <div className="p-6 flex flex-col flex-grow">
         {system?.badge && (
@@ -151,9 +157,9 @@ export const DWSystems: React.FC = () => {
                 How the systems <span className="italic text-[#C5A059]">come together.</span>
               </>
             }
-            intro="Sliding, slide & fold, casement, door and fixed configurations, visualised. Every opening is configured and sized to the project after site measurement."
+            intro="Sliding, slide & fold, casement, fixed and combination openings, drawn as elevations. Every opening is configured and sized to the project after site measurement."
           />
-          <RenderGallery dark renders={dwRenders} note={DW_RENDER_NOTE} />
+          <OpeningTypes dark />
           <Link
             to={`${DW_BASE}/design-materials#configurations`}
             className="mt-8 text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-[#C5A059] inline-flex items-center gap-1.5"
@@ -165,11 +171,11 @@ export const DWSystems: React.FC = () => {
 
       <section className="border-t border-[#EBE8E2] py-14 px-6 md:px-12">
         <div className="max-w-7xl mx-auto text-sm text-[#6B6B6B] font-light leading-relaxed max-w-3xl">
-          Card images are renders or illustrative catalogue visuals, not Madio installations; see{" "}
+          Installed work is on the{" "}
           <Link to={`${DW_BASE}/projects`} className="text-[#121212] underline underline-offset-4 hover:text-[#C5A059]">
             projects
           </Link>{" "}
-          for installed work. Fixed glazing, combination units and integrated insect mesh are configured within these systems. See{" "}
+          page. Fixed glazing, combination units and integrated insect mesh are configured within these systems. See{" "}
           <Link to={`${DW_BASE}/design-materials#configurations`} className="text-[#121212] underline underline-offset-4 hover:text-[#C5A059]">
             opening configurations
           </Link>{" "}
