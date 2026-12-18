@@ -355,9 +355,11 @@ export const Products: React.FC = () => {
                         loading="lazy"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
-                      <div className="absolute bottom-3 right-3 bg-[#121212]/95 text-white text-[9px] tracking-widest uppercase font-sans px-3 py-1 font-light">
-                        {col.shadesCount}
-                      </div>
+                      {hasValue(col.shadesCount) && (
+                        <div className="absolute bottom-3 right-3 bg-[#121212]/95 text-white text-[9px] tracking-widest uppercase font-sans px-3 py-1 font-light">
+                          {col.shadesCount}
+                        </div>
+                      )}
                     </div>
 
                     {/* Collection Info */}

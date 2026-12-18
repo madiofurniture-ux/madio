@@ -16,6 +16,9 @@ import { ScrollCue } from "../components/ScrollCue";
 import { WhoWeWorkWith, ProjectSteps } from "../components/PeopleAndProcess";
 import mapLogo from "../assets/brand/map-logo-white.webp";
 
+// Placeholder values ("TODO" or empty) in the data stay off the page.
+const hasValue = (v: string) => v.trim() !== "" && v.trim().toLowerCase() !== "todo";
+
 export const Home: React.FC = () => {
   usePageMeta(
     "Madio Architectural Plasters (MAP) | Microcement & Venetian Plaster, Hyderabad",
@@ -161,9 +164,11 @@ export const Home: React.FC = () => {
                       alt={col.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
-                    <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-1.5 text-[10px] tracking-widest uppercase font-sans text-[#121212]">
-                      {col.shadesCount}
-                    </div>
+                    {hasValue(col.shadesCount) && (
+                      <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-1.5 text-[10px] tracking-widest uppercase font-sans text-[#121212]">
+                        {col.shadesCount}
+                      </div>
+                    )}
                   </div>
                   <div className="p-8 md:p-10">
                     <span className="text-[10px] tracking-[0.2em] uppercase text-[#C5A059] font-sans font-semibold mb-2 block">
