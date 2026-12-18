@@ -133,8 +133,8 @@ const CategoryCard: React.FC<{ cat: DWCategoryMeta; index: number }> = ({ cat, i
 
 export const DoorsWindows: React.FC = () => {
   usePageMeta(
-    "Madio Doors & Windows | Architectural Aluminium Systems, Hyderabad",
-    "Premium architectural aluminium by Madio: ultra-slim sliding systems, casement doors and windows, glass partitions and motorised integrated blinds, with imported European hardware and a " + DW_WARRANTY.replace(" Years", "-year") + " warranty per system.",
+    "Aluminium Windows & Doors in Hyderabad | Madio Doors & Windows",
+    "Aluminium sliding windows and doors, casement windows, mosquito mesh options, glass partitions and motorised blinds, measured and installed across Hyderabad, with imported European hardware and a " + DW_WARRANTY.replace(" Years", "-year") + " warranty per system.",
     {
       jsonLd: [
         breadcrumbJsonLd([
@@ -249,6 +249,24 @@ export const DoorsWindows: React.FC = () => {
         <p className="text-sm text-[#6B6B6B] font-light leading-relaxed">
           We work with architects, builders, interior designers and homeowners, from the first drawing to the finished opening, and we stay in touch after handover. Come and slide the doors yourself at the Experience Center in Kondapur, any day from 10 AM to 8 PM.
         </p>
+      </div>
+    </section>
+
+    {/* Quick routes to the two most searched opening types. */}
+    <section className="bg-white border-t border-[#EBE8E2] py-14 px-6 md:px-12">
+      <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-6">
+        <Link to={`${DW_BASE}/sliding-windows-doors`} className="group block border border-[#EBE8E2] p-8 hover:border-[#C5A059] transition-colors">
+          <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium text-[#C5A059]">Sliding</span>
+          <h2 className="text-xl font-serif font-light text-[#121212] mt-3 mb-3">Aluminium sliding windows &amp; doors</h2>
+          <p className="text-sm text-[#6B6B6B] font-light leading-relaxed mb-4">2-track, 3-track, centre-opening, lift &amp; slide and slim-line sliding, with the system that suits each opening.</p>
+          <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-[#121212] group-hover:text-[#C5A059]">See sliding types <ArrowRight size={11} /></span>
+        </Link>
+        <Link to={`${DW_BASE}/mosquito-mesh`} className="group block border border-[#EBE8E2] p-8 hover:border-[#C5A059] transition-colors">
+          <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium text-[#C5A059]">Mosquito mesh</span>
+          <h2 className="text-xl font-serif font-light text-[#121212] mt-3 mb-3">Windows &amp; doors with mosquito mesh</h2>
+          <p className="text-sm text-[#6B6B6B] font-light leading-relaxed mb-4">A mesh shutter on the third track, or a hinged or roller mesh on casements, in SS 304 or fibreglass.</p>
+          <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-[#121212] group-hover:text-[#C5A059]">See mesh options <ArrowRight size={11} /></span>
+        </Link>
       </div>
     </section>
 

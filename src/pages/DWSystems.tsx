@@ -183,6 +183,14 @@ export const DWSystems: React.FC = () => {
           <Link to={`${DW_BASE}/design-materials#mesh`} className="text-[#121212] underline underline-offset-4 hover:text-[#C5A059]">
             insect mesh options
           </Link>
+          , or go straight to{" "}
+          <Link to={`${DW_BASE}/sliding-windows-doors`} className="text-[#121212] underline underline-offset-4 hover:text-[#C5A059]">
+            sliding windows and doors
+          </Link>{" "}
+          and{" "}
+          <Link to={`${DW_BASE}/mosquito-mesh`} className="text-[#121212] underline underline-offset-4 hover:text-[#C5A059]">
+            windows with mosquito mesh
+          </Link>
           .
         </div>
       </section>
