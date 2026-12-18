@@ -335,7 +335,7 @@ export const Products: React.FC = () => {
                 The MAP <span className="italic font-normal text-[#C5A059]">Collections</span>
               </h1>
               <p className="text-sm md:text-base text-[#6B6B6B] font-light leading-relaxed">
-                Explore our official architectural coating systems — premium interiors, facade treatments, concrete installations, and luxury metallic reflections.
+                Every finish we make, from calm concrete-like microcement to glowing Venetian plaster, weathered facades and soft metallics. Open one to see where it works best, then ask us for a sample board to see it in your own light.
               </p>
             </div>
 
