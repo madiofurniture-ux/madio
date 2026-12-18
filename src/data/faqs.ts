@@ -143,6 +143,14 @@ export const architectFaqs: Faq[] = [
     q: "How does MADIO support a door and window specification?",
     a: "Madio Doors and Windows supports design teams with architectural consultation, system selection, material and dimensional coordination, project quotations, installation coordination and project handover.",
   },
+  {
+    q: "What warranty comes with Madio doors and windows?",
+    a: "Each Madio Doors and Windows system has a 10-year warranty, documented per system at handover.",
+  },
+  {
+    q: "How do I start a project with MADIO?",
+    a: "Send your project type, stage, openings or areas and timeline on WhatsApp at +91 99486 01899, email info@madio.in, register on the For Architects page, or walk into the Madio Experience Center in Kondapur.",
+  },
 ];
 
 // Visit page (/visit).
@@ -166,5 +174,30 @@ export const visitFaqs: Faq[] = [
   {
     q: "What should I bring to a design consultation?",
     a: "A floor plan, drawings, site photos or rough measurements help the team give specific suggestions for furniture, finishes and openings.",
+  },
+];
+
+// Sustainability page (/sustainability). Only published product facts:
+// Doors & Windows materials and standards, MAP finish specs (collections.ts).
+export const sustainabilityFaqs: Faq[] = [
+  {
+    q: "Are Madio aluminium doors and windows recyclable?",
+    a: "Yes. Madio Doors and Windows systems are made in 6063-T5 architectural-grade aluminium, which is 100% recyclable without loss of quality.",
+  },
+  {
+    q: "Do Madio windows help keep rooms cooler?",
+    a: "Thermal-break technology limits heat transfer through the frame, and every Madio system accepts single, double-glazed (DGU) or laminated glass, so sun-facing openings can be specified with double glazing.",
+  },
+  {
+    q: "Which Madio Architectural Plasters finishes are low-VOC?",
+    a: "Aar Coat is zero-VOC. Cimento is ultra-low VOC and water-based, and Oyster is ultra-low VOC. EarthCrete, Exterior Stucco and 2D Metallics are low-VOC. Each finish page lists its VOC rating where it is published.",
+  },
+  {
+    q: "Can a floor or wall be renovated without breaking the old tiles?",
+    a: "EarthCrete microcement can be applied directly over existing tiles once the glaze is sanded off and the joints are filled, which cuts demolition, dust and time on a renovation.",
+  },
+  {
+    q: "How long are Madio door and window systems covered?",
+    a: "Each Madio Doors and Windows system has a 10-year warranty, documented per system at handover, with annual maintenance guidance and lifetime technical support.",
   },
 ];

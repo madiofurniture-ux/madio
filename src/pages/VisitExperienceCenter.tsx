@@ -6,6 +6,7 @@ import { absoluteUrl, breadcrumbJsonLd, faqJsonLd } from "../lib/seo";
 import { visitFaqs } from "../data/faqs";
 import { FaqSection } from "../components/FaqSection";
 import { LeadForm } from "../components/LeadForm";
+import { ProjectJourney } from "../components/StorySections";
 import { BRANDS, EXPERIENCE_CENTER, PHONES, whatsappLink } from "../data/business";
 import heroImg from "../assets/furniture/home-hero.jpeg";
 
@@ -130,11 +131,20 @@ export const VisitExperienceCenter: React.FC = () => {
             ))}
           </div>
           <p className="mt-10 text-sm text-[#6B6B6B] font-light leading-relaxed max-w-2xl">
-            Bring a floor plan, drawings, site photos or rough measurements and we can talk specifics: which pieces fit,
-            which finish suits each wall, and which system suits each opening.
+            Sit on the sofa, run a hand over the plaster, slide the door. Bring a floor plan, drawings, site photos or
+            rough measurements and we can talk specifics: which pieces fit, which finish suits each wall, and which
+            system suits each opening. We listen first, then suggest.
           </p>
         </div>
       </section>
+
+      <ProjectJourney
+        title={
+          <>
+            What happens <span className="italic text-[#C5A059]">after your visit.</span>
+          </>
+        }
+      />
 
       {/* Booking */}
       <section id="book" className="bg-white border-t border-[#EBE8E2] py-20 md:py-28 px-6 md:px-12 scroll-mt-24">

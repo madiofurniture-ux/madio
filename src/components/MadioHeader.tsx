@@ -34,6 +34,7 @@ export const MadioHeader: React.FC = () => {
     { path: "/visit",      label: "Book a Visit" },
     { path: "/architects", label: "For Architects & Designers" },
     { path: "/about",      label: "About MADIO" },
+    { path: "/sustainability", label: "Sustainability" },
   ];
 
   // MAP vertical subpages
