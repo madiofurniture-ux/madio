@@ -6,12 +6,14 @@ import { absoluteUrl, breadcrumbJsonLd, faqJsonLd } from "../lib/seo";
 import { groupFaqs } from "../data/faqs";
 import { FaqSection } from "../components/FaqSection";
 import { BRANDS, EMAIL, EXPERIENCE_CENTER, PHONES } from "../data/business";
+import { ProjectJourney, SustainabilityTeaser, WelcomeSection, WhoWeWorkWith } from "../components/StorySections";
 import heroImg from "../assets/products/marbre/3.jpg";
 
-// Group "About" page: who MADIO is, the three brands, where to see them and
-// who it works with. Every statement repeats a fact already published on the
-// site. Founding year, team, project references and certifications are not
-// shown because they haven't been supplied yet; add them here when they are.
+// Group "About" page: who MADIO is, the three brands, who it works with, how
+// a project runs and where to see it all. Every statement repeats a fact
+// already published on the site. Still to come from the owner (see the gap
+// list in src/data/story.ts): the founding story in his own words, a team
+// photo with names, project references and any certifications.
 export const AboutMadio: React.FC = () => {
   usePageMeta(
     "About MADIO | Furniture, Architectural Plasters, Doors & Windows, Hyderabad",
@@ -43,22 +45,30 @@ export const AboutMadio: React.FC = () => {
         <div className="relative max-w-5xl mx-auto">
           <span className="text-[10px] tracking-[0.3em] uppercase font-sans text-[#C5A059] block mb-6">About MADIO</span>
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-light leading-[1.08]">
-            A Hyderabad house of <span className="italic text-[#C5A059]">three design brands.</span>
+            Spaces shaped by craft, <span className="italic text-[#C5A059]">chosen together.</span>
           </h1>
           <p className="mt-8 max-w-2xl text-sm md:text-lg font-light text-[#F4F1EA]/90 leading-relaxed">
-            MADIO, also known as Madio Gruppo, brings together furniture, architectural plaster finishes and aluminium
-            door and window systems for homes, villas, hospitality and commercial interiors, with all three on show at
-            one Experience Center in Kondapur.
+            MADIO, also known as Madio Gruppo, is a Hyderabad design house of three brands: furniture, architectural
+            plaster finishes, and aluminium door and window systems. Architects, builders, homeowners and hospitality
+            teams come to one Experience Center in Kondapur to see them side by side, and work with one team from the
+            first conversation to handover.
           </p>
         </div>
       </section>
+
+      <WelcomeSection aboutLink={false} />
 
       {/* Brands */}
       <section className="py-20 md:py-28 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-serif font-light text-[#121212] leading-snug">
-            The <span className="italic text-[#C5A059]">brands.</span>
+            Three brands, <span className="italic text-[#C5A059]">one team.</span>
           </h2>
+          <p className="mt-4 max-w-2xl text-sm md:text-base text-[#6B6B6B] font-light leading-relaxed">
+            Each brand has its own specialists, and they work as one when a project needs all three. Madio
+            Architectural Plasters also supplies projects across India and couriers mock-up boards to architecture
+            offices nationwide.
+          </p>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-px bg-[#EBE8E2] border border-[#EBE8E2]">
             {BRANDS.map((b) => (
               <Link key={b.key} to={b.href} className="group bg-white p-8 md:p-10 flex flex-col hover:bg-[#F4F1EA] transition-colors">
@@ -73,37 +83,29 @@ export const AboutMadio: React.FC = () => {
         </div>
       </section>
 
-      {/* Who we work with + where */}
-      <section className="bg-white border-y border-[#EBE8E2] py-20 md:py-28 px-6 md:px-12">
+      <WhoWeWorkWith />
+
+      <ProjectJourney />
+
+      <SustainabilityTeaser />
+
+      {/* Where to find us */}
+      <section className="bg-white border-b border-[#EBE8E2] py-20 md:py-28 px-6 md:px-12">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
           <div>
-            <h2 className="text-3xl font-serif font-light text-[#121212] leading-snug">
-              Who we <span className="italic text-[#C5A059]">work with.</span>
+            <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium block mb-4 text-[#C5A059]">
+              Visit us
+            </span>
+            <h2 className="text-3xl md:text-4xl font-serif font-light text-[#121212] leading-snug">
+              See, touch and compare <span className="italic text-[#C5A059]">at the Experience Center.</span>
             </h2>
-            <ul className="mt-8 space-y-5 text-sm text-[#6B6B6B] font-light leading-relaxed">
-              <li>
-                <strong className="font-medium text-[#121212]">Homeowners</strong> furnishing and finishing apartments,
-                villas and independent houses.
-              </li>
-              <li>
-                <strong className="font-medium text-[#121212]">Architects and interior designers</strong> specifying
-                furniture, finishes and openings for their clients.{" "}
-                <Link to="/architects" className="text-[#121212] underline hover:text-[#C5A059]">
-                  For architects & designers
-                </Link>
-              </li>
-              <li>
-                <strong className="font-medium text-[#121212]">Builders and developers</strong> furnishing, finishing and
-                glazing residential projects.
-              </li>
-              <li>
-                <strong className="font-medium text-[#121212]">Hospitality and commercial projects</strong>, from hotel
-                rooms and lobbies to offices.
-              </li>
-            </ul>
-            <p className="mt-8 text-sm text-[#6B6B6B] font-light leading-relaxed">
-              Madio Architectural Plasters supplies its systems across India, and couriers sample boards to
-              architecture offices nationwide.
+            <p className="mt-6 text-sm text-[#6B6B6B] font-light leading-relaxed max-w-md">
+              Furniture, MAP finishes and door and window systems from all three brands are on display under one roof.
+              Walk in, or book a private design consultation for you and your client.{" "}
+              <Link to="/architects" className="text-[#121212] underline hover:text-[#C5A059]">
+                Architects and designers
+              </Link>{" "}
+              can also register with our trade desk.
             </p>
           </div>
           <div>

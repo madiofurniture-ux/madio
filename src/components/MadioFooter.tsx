@@ -72,6 +72,11 @@ export const MadioFooter: React.FC = () => {
               </Link>
             </li>
             <li>
+              <Link to="/sustainability" className="hover:text-white transition-colors duration-300">
+                Sustainability
+              </Link>
+            </li>
+            <li>
               <Link to="/contact?source=general" className="hover:text-white transition-colors duration-300">
                 Contact
               </Link>

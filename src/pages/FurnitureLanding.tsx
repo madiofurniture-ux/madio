@@ -8,7 +8,9 @@ import { faqJsonLd } from "../lib/seo";
 import { groupFaqs } from "../data/faqs";
 import { FaqSection } from "../components/FaqSection";
 import { ScrollCue } from "../components/ScrollCue";
+import { SustainabilityTeaser, WelcomeSection, WhoWeWorkWith } from "../components/StorySections";
 import { responsiveImg } from "../lib/image";
+import { dwExtraLinks } from "../lib/dwExtraPages";
 import heroImg from "../assets/furniture/home-hero.jpeg";
 import experienceImg from "../assets/products/marbre/3.jpg";
 import furnitureLogo from "../assets/brand/madio-furniture-logo-cream.webp";
@@ -17,14 +19,14 @@ const VERTICALS = [
   {
     key: "furniture",
     title: "Madio Furniture",
-    desc: "Architectural furniture collections — solid wood, hand-finished, built for modern residences.",
+    desc: "Beds, sofas, daybeds, tables and decor for homes and hospitality interiors, all on display in Kondapur.",
     href: "/",
     current: true,
   },
   {
     key: "doors-windows",
     title: "Madio Doors and Windows",
-    desc: "Engineered slim-sliding, casement and bi-fold systems for Hyderabad homes and villas.",
+    desc: "Aluminium sliding windows and doors, casement windows, folding doors and large-format glazing, with mosquito mesh where you need it and a 10-year warranty per system.",
     href: "/doors-windows",
     current: false,
   },
@@ -123,8 +125,8 @@ const CategoryCard: React.FC<{ cat: FurnitureCategoryMeta; index: number }> = ({
 
 export const FurnitureLanding: React.FC = () => {
   usePageMeta(
-    "Madio Furniture Hyderabad | Design-Led Furniture, Plasters, Doors & Windows",
-    "Design-led beds, sofas, tables and decor for homes and hospitality interiors across India, from MADIO in Hyderabad. Visit the Madio Experience Center in Kondapur, open daily 10 AM to 8 PM.",
+    "MADIO Hyderabad | Furniture, Architectural Plasters, Aluminium Windows & Doors",
+    "Design-led furniture, microcement and Venetian plaster finishes, and aluminium sliding windows and doors from one Hyderabad team. See all three at the Madio Experience Center in Kondapur, open daily 10 AM to 8 PM.",
     { jsonLd: [faqJsonLd(groupFaqs)] }
   );
 
@@ -210,13 +212,15 @@ export const FurnitureLanding: React.FC = () => {
       </dl>
     </section>
 
+    <WelcomeSection />
+
     {/* ================================================================
         VERTICAL SWITCHER — Madio Furniture, Madio Doors and Windows, Madio Architectural Plasters
         ================================================================ */}
     <section className="border-t border-[#EBE8E2] bg-white py-16 md:py-20 px-6 md:px-12">
       <div className="max-w-7xl mx-auto">
         <h2 className="text-2xl md:text-3xl font-serif font-light text-[#121212] mb-10 reveal-on-scroll">
-          Three verticals, <span className="italic text-[#C5A059]">one Gruppo.</span>
+          Three brands, <span className="italic text-[#C5A059]">one team.</span>
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           {VERTICALS.map((v, i) => (
@@ -243,6 +247,19 @@ export const FurnitureLanding: React.FC = () => {
             </Link>
           ))}
         </div>
+        {dwExtraLinks.length > 0 && (
+          <p className="mt-8 text-xs text-[#6B6B6B] font-light leading-relaxed reveal-on-scroll">
+            Looking for windows?{" "}
+            {dwExtraLinks.map((l, i) => (
+              <React.Fragment key={l.path}>
+                {i > 0 && " · "}
+                <Link to={l.path} className="text-[#121212] underline underline-offset-4 decoration-[#C5A059]/60 hover:text-[#C5A059]">
+                  {l.label}
+                </Link>
+              </React.Fragment>
+            ))}
+          </p>
+        )}
       </div>
     </section>
 
@@ -274,13 +291,15 @@ export const FurnitureLanding: React.FC = () => {
       </div>
     </section>
 
+    <WhoWeWorkWith />
+
     {/* ================================================================
         BRAND STATEMENT STRIP
         ================================================================ */}
     <section className="border-t border-[#EBE8E2] bg-[#C4B9A8] py-16 px-6 md:px-12">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
         <p className="text-2xl md:text-3xl font-serif font-light text-[#121212] leading-snug max-w-lg reveal-on-scroll">
-          Crafted for architects.<br className="hidden md:block" /> Specified for life.
+          Built on craft.<br className="hidden md:block" /> Specified by architects.
         </p>
         <div className="flex flex-col sm:flex-row gap-4">
           <Link
@@ -301,6 +320,8 @@ export const FurnitureLanding: React.FC = () => {
       </div>
     </section>
 
+    <SustainabilityTeaser />
+
     <FaqSection
       items={groupFaqs}
       eyebrow="Good to know"
@@ -320,9 +341,9 @@ export const FurnitureLanding: React.FC = () => {
             The Madio <span className="italic text-[#C5A059]">Experience Center.</span>
           </h2>
           <p className="mt-4 max-w-md text-sm text-[#6B6B6B] font-light leading-relaxed">
-            Every finish, system and fitting across Madio Furniture, Madio Doors
-            and Windows, and Madio Architectural Plasters is on display. Walk in for a private design
-            consultation, or{" "}
+            Sit on the sofa, run a hand over the plaster, slide the door. Furniture, Madio Architectural
+            Plasters finishes and Madio Doors and Windows systems are all on display, with a design consultant to
+            help you see how they come together. Walk in any day, or{" "}
             <Link to="/visit" className="text-[#121212] underline underline-offset-4 hover:text-[#C5A059]">
               book a slot in advance
             </Link>

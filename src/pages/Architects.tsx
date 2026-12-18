@@ -39,23 +39,27 @@ const BRAND_IMAGES: Record<string, { src: string; alt: string; next: { label: st
 const STEPS = [
   {
     title: "Register your practice",
-    text: "Send your details once below. You get one point of contact across furniture, finishes and doors and windows.",
+    text: "Send your details once below. You get one point of contact across furniture, finishes and doors and windows, someone who knows your projects by name.",
   },
   {
-    title: "Bring your client to the Experience Center",
-    text: "Book a slot and a consultant is ready with the pieces, finishes and systems your scheme needs, open every day from 10 AM to 8 PM.",
+    title: "A private consultation with your client",
+    text: "Book a slot and a consultant will have the pieces, finishes and systems your scheme needs ready to review side by side. Open every day from 10 AM to 8 PM.",
   },
   {
-    title: "Samples and specifications",
-    text: "MAP couriers custom mock-up boards to architecture offices across India. Specs for each finish and door and window technical documents are online or on request.",
+    title: "Samples in your own light",
+    text: "MAP couriers custom mock-up boards to architecture offices across India, so you can judge a finish in your studio before a wall is touched. Specs for every finish are online.",
   },
   {
-    title: "A quotation for your project",
-    text: "Quotes are prepared for the project, from your drawings, finish schedule or window schedule, rather than from a public price list.",
+    title: "Systems chosen opening by opening",
+    text: "Door and window systems recommended for each opening by use, orientation and climate, with profiles, glazing, hardware and finishes reviewed together and drawings for approval.",
+  },
+  {
+    title: "Measured, itemised quotations",
+    text: "Our team measures on site and quotes from your drawings, finish schedule or window schedule, itemised opening by opening rather than from a public price list.",
   },
   {
     title: "Execution and handover",
-    text: "MAP finishes are applied by our own team. Doors and windows installation is coordinated with your site team through to project handover.",
+    text: "MAP finishes are applied by our own team. Doors and windows are fitted by specialist-trained teams, with a quality audit and warranty documented per system at handover.",
   },
 ];
 
@@ -136,12 +140,12 @@ export const Architects: React.FC = () => {
             Architects · Interior designers · Builders & developers
           </span>
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-light leading-[1.08]">
-            One partner to specify <span className="italic text-[#C5A059]">furniture, finishes and openings.</span>
+            Your design, <span className="italic text-[#C5A059]">carried through.</span>
           </h1>
           <p className="mt-8 max-w-2xl text-sm md:text-lg font-light text-[#F4F1EA]/90 leading-relaxed">
-            MADIO brings Madio Furniture, Madio Architectural Plasters and Madio Doors and Windows under one roof in
-            Hyderabad. Specify all three with one team, show your client everything at the Experience Center, and get
-            samples and specifications for your drawings.
+            You bring the vision. We help it arrive on site intact: furniture, wall and floor finishes, and door and
+            window systems specified with one team, shown to your client side by side at our Experience Center in
+            Hyderabad, and backed by samples and specifications for your drawings.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row gap-4">
             <a
@@ -205,13 +209,17 @@ export const Architects: React.FC = () => {
               From first brief <span className="italic text-[#C5A059]">to handover.</span>
             </h2>
             <p className="mt-6 text-sm text-[#6B6B6B] font-light leading-relaxed">
+              Specify a whole space with one partner. The same small team follows your project from the first client
+              visit to the day the keys are handed over, so nothing is lost between vendors.
+            </p>
+            <p className="mt-4 text-sm text-[#6B6B6B] font-light leading-relaxed">
               Architects and designers who introduce clients to MADIO are recognised under our trade partner terms,
               which we share when you register.
             </p>
           </div>
           <ol className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-px bg-[#EBE8E2] border border-[#EBE8E2]">
             {STEPS.map((s, i) => (
-              <li key={s.title} className={`bg-[#F4F1EA] p-8 ${i === STEPS.length - 1 ? "md:col-span-2" : ""}`}>
+              <li key={s.title} className="bg-[#F4F1EA] p-8">
                 <span className="text-[10px] font-mono text-[#C5A059] block mb-3">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="text-xl font-serif font-light text-[#121212] mb-2">{s.title}</h3>
                 <p className="text-sm text-[#6B6B6B] font-light leading-relaxed">{s.text}</p>

@@ -186,7 +186,7 @@ function llmsTxt(heads: Map<string, Head>): string {
   return [
     `# Madio Gruppo (MADIO)`,
     ``,
-    `> MADIO is a Hyderabad house of three brands: Madio Furniture (design-led furniture for homes and hospitality interiors), Madio Architectural Plasters, also called MAP (microcement, Venetian plaster, exterior stucco and decorative finishes), and Madio Doors and Windows (architectural aluminium door and window systems with a 10-year warranty per system). All three are on display at the Madio Experience Center in Kondapur, Hyderabad.`,
+    `> MADIO is a Hyderabad house of three brands: Madio Furniture (design-led furniture for homes and hospitality interiors), Madio Architectural Plasters, also called MAP (microcement, Venetian plaster, exterior stucco and decorative finishes), and Madio Doors and Windows (aluminium windows and doors: ultra-slim sliding windows and doors, casement windows, folding doors, large-format glazing and glass partitions, with a 10-year warranty per system). All three are on display at the Madio Experience Center in Kondapur, Hyderabad.`,
     ``,
     `- Experience Center: 1st Floor, Road No.1, Plot No.25, Shilpa Hills, Kondapur, Hyderabad, Telangana 500084, India`,
     `- Opening hours: every day, 10:00 AM to 8:00 PM`,
@@ -204,11 +204,18 @@ function llmsTxt(heads: Map<string, Head>): string {
     `- Madio Architectural Plasters finishes are formulated and applied in-house.`,
     `- Madio Doors and Windows supports design teams from system selection and site measurement to installation coordination and project handover, with a 10-year warranty per system.`,
     `- Prices are given as project quotations rather than published online.`,
+    ...(heads.has("/doors-windows/sliding-windows-doors")
+      ? [`- Madio Doors and Windows makes aluminium sliding windows and sliding doors for homes and projects in Hyderabad, including 3-track frames that carry a mosquito mesh shutter: ${SITE_URL}/doors-windows/sliding-windows-doors`]
+      : []),
+    ...(heads.has("/doors-windows/mosquito-mesh")
+      ? [`- Mosquito mesh is available for Madio aluminium sliding windows, sliding doors and casement windows: ${SITE_URL}/doors-windows/mosquito-mesh`]
+      : []),
+    `- Madio Doors and Windows systems use 6063-T5 aluminium, which is 100% recyclable, with thermal-break frames that accept double-glazed units. MAP lists a VOC rating on each finish page where published (for example Aar Coat is zero-VOC and Cimento is ultra-low VOC and water-based). More at ${SITE_URL}/sustainability.`,
     ``,
     section("Madio Furniture", ["/", ...furnitureCats]),
     section("Madio Architectural Plasters (MAP)", ["/map", ...mapPages]),
     section("Madio Doors and Windows", ["/doors-windows", ...dwPages]),
-    section("About MADIO", ["/about"]),
+    section("About MADIO", ["/about", "/sustainability"]),
     section("For architects, interior designers and builders", ["/architects"]),
     section("Visit and contact", ["/visit", "/contact"]),
     `## Optional`,
