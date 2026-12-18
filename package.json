@@ -39,5 +39,15 @@
     "typescript-eslint": "^8.59.2",
     "vite": "^8.0.12",
     "vite-plugin-image-optimizer": "^2.0.3"
+  },
+  "overrides": {
+    "@vercel/node": {
+      "undici": "^8.14.1",
+      "path-to-regexp": "^6.3.0",
+      "ajv": "^8.20.0",
+      "glob": "^15.0.8",
+      "minimatch": "^11.0.17"
+    },
+    "tar": "^8.1.9"
   }
 }
