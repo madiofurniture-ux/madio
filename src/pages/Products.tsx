@@ -6,6 +6,8 @@ import { usePageMeta } from "../hooks/usePageMeta";
 import { absoluteUrl, breadcrumbJsonLd, faqJsonLd } from "../lib/seo";
 import { collectionFaqs } from "../data/faqs";
 import { FaqSection } from "../components/FaqSection";
+import { ExperienceCenterBand } from "../components/ExperienceCenterBand";
+import { imperialOf } from "../lib/units";
 
 const hasValue = (v: string) => v.trim() !== "" && v.trim().toLowerCase() !== "todo";
 
@@ -37,8 +39,11 @@ function collectionMeta(c: Collection) {
     value: c.specs[p.key],
   }));
   if (hasValue(c.shadesCount)) props.push({ "@type": "PropertyValue", name: "Range", value: c.shadesCount });
+  // A placeholder swatch card is not a product photo, so it is not offered
+  // to search engines or link previews as one.
+  const photo = c.photoPending ? undefined : c.image;
   return {
-    image: c.image,
+    ...(photo ? { image: photo } : {}),
     jsonLd: [
       breadcrumbJsonLd([...crumbsBase, { name: c.name, path }]),
       {
@@ -46,7 +51,7 @@ function collectionMeta(c: Collection) {
         "@type": "Product",
         name: `${c.name} ${c.tagline}`,
         url: absoluteUrl(path),
-        image: absoluteUrl(c.image),
+        ...(photo ? { image: absoluteUrl(photo) } : {}),
         description: c.description,
         category: "Decorative wall and floor finishes",
         brand: { "@type": "Brand", name: "Madio Architectural Plasters" },
@@ -209,10 +214,16 @@ export const Products: React.FC = () => {
                             <span className="text-[#6B6B6B] font-light">{row.label}</span>
                             <span className="col-span-2 text-[#121212] font-medium pl-4 leading-relaxed">
                               {row.value}
+                              {imperialOf(row.value) && (
+                                <span className="block text-[10px] text-[#6B6B6B] font-light mt-0.5">{imperialOf(row.value)}</span>
+                              )}
                             </span>
                           </div>
                         ))}
                       </div>
+                      <p className="mt-4 text-[10px] text-[#6B6B6B] font-light leading-relaxed">
+                        Metric values are the specification; imperial figures are conversions for reference.
+                      </p>
                     </div>
                   );
                 })()}
@@ -238,14 +249,16 @@ export const Products: React.FC = () => {
             </div>
 
             {/* Colors Peek Section */}
+            {activeCollection.shades.length > 0 && (
             <div className="border-t border-[#EBE8E2] pt-16">
               <div className="mb-10 flex items-center justify-between">
                 <div>
                   <h3 className="text-xl font-serif font-light text-[#121212]">
-                    Shade Library Preview
+                    Shade Preview
                   </h3>
-                  <p className="text-xs text-[#6B6B6B] mt-1 font-light">
-                    Range of colors available for the {activeCollection.name} collection.
+                  <p className="text-xs text-[#6B6B6B] mt-1 font-light max-w-xl">
+                    A first look at the {activeCollection.name} range. On-screen colours are indicative only; final shades are
+                    chosen from physical samples at the Experience Center or on a sample board sent to you.
                   </p>
                 </div>
                 <Link
@@ -271,13 +284,41 @@ export const Products: React.FC = () => {
                       <span className="text-[10px] uppercase tracking-wider font-mono text-[#C5A059] block">
                         {shade.code}
                       </span>
-                      <span className="text-xs text-[#121212] font-medium block truncate mt-0.5">
-                        {shade.name}
-                      </span>
                     </div>
                   </div>
                 ))}
               </div>
+            </div>
+            )}
+
+            {/* Related finishes: internal links across the MAP range */}
+            <div className="border-t border-[#EBE8E2] pt-16 mt-16">
+              <h3 className="text-xl font-serif font-light text-[#121212] mb-8">Other Madio Architectural Plasters finishes</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {(() => {
+                  const i = collectionsData.findIndex((c) => c.id === activeCollection.id);
+                  return [1, 2, 3].map((k) => collectionsData[(i + k) % collectionsData.length]);
+                })().map((c) => (
+                  <Link
+                    key={c.id}
+                    to={collectionPath(c.id)}
+                    className="bg-white border border-[#EBE8E2] group hover:border-[#C5A059]/40 transition-all duration-300 flex"
+                  >
+                    <img src={c.image} alt="" loading="lazy" className="w-24 h-24 object-cover shrink-0" />
+                    <span className="p-4 flex flex-col justify-center">
+                      <span className="text-sm font-serif text-[#121212] group-hover:text-[#C5A059] transition-colors">{c.name}</span>
+                      <span className="text-[10px] uppercase tracking-[0.15em] text-[#6B6B6B] mt-1">{c.tagline}</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+              <p className="mt-8 text-xs text-[#6B6B6B] font-light">
+                Planning the openings too?{" "}
+                <Link to="/doors-windows/systems" className="text-[#C5A059] hover:underline">
+                  See Madio Doors &amp; Windows aluminium systems
+                </Link>
+                .
+              </p>
             </div>
           </div>
         ) : (
@@ -359,6 +400,13 @@ export const Products: React.FC = () => {
         items={collectionFaqs(activeCollection)}
         eyebrow={`${activeCollection.name} questions`}
         title={<>About <span className="italic text-[#C5A059]">{activeCollection.name}</span>.</>}
+      />
+    )}
+    {activeCollection && (
+      <ExperienceCenterBand
+        product={activeCollection.name}
+        brand="Madio Architectural Plasters"
+        eyebrow="See and touch the finish"
       />
     )}
     </>

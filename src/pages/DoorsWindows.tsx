@@ -11,7 +11,7 @@ import {
   dwPerformanceHighlights,
   dwMinInterlock,
   dwMaxHeight,
-  dwRenderAsset,
+  dwAsset,
   DW_WARRANTY,
 } from "../data/doorsWindows";
 import type { DWCategoryMeta } from "../data/doorsWindows";
@@ -28,15 +28,17 @@ import {
   dwProjects,
   hasPublicPage,
 } from "../data/dwArchitect";
-import { ConsultBand, DataTable, RenderFeature } from "../components/dw/DWUI";
-import { DW_RENDER_NOTE, dwFeatureRenders } from "../data/dwRenders";
+import { ConsultBand, DataTable } from "../components/dw/DWUI";
+import { Elevation, elevationFor } from "../components/dw/Elevation";
+import { SlidingDoorStudio } from "../components/dw/SlidingDoorStudio";
 import { responsiveImg } from "../lib/image";
 import dwLogoOfficial from "../assets/brand/madio-doors-windows-logo-gold.webp";
 
 const DW_ACCENT = "#C5A059";
 // Official logo from the "MADIO Brand Logos (Official)" folder (see assets/brand/README.md).
 const dwLogo: string | undefined = dwLogoOfficial;
-const heroRender = dwRenderAsset("facade-villa");
+// A Madio installation (from the Madio Portfolio 2026 deck), not a render.
+const heroPhoto = dwAsset("project-luxury-residence-sliding");
 
 // Why MADIO D&W — reworded from the source catalogue PDF to remove
 // "manufacturer" framing and the blanket 15-Year Warranty claim.
@@ -56,21 +58,6 @@ const heroProofPoints = [
   { figure: "Imported", label: "European hardware" },
   { figure: DW_WARRANTY, label: "Warranty per system" },
 ];
-
-const OliveTexture: React.FC<{ className?: string; opacity?: string }> = ({
-  className = "",
-  opacity = "0.06",
-}) => (
-  <div
-    className={`absolute inset-0 ${className}`}
-    style={{
-      backgroundImage:
-        "repeating-linear-gradient(45deg, #C5A059 0, #C5A059 1px, transparent 0, transparent 50%)",
-      backgroundSize: "20px 20px",
-      opacity,
-    }}
-  />
-);
 
 // Category card — links to /doors-windows/[slug]. Mirrors FurnitureLanding's
 // CategoryCard so both verticals present catalogues the same way.
@@ -101,12 +88,14 @@ const CategoryCard: React.FC<{ cat: DWCategoryMeta; index: number }> = ({ cat, i
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
         ) : (
-          <OliveTexture />
+          <div className="absolute inset-0 flex items-center justify-center p-6 bg-white">
+            <Elevation type={elevationFor(cat.id, system?.family)} title={`${cat.name}, front elevation`} className="w-full h-full text-[#121212]" />
+          </div>
         )}
         <div className="absolute inset-0 bg-[#C5A059]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         {!isAvailable && (
           <div className="absolute top-3 right-3 text-[8px] uppercase tracking-[0.25em] font-sans border border-[#2A2A2A] text-[#C4B9A8] px-2.5 py-1">
-            Coming Soon
+            On Request
           </div>
         )}
         {isAvailable && (
@@ -166,8 +155,8 @@ export const DoorsWindows: React.FC = () => {
         ================================================================ */}
     <section className="relative min-h-[95vh] flex items-center justify-center bg-[#121212] overflow-hidden pt-32 pb-28">
       <div className="absolute inset-0 z-0">
-        {heroRender && (
-          <img src={heroRender} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover opacity-40" />
+        {heroPhoto && (
+          <img src={heroPhoto} alt="" aria-hidden="true" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover opacity-45" />
         )}
         <div
           className="absolute inset-0 opacity-[0.12]"
@@ -179,9 +168,9 @@ export const DoorsWindows: React.FC = () => {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#121212]/80 via-[#121212]/30 to-[#121212]/60" />
       </div>
-      {heroRender && (
-        <span className="absolute bottom-4 right-4 z-10 text-[9px] uppercase tracking-[0.25em] font-sans text-white/50">
-          Render, not a Madio installation
+      {heroPhoto && (
+        <span className="absolute bottom-4 right-4 z-10 text-[9px] uppercase tracking-[0.25em] font-sans text-white/60">
+          Madio slim sliding system, installed
         </span>
       )}
 
@@ -235,6 +224,8 @@ export const DoorsWindows: React.FC = () => {
       </div>
     </section>
 
+    <SlidingDoorStudio />
+
     {/* ================================================================
         ABOUT — reworded to remove the "premium manufacturer" claim.
         Madio custom-engineers systems to spec; it does not manufacture
@@ -255,7 +246,7 @@ export const DoorsWindows: React.FC = () => {
           Madio Doors &amp; Windows offers custom-engineered architectural aluminium fenestration systems, made to Madio's exacting specifications for the modern built environment. Founded on the principles of minimalist design, engineering precision, and uncompromising performance, Madio delivers solutions that transform spaces while standing the test of time.
         </p>
         <p className="text-sm text-[#6B6B6B] font-light leading-relaxed">
-          We believe that every window and door is more than a structural element — it is a design statement, a barrier against the elements, and a gateway to natural light and panoramic views. Our systems are trusted by leading architects, discerning builders, and homeowners who refuse to compromise.
+          We believe that every window and door is more than a structural element — it is a design statement, a barrier against the elements, and a gateway to natural light and panoramic views. We work with architects, builders, interior designers and homeowners, from the first drawing to the finished opening.
         </p>
       </div>
     </section>
@@ -404,27 +395,6 @@ export const DoorsWindows: React.FC = () => {
         />
       </div>
     </section>
-
-    {/* ================================================================
-        PIVOT & FRENCH DOORS — client-supplied renders, not installations.
-        No system page: these opening types are not in the 2026 catalogue.
-        ================================================================ */}
-    {dwFeatureRenders.length > 0 && (
-      <section className="border-t border-[#EBE8E2] bg-[#121212] py-20 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
-          <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium block mb-4" style={{ color: DW_ACCENT }}>
-            Pivot &amp; French Doors
-          </span>
-          <h2 className="text-3xl md:text-5xl font-serif font-light text-white leading-tight mb-4">
-            Entrances, <span className="italic font-normal text-[#C5A059]">visualised.</span>
-          </h2>
-          <p className="text-sm text-[#C4B9A8] font-light leading-relaxed max-w-2xl mb-10">
-            Pivot and French door openings are among the 49 opening types. Ask us about sizes and glazing for your project.
-          </p>
-          <RenderFeature renders={dwFeatureRenders} note={DW_RENDER_NOTE} />
-        </div>
-      </section>
-    )}
 
     {/* ================================================================
         FOR ARCHITECTS — teaser into the dedicated page

@@ -10,10 +10,15 @@ import {
 } from "../data/doorsWindows";
 import type { DWCategoryPhoto } from "../data/doorsWindows";
 import { usePageMeta } from "../hooks/usePageMeta";
-import { absoluteUrl, breadcrumbJsonLd } from "../lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, faqJsonLd } from "../lib/seo";
+import { imperialOf } from "../lib/units";
+import { systemFaqs } from "../data/dwSystemFaqs";
+import { FaqSection } from "../components/FaqSection";
+import { ExperienceCenterBand } from "../components/ExperienceCenterBand";
 import { madioProcess } from "../data/doorsWindows";
 import { DW_BASE, dwApplicationGroups, hasPublicPage, resourcesForSystem, dwResources } from "../data/dwArchitect";
 import { ConsultBand } from "../components/dw/DWUI";
+import { Elevation, elevationFor } from "../components/dw/Elevation";
 import { responsiveImg } from "../lib/image";
 
 const DW_ACCENT = "#C5A059";
@@ -35,7 +40,7 @@ const LEGACY_SLUGS = new Set([
   "sliding-folding-bifold",
 ]);
 
-// Coming soon state — used for the 6 categories pending full client
+// On-request state — used for the 6 categories pending full client
 // specification. Shows the one confirmed real data point instead of
 // inventing specs, matching the pattern used for un-populated Furniture
 // categories. Once the client has uploaded photos via /admin/upload for a
@@ -68,7 +73,7 @@ const ComingSoonState: React.FC<{
     {(confirmedNote || (panelConfigs && panelConfigs.length > 0)) && (
       <div className="bg-[#F4F1EA] border border-[#EBE8E2] px-6 py-5 mb-10 text-left">
         <span className="text-[9px] uppercase tracking-[0.25em] font-sans font-medium block mb-3" style={{ color: DW_ACCENT }}>
-          Confirmed So Far
+          Available configurations
         </span>
         {confirmedNote && (
           <p className="text-xs text-[#6B6B6B] font-light leading-relaxed mb-3">{confirmedNote}</p>
@@ -90,8 +95,8 @@ const ComingSoonState: React.FC<{
 
     <p className="text-xs text-[#6B6B6B] font-light max-w-xs mx-auto mb-10 leading-relaxed">
       {photos.length > 0
-        ? "Full technical specifications are still being finalised. Enquire below for pricing and availability."
-        : "Full specifications are being finalised with the client. Enquire below and we'll get in touch once they're available."}
+        ? "Ask us for sizes, options and pricing for this system."
+        : "Details for this system are shared on request. Tell us about your project and we will send sizes, options and pricing."}
     </p>
     <Link
       to={`${DW_BASE}/consultation?system=${categoryId}`}
@@ -140,6 +145,7 @@ export const DoorsWindowsDetail: React.FC = () => {
                     ...(system.images[0] ? { image: system.images[0] } : {}),
                     additionalProperty: system.specRows.map((r) => ({ "@type": "PropertyValue", name: r.label, value: r.value })),
                   },
+                  ...(meta.isPopulated ? [faqJsonLd(systemFaqs(system))] : []),
                 ]
               : []),
           ],
@@ -183,7 +189,7 @@ export const DoorsWindowsDetail: React.FC = () => {
 
           <div className="max-w-3xl">
             <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium block mb-4" style={{ color: DW_ACCENT }}>
-              {isAvailable ? "Product System" : "Coming Soon"}
+              {isAvailable ? "Product System" : "On Request"}
             </span>
             <h1 className="text-4xl md:text-6xl font-serif font-light text-[#121212] leading-tight mb-4">
               {meta.name}
@@ -217,12 +223,13 @@ export const DoorsWindowsDetail: React.FC = () => {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <p className="text-[9px] uppercase tracking-[0.25em] font-sans text-[#6B6B6B]">Photography coming soon</p>
-                  )}
-                  {illustration?.kind === "render" && (
-                    <span className="absolute top-4 right-4 text-[9px] uppercase tracking-[0.25em] font-sans px-2.5 py-1 bg-[#121212]/80 text-[#C5A059]">
-                      Render
-                    </span>
+                    <Elevation
+                      type={elevationFor(system.id, system.family)}
+                      title={`${system.name} elevation`}
+                      heightLabel={system.specs.maxHeight && `up to ${system.specs.maxHeight}`}
+                      noteLabel={system.specs.interlock && `${system.specs.interlock} interlock`}
+                      className="w-full h-full p-10 text-[#121212]/80"
+                    />
                   )}
                   {system.badge && (
                     <span className="absolute top-4 left-4 text-[9px] uppercase tracking-[0.25em] font-sans px-2.5 py-1 bg-[#121212] text-[#C5A059]">
@@ -230,14 +237,30 @@ export const DoorsWindowsDetail: React.FC = () => {
                     </span>
                   )}
                 </div>
-                {illustration && (
-                  <figcaption className="mt-2 text-[10px] text-[#6B6B6B] font-light">
-                    {illustration.kind === "render"
-                      ? "Render for illustration, not a Madio installation."
-                      : "Illustrative image from the Madio catalogue, not a Madio installation."}
-                  </figcaption>
-                )}
+                <figcaption className="mt-2 text-[10px] text-[#6B6B6B] font-light">
+                  {photo
+                    ? `${system.name}.`
+                    : illustration
+                      ? "From the Madio 2026 catalogue."
+                      : "Front elevation, drawn to show how the system opens. Not to scale."}
+                </figcaption>
               </figure>
+
+              {(photo || illustration) && (
+                <figure className="bg-white border border-[#EBE8E2] p-6 grid grid-cols-5 gap-6 items-center">
+                  <Elevation
+                    type={elevationFor(system.id, system.family)}
+                    title={`${system.name} elevation`}
+                    heightLabel={system.specs.maxHeight && `up to ${system.specs.maxHeight}`}
+                    noteLabel={system.specs.interlock && `${system.specs.interlock} interlock`}
+                    className="col-span-3 w-full h-auto text-[#121212]/80"
+                  />
+                  <figcaption className="col-span-2 text-[11px] text-[#6B6B6B] font-light leading-relaxed">
+                    <span className="block text-[9px] uppercase tracking-[0.25em] font-sans text-[#C5A059] mb-2">Elevation</span>
+                    How the {system.name} opens, drawn from the front. Not to scale; sizes and panel arrangement are set for each opening at site measurement.
+                  </figcaption>
+                </figure>
+              )}
 
               <div>
                 <h2 className="text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#121212] mb-4">
@@ -260,6 +283,24 @@ export const DoorsWindowsDetail: React.FC = () => {
                   </ul>
                 </div>
               )}
+
+              {dwApplicationGroups.some((g) => g.systemIds.includes(system.id)) && (
+                <div className="border-t border-[#EBE8E2] pt-6">
+                  <h2 className="text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#121212] mb-4">
+                    Where it fits
+                  </h2>
+                  <ul className="space-y-4">
+                    {dwApplicationGroups
+                      .filter((g) => g.systemIds.includes(system.id))
+                      .map((g) => (
+                        <li key={g.id}>
+                          <p className="text-sm font-serif text-[#121212] mb-1">{g.title}</p>
+                          <p className="text-xs text-[#6B6B6B] font-light leading-relaxed">{g.body}</p>
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              )}
             </div>
 
             {/* Right: specs + warranty + CTA */}
@@ -274,11 +315,18 @@ export const DoorsWindowsDetail: React.FC = () => {
                   {system.specRows.map((row) => (
                     <div key={row.label} className="grid grid-cols-5 py-3.5 border-b border-[#EBE8E2]">
                       <dt className="col-span-2 text-[#6B6B6B] font-light">{row.label}</dt>
-                      <dd className="col-span-3 text-[#121212] font-medium pl-4 leading-relaxed">{row.value}</dd>
+                      <dd className="col-span-3 text-[#121212] font-medium pl-4 leading-relaxed">
+                        {row.value}
+                        {imperialOf(row.value) && (
+                          <span className="block text-[10px] text-[#6B6B6B] font-light mt-0.5">{imperialOf(row.value)}</span>
+                        )}
+                      </dd>
                     </div>
                   ))}
                 </dl>
-                <p className="mt-3 text-[10px] text-[#6B6B6B] font-light">From the Madio Doors &amp; Windows 2026 product catalogue.</p>
+                <p className="mt-3 text-[10px] text-[#6B6B6B] font-light">
+                  From the Madio Doors &amp; Windows 2026 product catalogue. Metric values are the specification; inch and pound figures are conversions for reference.
+                </p>
               </div>
 
               {/* Warranty callout — hasValue-gated, per-product (see doorsWindows.ts correction note) */}
@@ -430,7 +478,7 @@ export const DoorsWindowsDetail: React.FC = () => {
                 >
                   <div className="w-6 h-[2px] mb-4 transition-all duration-300 group-hover:w-10" style={{ backgroundColor: DW_ACCENT }} />
                   <span className="text-[9px] uppercase tracking-[0.2em] font-sans font-medium block mb-1" style={{ color: DW_ACCENT }}>
-                    {c.isPopulated || getCategoryPhotos(c.id).length > 0 ? "Product System" : "Coming Soon"}
+                    {c.isPopulated || getCategoryPhotos(c.id).length > 0 ? "Product System" : "On Request"}
                   </span>
                   <p className="text-sm font-serif font-light text-[#121212] group-hover:text-[#C5A059] transition-colors">
                     {c.name}
@@ -438,8 +486,29 @@ export const DoorsWindowsDetail: React.FC = () => {
                 </Link>
               ))}
           </div>
+          <p className="mt-8 text-xs text-[#6B6B6B] font-light">
+            Finishing the walls around the opening?{" "}
+            <Link to="/map/products" className="text-[#C5A059] hover:underline">
+              See Madio Architectural Plasters finishes
+            </Link>
+            .
+          </p>
         </div>
       </section>
+
+      {meta.isPopulated && system && (
+        <FaqSection
+          items={systemFaqs(system)}
+          eyebrow="Specifier questions"
+          title={
+            <>
+              The {system.name}, <span className="italic text-[#C5A059]">answered</span>.
+            </>
+          }
+        />
+      )}
+
+      <ExperienceCenterBand product={`the ${meta.name}`} brand="Madio Doors and Windows" />
 
       <ConsultBand system={meta.id} />
     </div>

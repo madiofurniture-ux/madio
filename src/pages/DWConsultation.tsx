@@ -88,6 +88,8 @@ export const DWConsultation: React.FC = () => {
   const interestParam = params.get("interest") ?? "";
   const resourceParam = params.get("resource") ?? "";
   const roleParam = params.get("role") ?? "";
+  // Set by the sliding door showcase on the Doors & Windows page.
+  const setupParam = (params.get("setup") ?? "").slice(0, 160);
 
   const interestOptions = useMemo(
     () => [...dwApplicationGroups.filter((g) => g.id !== "also").map((g) => g.title), "Metal ceilings, railings or facade"],
@@ -114,6 +116,7 @@ export const DWConsultation: React.FC = () => {
       preSystem && `Interested in the ${preSystem}.`,
       !preSystem && interestParam && !interestOptions.includes(interestParam) && `Interested in ${interestParam}.`,
       resourceParam && `Please send: ${resourceParam}.`,
+      setupParam && `Setup I tried on the website: ${setupParam}.`,
     ]
       .filter(Boolean)
       .join("\n"),
