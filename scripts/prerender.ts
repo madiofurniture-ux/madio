@@ -204,6 +204,12 @@ function llmsTxt(heads: Map<string, Head>): string {
     `- Madio Architectural Plasters finishes are formulated and applied in-house.`,
     `- Madio Doors and Windows supports design teams from system selection and site measurement to installation coordination and project handover, with a 10-year warranty per system.`,
     `- Prices are given as project quotations rather than published online.`,
+    ...(heads.has("/doors-windows/sliding-windows-doors")
+      ? [`- Madio Doors and Windows makes aluminium sliding windows and sliding doors for homes and projects in Hyderabad, including 3-track frames that carry a mosquito mesh shutter: ${SITE_URL}/doors-windows/sliding-windows-doors`]
+      : []),
+    ...(heads.has("/doors-windows/mosquito-mesh")
+      ? [`- Mosquito mesh is available for Madio aluminium sliding windows, sliding doors and casement windows: ${SITE_URL}/doors-windows/mosquito-mesh`]
+      : []),
     `- Madio Doors and Windows systems use 6063-T5 aluminium, which is 100% recyclable, with thermal-break frames that accept double-glazed units. MAP lists a VOC rating on each finish page where published (for example Aar Coat is zero-VOC and Cimento is ultra-low VOC and water-based). More at ${SITE_URL}/sustainability.`,
     ``,
     section("Madio Furniture", ["/", ...furnitureCats]),

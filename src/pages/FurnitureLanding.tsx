@@ -10,6 +10,7 @@ import { FaqSection } from "../components/FaqSection";
 import { ScrollCue } from "../components/ScrollCue";
 import { SustainabilityTeaser, WelcomeSection, WhoWeWorkWith } from "../components/StorySections";
 import { responsiveImg } from "../lib/image";
+import { dwExtraLinks } from "../lib/dwExtraPages";
 import heroImg from "../assets/furniture/home-hero.jpeg";
 import experienceImg from "../assets/products/marbre/3.jpg";
 import furnitureLogo from "../assets/brand/madio-furniture-logo-cream.webp";
@@ -25,7 +26,7 @@ const VERTICALS = [
   {
     key: "doors-windows",
     title: "Madio Doors and Windows",
-    desc: "Aluminium sliding windows and doors, casement windows, folding doors and large-format glazing, with a 10-year warranty per system.",
+    desc: "Aluminium sliding windows and doors, casement windows, folding doors and large-format glazing, with mosquito mesh where you need it and a 10-year warranty per system.",
     href: "/doors-windows",
     current: false,
   },
@@ -246,6 +247,19 @@ export const FurnitureLanding: React.FC = () => {
             </Link>
           ))}
         </div>
+        {dwExtraLinks.length > 0 && (
+          <p className="mt-8 text-xs text-[#6B6B6B] font-light leading-relaxed reveal-on-scroll">
+            Looking for windows?{" "}
+            {dwExtraLinks.map((l, i) => (
+              <React.Fragment key={l.path}>
+                {i > 0 && " · "}
+                <Link to={l.path} className="text-[#121212] underline underline-offset-4 decoration-[#C5A059]/60 hover:text-[#C5A059]">
+                  {l.label}
+                </Link>
+              </React.Fragment>
+            ))}
+          </p>
+        )}
       </div>
     </section>
 

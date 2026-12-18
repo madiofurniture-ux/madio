@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import madioLogo from "../assets/madio-logo.png";
 import { dwNavLinks } from "../data/dwNav";
+import { dwExtraLinks } from "../lib/dwExtraPages";
 
 export const MadioHeader: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -37,6 +38,12 @@ export const MadioHeader: React.FC = () => {
     { path: "/sustainability", label: "Sustainability" },
   ];
 
+  // Doors & Windows subpages, plus the sliding and mosquito mesh pages once they exist
+  const dwSubLinks = [
+    ...dwExtraLinks,
+    ...dwNavLinks.filter((l) => !l.end && !dwExtraLinks.some((e) => e.path === l.path)),
+  ];
+
   // MAP vertical subpages
   const mapSubLinks = [
     { path: "/map/about",    label: "About" },
@@ -51,7 +58,7 @@ export const MadioHeader: React.FC = () => {
   // indented links in the mobile menu.
   const subLinksFor: Record<string, { path: string; label: string }[]> = {
     "/map": mapSubLinks,
-    "/doors-windows": dwNavLinks.filter((l) => !l.end),
+    "/doors-windows": dwSubLinks,
   };
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) => {
@@ -312,7 +319,7 @@ export const MadioHeader: React.FC = () => {
               Doors &amp; Windows
             </span>
             <nav className="flex flex-col space-y-4">
-              {dwNavLinks.filter((l) => !l.end).map((sub) => (
+              {dwSubLinks.map((sub) => (
                 <NavLink
                   key={sub.path}
                   to={sub.path}
