@@ -47,6 +47,7 @@ import {
 import { usePageMeta } from "../hooks/usePageMeta";
 import { Eyebrow, Hatch } from "../components/dw/DWUI";
 import dwLogoOfficial from "../assets/brand/madio-doors-windows-logo-gold.webp";
+import { deliverEnquiry, enquiryConfigured } from "../lib/enquiry";
 
 const PHONE_DISPLAY = "+91 99486 01899";
 const PHONE_TEL = "tel:+919948601899";
@@ -206,8 +207,7 @@ const EnquiryForm: React.FC<{
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const apiUrl = import.meta.env.VITE_GOOGLE_SHEETS_API_URL as string | undefined;
-    if (!apiUrl || apiUrl.includes("YOUR_COPIED_APPS_SCRIPT_URL_HERE")) {
+    if (!enquiryConfigured()) {
       // No lead endpoint configured: never pretend it was sent.
       setStatus("fallback");
       return;
@@ -223,7 +223,7 @@ const EnquiryForm: React.FC<{
     try {
       // Same Apps Script endpoint and core fields as the consultation form,
       // plus the ad-click parameters for campaign attribution.
-      const body = new URLSearchParams({
+      const result = await deliverEnquiry({
         name: form.name,
         email: "",
         subject: "Doors & Windows Enquiry (Ads landing page)",
@@ -238,12 +238,10 @@ const EnquiryForm: React.FC<{
         formPlacement: placement,
         ...tracking,
       });
-      await fetch(apiUrl, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: body.toString(),
-      });
+      if (result !== "sent") {
+        setStatus("error");
+        return;
+      }
       setStatus("sent");
       track("generate_lead", { form: LEAD_SOURCE, placement, requirement: requirement || "Not specified" });
     } catch {
