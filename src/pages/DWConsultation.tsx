@@ -16,6 +16,7 @@ import {
 import { usePageMeta } from "../hooks/usePageMeta";
 import { breadcrumbJsonLd } from "../lib/seo";
 import { DWPageHero } from "../components/dw/DWUI";
+import { deliverEnquiry, enquiryConfigured } from "../lib/enquiry";
 
 // The opening schedule mirrors the line format of Madio's own D&W quotations
 // in the CRM (typology, specification, W × H mm, sft = W×H/90,000, qty), so
@@ -167,8 +168,7 @@ export const DWConsultation: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const apiUrl = import.meta.env.VITE_GOOGLE_SHEETS_API_URL as string | undefined;
-    if (!apiUrl || apiUrl.includes("YOUR_COPIED_APPS_SCRIPT_URL_HERE")) {
+    if (!enquiryConfigured()) {
       // No lead endpoint configured: never pretend it was sent. Offer email
       // and WhatsApp with the full brief instead.
       setStatus("fallback");
@@ -179,7 +179,7 @@ export const DWConsultation: React.FC = () => {
       // Same Google Apps Script endpoint and core fields as the main contact
       // form (name, email, subject, interestedIn, message), plus the project
       // fields individually for the sheet.
-      const body = new URLSearchParams({
+      const result = await deliverEnquiry({
         name: form.name,
         email: form.email,
         subject: "Doors & Windows Project Consultation",
@@ -196,12 +196,10 @@ export const DWConsultation: React.FC = () => {
         openingScheduleSft: totalSft ? fmtSft(totalSft) : "",
         source: "doors-windows-consultation",
       });
-      await fetch(apiUrl, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: body.toString(),
-      });
+      if (result !== "sent") {
+        setStatus("error");
+        return;
+      }
       setStatus("sent");
     } catch {
       setStatus("error");

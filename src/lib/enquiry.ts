@@ -5,6 +5,10 @@
 // same sheet columns. Extra details are appended to the message text and also
 // sent as their own fields.
 //
+// Each enquiry is also copied to the MADIO CRM (VITE_CRM_ENQUIRY_URL, the
+// private address from CRM → Business Settings → Website enquiries), where it
+// becomes a lead. The sheet stays as a backup; either one receiving it counts.
+//
 // Honest by design: when the sheet URL isn't configured in this build, or the
 // request fails, the caller gets "unavailable" and shows the visitor a
 // WhatsApp / email fallback with the enquiry already written out. A form
@@ -45,10 +49,42 @@ function sheetUrl(): string | null {
   return url;
 }
 
-export async function sendEnquiry(e: Enquiry): Promise<EnquiryResult> {
-  const url = sheetUrl();
-  if (!url) return "unavailable";
+function crmUrl(): string | null {
+  const url = import.meta.env.VITE_CRM_ENQUIRY_URL as string | undefined;
+  return url && url.startsWith("https://") ? url : null;
+}
 
+/** True when this build has somewhere to send enquiries (the sheet, the CRM or both). */
+export function enquiryConfigured(): boolean {
+  return Boolean(sheetUrl() || crmUrl());
+}
+
+/**
+ * Posts the fields to the enquiry sheet and the CRM at once. "sent" when at
+ * least one of them took it. no-cors + url-encoded body: the reliable way to
+ * post from the browser to an Apps Script web app or another site.
+ */
+export async function deliverEnquiry(fields: Record<string, string>): Promise<EnquiryResult> {
+  const urls = [sheetUrl(), crmUrl()].filter((u): u is string => Boolean(u));
+  if (urls.length === 0) return "unavailable";
+  const body = new URLSearchParams({
+    page: typeof window !== "undefined" ? window.location.href : "",
+    ...fields,
+  }).toString();
+  const results = await Promise.allSettled(
+    urls.map((url) =>
+      fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body,
+      }),
+    ),
+  );
+  return results.some((r) => r.status === "fulfilled") ? "sent" : "unavailable";
+}
+
+export async function sendEnquiry(e: Enquiry): Promise<EnquiryResult> {
   const fields: Record<string, string> = {
     name: e.name,
     email: e.email ?? "",
@@ -57,21 +93,7 @@ export async function sendEnquiry(e: Enquiry): Promise<EnquiryResult> {
     interestedIn: e.interestedIn,
     message: enquiryText(e),
     source: e.source,
-    page: typeof window !== "undefined" ? window.location.href : "",
   };
   for (const [k, v] of e.details) fields[k] = v;
-
-  try {
-    // no-cors + url-encoded body: the reliable way to post to an Apps Script
-    // web app from the browser (same as the existing forms).
-    await fetch(url, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(fields).toString(),
-    });
-    return "sent";
-  } catch {
-    return "unavailable";
-  }
+  return deliverEnquiry(fields);
 }
