@@ -1,8 +1,18 @@
-import React, { useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import { Phone, Mail, MapPin, MessageCircle, Send, CheckCircle, Sparkles, ChevronDown } from "lucide-react";
+import React from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { Phone, Mail, MapPin, MessageCircle, Sparkles, ChevronDown, Clock, Globe, PenTool } from "lucide-react";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { absoluteUrl, breadcrumbJsonLd } from "../lib/seo";
+import { LeadForm } from "../components/LeadForm";
+import { whatsappLink } from "../data/business";
+
+const INTERESTS = [
+  "General enquiry",
+  "Madio Furniture",
+  "Madio Architectural Plasters (MAP)",
+  "Madio Doors and Windows",
+  "More than one brand",
+];
 
 export const Contact: React.FC = () => {
   usePageMeta(
@@ -30,10 +40,10 @@ export const Contact: React.FC = () => {
   const systemParam = searchParams.get("system") || "";
 
   // Map source parameter to default interestedIn value
-  let defaultInterest = "General";
-  if (sourceParam === "furniture") defaultInterest = "Furniture";
-  else if (sourceParam === "map") defaultInterest = "MAP Finishes";
-  else if (sourceParam === "doors-windows") defaultInterest = "Doors & Windows";
+  let defaultInterest = INTERESTS[0];
+  if (sourceParam === "furniture") defaultInterest = INTERESTS[1];
+  else if (sourceParam === "map") defaultInterest = INTERESTS[2];
+  else if (sourceParam === "doors-windows") defaultInterest = INTERESTS[3];
 
   // Pre-filled message context
   let initialMessage = "";
@@ -51,63 +61,6 @@ export const Contact: React.FC = () => {
     if (systemParam) initialMessage += ` (System: ${systemParam})`;
     initialMessage += ".\n\n";
   }
-
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "Architectural Consultation",
-    interestedIn: defaultInterest,
-    message: initialMessage,
-  });
-
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitError(null);
-
-    const apiUrl = import.meta.env.VITE_GOOGLE_SHEETS_API_URL;
-    if (!apiUrl || apiUrl.includes("YOUR_COPIED_APPS_SCRIPT_URL_HERE")) {
-      console.warn("Google Sheets API URL is not configured in .env file.");
-      // Fallback: simulate success for testing
-      setTimeout(() => {
-        setIsSubmitting(false);
-        setIsSubmitted(true);
-      }, 1000);
-      return;
-    }
-
-    try {
-      // Use no-cors mode to send standard url-encoded form values.
-      // This is the most reliable way to POST to Google Apps Script web apps without CORS issues.
-      const searchParams = new URLSearchParams(formData);
-      await fetch(apiUrl, {
-        method: "POST",
-        mode: "no-cors",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: searchParams.toString(),
-      });
-
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-    } catch (err: any) {
-      console.error("Failed to submit contact form:", err);
-      setSubmitError("We were unable to transmit your message. Please check your network connection and try again.");
-      setIsSubmitting(false);
-    }
-  };
 
   return (
     <div className="bg-[#F4F1EA] min-h-screen">
@@ -226,9 +179,6 @@ export const Contact: React.FC = () => {
                       <a href="mailto:info@madio.in" className="hover:text-[#C5A059] transition-colors font-medium">
                         info@madio.in
                       </a>
-                      <a href="http://www.madio.in" target="_blank" rel="noopener noreferrer" className="hover:text-[#C5A059] transition-colors mt-0.5">
-                        www.madio.in
-                      </a>
                     </div>
                   </div>
                 </div>
@@ -257,148 +207,95 @@ export const Contact: React.FC = () => {
               </a>
             </div>
 
+            {/* Other ways in */}
+            <div className="grid gap-4">
+              <Link
+                to="/visit"
+                className="group flex items-start gap-4 border border-[#EBE8E2] bg-white p-6 hover:border-[#C5A059] transition-colors"
+              >
+                <Clock size={18} className="text-[#C5A059] mt-1 shrink-0" />
+                <span>
+                  <span className="block text-sm font-serif text-[#121212]">Book a visit to the Experience Center</span>
+                  <span className="block text-xs text-[#6B6B6B] font-light mt-1">
+                    Pick a day and time and we'll have the right specialist ready for you.
+                  </span>
+                </span>
+              </Link>
+              <Link
+                to="/architects"
+                className="group flex items-start gap-4 border border-[#EBE8E2] bg-white p-6 hover:border-[#C5A059] transition-colors"
+              >
+                <PenTool size={18} className="text-[#C5A059] mt-1 shrink-0" />
+                <span>
+                  <span className="block text-sm font-serif text-[#121212]">Architects and interior designers</span>
+                  <span className="block text-xs text-[#6B6B6B] font-light mt-1">
+                    Register as a trade partner, request samples and specification files.
+                  </span>
+                </span>
+              </Link>
+              <a
+                href={whatsappLink("Hello MADIO, I'm enquiring from outside India. Country: ")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-start gap-4 border border-[#EBE8E2] bg-white p-6 hover:border-[#C5A059] transition-colors"
+              >
+                <Globe size={18} className="text-[#C5A059] mt-1 shrink-0" />
+                <span>
+                  <span className="block text-sm font-serif text-[#121212]">Enquiring from outside India?</span>
+                  <span className="block text-xs text-[#6B6B6B] font-light mt-1">
+                    Message us on WhatsApp or use the form with your country, and we'll reply by email.
+                  </span>
+                </span>
+              </a>
+            </div>
+
           </div>
 
           {/* Form Column (Right) */}
-          <div className="lg:col-span-7 bg-white border border-[#EBE8E2] p-8 md:p-12 shadow-sm reveal-on-scroll" style={{ transitionDelay: "0.15s" }}>
-            {isSubmitted ? (
-              <div className="text-center py-12 flex flex-col items-center space-y-6">
-                <CheckCircle size={48} className="text-[#C5A059] animate-pulse" />
-                <h2 className="text-2xl font-serif font-light text-[#121212]">
-                  Inquiry Transmitted
-                </h2>
-                <p className="text-xs text-[#6B6B6B] font-light leading-relaxed max-w-sm">
-                  Your inquiry has been logged. A customer representative from our showroom unit will get in touch shortly.
-                </p>
-                <button
-                  onClick={() => setIsSubmitted(false)}
-                  className="mt-6 px-8 py-3 bg-[#121212] text-white text-[10px] uppercase tracking-widest font-sans font-medium hover:bg-[#C5A059] transition-colors duration-300 rounded-[4px]"
-                >
-                  Send Another Message
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <h2 className="text-2xl font-serif font-light text-[#121212] border-b border-[#EBE8E2] pb-4 mb-6">
-                  Inquiry Form
-                </h2>
-
-                {submitError && (
-                  <div className="p-4 bg-red-50 border-l-4 border-red-500 text-red-700 text-xs font-light rounded-[4px] leading-relaxed">
-                    {submitError}
-                  </div>
-                )}
-                
-                {/* Name */}
-                <div className="flex flex-col space-y-2">
-                  <label htmlFor="name" className="text-[10px] uppercase tracking-wider text-[#6B6B6B] font-sans font-semibold">
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    value={formData.name}
-                    onChange={handleChange}
-                    className="border border-[#EBE8E2] px-4 py-3 text-sm focus:outline-none focus:border-[#C5A059] focus:ring-1 focus:ring-[#C5A059] bg-[#F4F1EA] rounded-[4px] transition-colors duration-300 font-light text-[#121212] placeholder-[#6B6B6B]/60 focus:bg-white"
-                  />
-                </div>
-
-                {/* Email */}
-                <div className="flex flex-col space-y-2">
-                  <label htmlFor="email" className="text-[10px] uppercase tracking-wider text-[#6B6B6B] font-sans font-semibold">
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="border border-[#EBE8E2] px-4 py-3 text-sm focus:outline-none focus:border-[#C5A059] focus:ring-1 focus:ring-[#C5A059] bg-[#F4F1EA] rounded-[4px] transition-colors duration-300 font-light text-[#121212] placeholder-[#6B6B6B]/60 focus:bg-white"
-                  />
-                </div>
-
-                {/* Interest Area */}
-                <div className="flex flex-col space-y-2">
-                  <label htmlFor="interestedIn" className="text-[10px] uppercase tracking-wider text-[#6B6B6B] font-sans font-semibold">
-                    Interested In
-                  </label>
-                  <select
-                    id="interestedIn"
-                    name="interestedIn"
-                    value={formData.interestedIn}
-                    onChange={handleChange}
-                    className="border border-[#EBE8E2] px-4 py-3 text-sm focus:outline-none focus:border-[#C5A059] focus:ring-1 focus:ring-[#C5A059] bg-[#F4F1EA] rounded-[4px] transition-colors duration-300 font-light text-[#121212] appearance-none pr-10 bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23B8956A%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-[right_1rem_center] bg-[length:1.25em_1.25em] bg-no-repeat focus:bg-white"
-                  >
-                    <option value="General">General Inquiry</option>
-                    <option value="Furniture">Madio Furniture</option>
-                    <option value="MAP Finishes">Madio Architectural Plasters (MAP)</option>
-                    <option value="Doors & Windows">Madio Doors and Windows</option>
-                  </select>
-                </div>
-
-                {/* Subject */}
-                <div className="flex flex-col space-y-2">
-                  <label htmlFor="subject" className="text-[10px] uppercase tracking-wider text-[#6B6B6B] font-sans font-semibold">
-                    Topic of Inquiry
-                  </label>
-                  <select
-                    id="subject"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    className="border border-[#EBE8E2] px-4 py-3 text-sm focus:outline-none focus:border-[#C5A059] focus:ring-1 focus:ring-[#C5A059] bg-[#F4F1EA] rounded-[4px] transition-colors duration-300 font-light text-[#121212] appearance-none pr-10 bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23B8956A%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-[right_1rem_center] bg-[length:1.25em_1.25em] bg-no-repeat focus:bg-white"
-                  >
-                    <option value="Architectural Consultation">Architectural Consultation</option>
-                    <option value="Dealer / Distribution Inquiry">Dealer / Distribution Inquiry</option>
-                    <option value="Product Technical Support">Product Technical Support</option>
-                    <option value="Career Opportunities">Career / Applicator Training</option>
-                    <option value="General Question">General Question</option>
-                  </select>
-                </div>
-
-                {/* Message */}
-                <div className="flex flex-col space-y-2">
-                  <label htmlFor="message" className="text-[10px] uppercase tracking-wider text-[#6B6B6B] font-sans font-semibold">
-                    Your Message *
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={5}
-                    required
-                    placeholder="Describe your inquiry details..."
-                    value={formData.message}
-                    onChange={handleChange}
-                    className="border border-[#EBE8E2] px-4 py-3 text-sm focus:outline-none focus:border-[#C5A059] focus:ring-1 focus:ring-[#C5A059] bg-[#F4F1EA] rounded-[4px] transition-colors duration-300 font-light text-[#121212] placeholder-[#6B6B6B]/60 focus:bg-white resize-none"
-                  />
-                </div>
-
-                {/* Submit button */}
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className={`w-full bg-[#C5A059] text-white py-4 text-xs uppercase tracking-[0.25em] font-sans font-semibold hover:bg-[#121212] transition-colors duration-300 flex items-center justify-center space-x-2 cursor-pointer shadow-sm rounded-[4px] ${
-                    isSubmitting ? "opacity-60 cursor-not-allowed" : ""
-                  }`}
-                >
-                  {isSubmitting ? (
-                    <>
-                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2" />
-                      <span>Transmitting...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Transmit Message</span>
-                      <Send size={12} />
-                    </>
-                  )}
-                </button>
-              </form>
-            )}
+          <div className="lg:col-span-7 reveal-on-scroll" style={{ transitionDelay: "0.15s" }}>
+            <LeadForm
+              title="Enquiry form"
+              subject="Website enquiry"
+              source={sourceParam || "contact"}
+              interestedIn={{ field: "interestedIn" }}
+              fields={[
+                {
+                  name: "interestedIn",
+                  label: "Interested in",
+                  type: "select",
+                  options: INTERESTS,
+                  initial: defaultInterest,
+                },
+                {
+                  name: "topic",
+                  label: "Topic",
+                  type: "select",
+                  options: [
+                    "Quote for my home or project",
+                    "Architectural consultation",
+                    "Showroom visit",
+                    "Dealer / distribution enquiry",
+                    "International / export enquiry",
+                    "Product technical support",
+                    "Career / applicator training",
+                    "General question",
+                  ],
+                },
+                { name: "city", label: "City" },
+                { name: "country", label: "Country", initial: "India" },
+                {
+                  name: "message",
+                  label: "Your message",
+                  type: "textarea",
+                  required: true,
+                  initial: initialMessage,
+                  placeholder: "What are you planning? Rooms, finishes, openings, timeline…",
+                },
+              ]}
+              submitLabel="Send enquiry"
+              successTitle="Thank you. Your enquiry has been sent."
+              successText="A member of the MADIO team will call or email you. For a faster reply, message us on WhatsApp."
+            />
           </div>
         </div>
       </section>

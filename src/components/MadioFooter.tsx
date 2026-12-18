@@ -27,7 +27,7 @@ export const MadioFooter: React.FC = () => {
         </div>
 
         {/* Verticals */}
-        <div className="md:col-span-3">
+        <div className="md:col-span-3 lg:col-span-2">
           <h4 className="text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-[#C5A059] mb-5">
             Our Brands
           </h4>
@@ -50,8 +50,37 @@ export const MadioFooter: React.FC = () => {
           </ul>
         </div>
 
+        {/* Group pages */}
+        <div className="md:col-span-2">
+          <h4 className="text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-[#C5A059] mb-5">
+            Explore
+          </h4>
+          <ul className="space-y-3 text-xs text-[#C4B9A8] font-light">
+            <li>
+              <Link to="/visit" className="hover:text-white transition-colors duration-300">
+                Book a Visit
+              </Link>
+            </li>
+            <li>
+              <Link to="/architects" className="hover:text-white transition-colors duration-300">
+                For Architects &amp; Designers
+              </Link>
+            </li>
+            <li>
+              <Link to="/about" className="hover:text-white transition-colors duration-300">
+                About MADIO
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact?source=general" className="hover:text-white transition-colors duration-300">
+                Contact
+              </Link>
+            </li>
+          </ul>
+        </div>
+
         {/* Contact */}
-        <div className="md:col-span-3 md:col-start-9">
+        <div className="md:col-span-3 lg:col-span-4">
           <h4 className="text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-[#C5A059] mb-5">
             Contact
           </h4>
@@ -77,8 +106,11 @@ export const MadioFooter: React.FC = () => {
               </a>
             </li>
             <li className="pt-1 leading-relaxed">
-              Shilpa Hills, Kondapur<br />Hyderabad, India
+              Madio Experience Center<br />
+              1st Floor, Road No.1, Plot No.25, Shilpa Hills,<br />
+              Kondapur, Hyderabad, Telangana 500084
             </li>
+            <li>Open daily · 10 AM – 8 PM</li>
           </ul>
           <Link
             to="/contact?source=general"
