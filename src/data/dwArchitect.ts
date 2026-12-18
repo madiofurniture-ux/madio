@@ -19,7 +19,7 @@ export const DW_POSITIONING = {
   line: "Architectural Aluminium Systems",
   tagline: "Designed for Architecture. Engineered for Living.",
   support:
-    "We work with architects, designers and premium customers to translate architectural intent into considered aluminium door and window solutions.",
+    "We work with architects, designers and homeowners to turn the openings in your drawings into aluminium doors and windows that look right and work every day.",
 };
 
 // WhatsApp — the number already published across the site.

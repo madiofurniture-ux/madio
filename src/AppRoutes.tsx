@@ -21,6 +21,8 @@ const DWArchitects = page(() => import("./pages/DWArchitects"), "DWArchitects");
 const DWResources = page(() => import("./pages/DWResources"), "DWResources");
 const DWProjects = page(() => import("./pages/DWProjects"), "DWProjects");
 const DWConsultation = page(() => import("./pages/DWConsultation"), "DWConsultation");
+const DWSliding = page(() => import("./pages/DWSliding"), "DWSliding");
+const DWMosquitoMesh = page(() => import("./pages/DWMosquitoMesh"), "DWMosquitoMesh");
 const DWAdLanding = page(() => import("./pages/DWAdLanding"), "DWAdLanding");
 const Home = page(() => import("./pages/Home"), "Home");
 const About = page(() => import("./pages/About"), "About");
@@ -77,6 +79,8 @@ export const AppRoutes: React.FC = () => (
           <Route path="resources" element={<DWResources />} />
           <Route path="projects" element={<DWProjects />} />
           <Route path="consultation" element={<DWConsultation />} />
+          <Route path="sliding-windows-doors" element={<DWSliding />} />
+          <Route path="mosquito-mesh" element={<DWMosquitoMesh />} />
           <Route path=":category" element={<DoorsWindowsDetail />} />
         </Route>
 

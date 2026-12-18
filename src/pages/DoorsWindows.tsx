@@ -31,6 +31,7 @@ import {
 import { ConsultBand, DataTable } from "../components/dw/DWUI";
 import { Elevation, elevationFor } from "../components/dw/Elevation";
 import { SlidingDoorStudio } from "../components/dw/SlidingDoorStudio";
+import { WhoWeWorkWith, ProjectSteps } from "../components/PeopleAndProcess";
 import { responsiveImg } from "../lib/image";
 import dwLogoOfficial from "../assets/brand/madio-doors-windows-logo-gold.webp";
 
@@ -43,11 +44,11 @@ const heroPhoto = dwAsset("project-luxury-residence-sliding");
 // Why MADIO D&W — reworded from the source catalogue PDF to remove
 // "manufacturer" framing and the blanket 15-Year Warranty claim.
 const whyPoints = [
-  `Ultra-slim aluminium profiles — interlock sightlines as narrow as ${dwMinInterlock} — maximising glass area and delivering unobstructed panoramic views.`,
-  "Imported European hardware on every system, ensuring precision tolerances, smooth long-life operation, and elevated tactile quality.",
-  "Complete technical support — from architectural shop drawings through to on-site installation supervision.",
-  "Custom finish library: any RAL shade in premium powder-coat, or bright and matte anodized profiles for a timeless architectural finish.",
-  `${DW_WARRANTY.replace(" Years", "-year")} warranty coverage confirmed per system, backed by rigorous quality assurance at every stage.`,
+  `Slim aluminium profiles, with interlock sightlines as narrow as ${dwMinInterlock}, so you see more of the view and less of the frame.`,
+  "Imported European hardware on every system, so a door still slides smoothly years after the day it was fitted.",
+  "One team from the first drawing to the last adjustment: shop drawings for your approval, then installation on site.",
+  "Finishes to suit the design: powder-coat in any RAL shade, or bright and matte anodised profiles.",
+  `A ${DW_WARRANTY.replace(" Years", "-year")} warranty on each system, written down for you at handover.`,
 ];
 
 // Lead proof points for the hero, per the brand brief: ultra-slim profiles,
@@ -132,8 +133,8 @@ const CategoryCard: React.FC<{ cat: DWCategoryMeta; index: number }> = ({ cat, i
 
 export const DoorsWindows: React.FC = () => {
   usePageMeta(
-    "Madio Doors & Windows | Architectural Aluminium Systems, Hyderabad",
-    "Premium architectural aluminium by Madio: ultra-slim sliding systems, casement doors and windows, glass partitions and motorised integrated blinds, with imported European hardware and a " + DW_WARRANTY.replace(" Years", "-year") + " warranty per system.",
+    "Aluminium Windows & Doors in Hyderabad | Madio Doors & Windows",
+    "Aluminium sliding windows and doors, casement windows, mosquito mesh options, glass partitions and motorised blinds, measured and installed across Hyderabad, with imported European hardware and a " + DW_WARRANTY.replace(" Years", "-year") + " warranty per system.",
     {
       jsonLd: [
         breadcrumbJsonLd([
@@ -237,19 +238,64 @@ export const DoorsWindows: React.FC = () => {
           About Madio Doors &amp; Windows
         </span>
         <h2 className="text-2xl md:text-3xl font-serif font-light text-[#121212] leading-snug mb-6">
-          An architectural systems partner, not a frame supplier.
+          We care about the opening, not just the frame.
         </h2>
         <p className="text-base text-[#121212] font-light leading-relaxed mb-6">
           {DW_POSITIONING.support}
         </p>
         <p className="text-sm text-[#6B6B6B] font-light leading-relaxed mb-4">
-          Madio Doors &amp; Windows offers custom-engineered architectural aluminium fenestration systems, made to Madio's exacting specifications for the modern built environment. Founded on the principles of minimalist design, engineering precision, and uncompromising performance, Madio delivers solutions that transform spaces while standing the test of time.
+          A window decides how a room wakes up, how warm it gets by afternoon and how much of the garden you see from the sofa. So we start with the space and the people in it, then recommend the aluminium system, glass and finish that suit it, each one custom-engineered to Madio's specification.
         </p>
         <p className="text-sm text-[#6B6B6B] font-light leading-relaxed">
-          We believe that every window and door is more than a structural element — it is a design statement, a barrier against the elements, and a gateway to natural light and panoramic views. We work with architects, builders, interior designers and homeowners, from the first drawing to the finished opening.
+          We work with architects, builders, interior designers and homeowners, from the first drawing to the finished opening, and we stay in touch after handover. Come and slide the doors yourself at the Experience Center in Kondapur, any day from 10 AM to 8 PM.
         </p>
       </div>
     </section>
+
+    {/* Quick routes to the two most searched opening types. */}
+    <section className="bg-white border-t border-[#EBE8E2] py-14 px-6 md:px-12">
+      <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-6">
+        <Link to={`${DW_BASE}/sliding-windows-doors`} className="group block border border-[#EBE8E2] p-8 hover:border-[#C5A059] transition-colors">
+          <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium text-[#C5A059]">Sliding</span>
+          <h2 className="text-xl font-serif font-light text-[#121212] mt-3 mb-3">Aluminium sliding windows &amp; doors</h2>
+          <p className="text-sm text-[#6B6B6B] font-light leading-relaxed mb-4">2-track, 3-track, centre-opening, lift &amp; slide and slim-line sliding, with the system that suits each opening.</p>
+          <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-[#121212] group-hover:text-[#C5A059]">See sliding types <ArrowRight size={11} /></span>
+        </Link>
+        <Link to={`${DW_BASE}/mosquito-mesh`} className="group block border border-[#EBE8E2] p-8 hover:border-[#C5A059] transition-colors">
+          <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium text-[#C5A059]">Mosquito mesh</span>
+          <h2 className="text-xl font-serif font-light text-[#121212] mt-3 mb-3">Windows &amp; doors with mosquito mesh</h2>
+          <p className="text-sm text-[#6B6B6B] font-light leading-relaxed mb-4">A mesh shutter on the third track, or a hinged or roller mesh on casements, in SS 304 or fibreglass.</p>
+          <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-[#121212] group-hover:text-[#C5A059]">See mesh options <ArrowRight size={11} /></span>
+        </Link>
+      </div>
+    </section>
+
+    <WhoWeWorkWith
+      title={<>Who we <span className="italic text-[#C5A059]">build openings for</span></>}
+      intro="Different people need different things from a door or a window. This is how we help each of them."
+      items={[
+        {
+          who: "Architects & interior designers",
+          title: "Your sightlines, kept",
+          body: "Share the elevation and we suggest the system that holds your proportions, with shop drawings for your approval before anything is made.",
+        },
+        {
+          who: "Builders & developers",
+          title: "One partner across the build",
+          body: "Measured from the built openings, quoted opening by opening, and installed by trained teams, so every flat gets the same finish.",
+        },
+        {
+          who: "Homeowners",
+          title: "Feel it before you choose it",
+          body: "Open and close the systems at our Experience Center in Kondapur, compare glass and finishes, and ask every question you have.",
+        },
+        {
+          who: "Hotels, offices & retail",
+          title: "Made for busy spaces",
+          body: "Slim sliding walls, partitions and doors chosen for heavy daily use, with hardware that stays smooth and a team to call for service.",
+        },
+      ]}
+    />
 
     {/* ================================================================
         PHILOSOPHY — the three brand values from the brand brief.
@@ -476,6 +522,19 @@ export const DoorsWindows: React.FC = () => {
       </div>
     </section>
 
+    <ProjectSteps
+      eyebrow="How we deliver"
+      title={<>From first visit <span className="italic text-[#C5A059]">to handover</span></>}
+      intro="You always know what happens next, and who to call."
+      steps={[
+        { title: "Talk and visit", body: "Tell us about the space, share drawings or photos, and try the systems at the Experience Center." },
+        { title: "Measure and recommend", body: "We assess the site, measure every opening and recommend a system for its size, orientation and use." },
+        { title: "Drawings and quote", body: "You get technical drawings to approve and a quotation itemised opening by opening." },
+        { title: "Make and install", body: "Each system is produced to the confirmed sizes and installed by trained teams, then sealed, aligned and checked." },
+        { title: "Handover, and after", body: "We walk you through the finished openings, hand over the warranty for each system, and stay a call away for service." },
+      ]}
+    />
+
     {/* ================================================================
         WHY MADIO DOORS & WINDOWS
         ================================================================ */}
@@ -486,7 +545,7 @@ export const DoorsWindows: React.FC = () => {
             Why Madio Doors and Windows
           </span>
           <h2 className="text-3xl md:text-4xl font-serif font-light text-[#121212] leading-snug">
-            The standard for premium fenestration in India.
+            Doors and windows you will be glad you chose, years from now.
           </h2>
         </div>
         <div className="space-y-5">

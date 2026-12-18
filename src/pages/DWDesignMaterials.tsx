@@ -269,6 +269,12 @@ export const DWDesignMaterials: React.FC = () => {
             headers={["System", "Mesh Option"]}
             rows={dwSystems.filter((s) => s.specs.netOption).map((s) => [s.name, s.specs.netOption as string])}
           />
+          <Link
+            to={`${DW_BASE}/mosquito-mesh`}
+            className="mt-8 text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-[#C5A059] inline-flex items-center gap-1.5"
+          >
+            All mosquito mesh options <ArrowRight size={11} />
+          </Link>
         </div>
       </section>
 

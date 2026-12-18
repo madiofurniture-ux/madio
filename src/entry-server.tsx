@@ -43,6 +43,8 @@ export function getRoutes(): string[] {
     "/doors-windows/architects",
     "/doors-windows/resources",
     "/doors-windows/consultation",
+    "/doors-windows/sliding-windows-doors",
+    "/doors-windows/mosquito-mesh",
     // Ads landing page: prerendered for speed, noindex so it stays out of the sitemap.
     "/lp/doors-windows",
     "/map",
