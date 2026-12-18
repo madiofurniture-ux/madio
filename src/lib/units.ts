@@ -35,7 +35,7 @@ export function imperialOf(value: string): string | null {
   // Area per volume: "6.0 - 8.0 m² / liter" → ft² per US gallon
   if (/m²\s*\/\s*(liter|litre|l)\b/i.test(v)) return conv(/m²/i, (x) => fmt(x * 40.746, 0), "ft² per US gal");
   // Weight per area: "1.5 - 1.8 kg / m²" → lb per ft²
-  if (/kg\s*\/\s*m²/i.test(v)) return conv(/kg/i, (x) => fmt(x * 0.204816, 2), "lb / ft²");
+  if (/kg\s*\/\s*m²/i.test(v)) return conv(/kg/i, (x) => fmt(x * 0.204816, x * 0.204816 < 0.1 ? 3 : 2), "lb / ft²");
   // Lengths: "2500 mm", "5 – 20 mm", "2.0 mm to 3.0 mm", "16 × 25 mm"
   if (/\d\s*mm\b/i.test(v)) {
     const last = [...v.matchAll(/mm\b/gi)].pop()!;

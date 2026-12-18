@@ -76,7 +76,7 @@ export const collectionsData: Collection[] = [
       };
     }),
     specs: {
-      application: "",
+      application: "Apply the Cimento base coat, then trowel the tinted top coat over it by hand and seal with a clear PU protective coat. The smooth base gives a concrete-slab look; the textured base gives travertine, rust and deep concrete effects.",
       thickness: "2.0 mm to 3.0 mm (multi-layered)",
       substrate: "Concrete, cement screed, existing ceramic tiles, drywall, plywood",
       coverage: "1.5 - 1.8 kg / m² for 2 coats",
@@ -105,7 +105,7 @@ export const collectionsData: Collection[] = [
       };
     }),
     specs: {
-      application: "",
+      application: "Over a quartz base coat, build up thin layers and burnish them for a smooth, matt, slightly chalky lime-concrete surface, or leave them rougher for more texture. Seal with a PU protective coat by roller or spray, in matt to high gloss.",
       thickness: "2.0 mm to 4.0 mm",
       substrate: "Exterior cement plaster, brickwork, primed concrete blocks",
       coverage: "2.5 - 3.0 kg / m²",
@@ -134,7 +134,7 @@ export const collectionsData: Collection[] = [
       };
     }),
     specs: {
-      application: "",
+      application: "Mix with water to the consistency you need, then work it with trowels for anything from a fine stucco to a polished, stone-like Venetian finish. A clear protective coat gives matt, satin or gloss.",
       thickness: "2.0 mm to 3.0 mm",
       substrate: "External grade sand-faced cement plaster, exterior board",
       coverage: "2.2 - 2.6 kg / m²",
@@ -170,12 +170,12 @@ export const collectionsData: Collection[] = [
       };
     }),
     specs: {
-      application: "",
+      application: "Apply a base coat tinted with the same formula as the top coat, then work the metallic top coat with brushes, sponges, trowel and roller to build designs such as waves, swirls and rust effects.",
       thickness: "Very thin (two coats brushed or roller-applied)",
       substrate: "Perfectly smooth, acrylic-primed wall surfaces",
       coverage: "6.0 - 8.0 m² / liter",
       voc: "Low VOC",
-      packageSizes: "",
+      packageSizes: "250 g, 500 g, 1 kg",
       recommendedTools: "Spanish brush, effect roller, spray application"
     },
     image: metallicsHero,
@@ -199,7 +199,7 @@ export const collectionsData: Collection[] = [
       { code: "OS-C02", name: "Oyster Coarse Granite", hex: "#A89F90" }
     ],
     specs: {
-      application: "",
+      application: "Apply a tinted base coat, then trowel the Oyster top coat over it with a stainless steel trowel.",
       thickness: "1.0 mm to 2.0 mm",
       substrate: "Smooth plaster, drywall boards, wood panels",
       coverage: "1.2 - 1.5 kg / m²",
@@ -215,17 +215,17 @@ export const collectionsData: Collection[] = [
     name: "Marbre",
     tagline: "Venetian Plaster Finish",
     description: "Marbre is a lime-based paste for interior walls and ceilings that produces a highly polished, rock-hard, marble-like finish. Especially suited to columns, corbels, and curved walls, it is applied over a primer in one to four layers and buffed with a steel trowel to a smooth, glass-like sheen — a Venetian stucco that brings the look and feel of natural marble and granite within reach.",
-    shadesCount: "TODO",
-    shadePrefix: "AMBC",
+    shadesCount: "25 shades",
+    shadePrefix: "AMB-01 to AMB-25",
     shades: [],
     specs: {
-      application: "Applied over a primer in 1–4 layers, then buffed with a steel trowel to a polished, glass-like sheen.",
-      thickness: "TODO",
+      application: "Applied over a primer in 1–4 layers, each thinned with 5-10% clean water, then buffed with a steel trowel to a polished, glass-like sheen.",
+      thickness: "",
       substrate: "Interior walls and ceilings",
-      coverage: "TODO",
-      voc: "TODO",
+      coverage: "0.36 - 0.43 kg / m² (25-30 sq ft per kg)",
+      voc: "",
       packageSizes: "1kg, 5kg, and 20kg buckets (paste)",
-      recommendedTools: ""
+      recommendedTools: "Steel trowel; a buffing machine for large areas"
     },
     image: marbreHero,
     textureImage: marbreTexture
@@ -235,17 +235,17 @@ export const collectionsData: Collection[] = [
     name: "Texture Bubbles",
     tagline: "Decorative Texture Finish",
     description: "Texture Bubbles is a water-based paste that creates a fun, bubbly texture that stays smooth to the touch. Its versatility allows a wide range of textures, and it pairs with other products for endless effects.",
-    shadesCount: "TODO",
+    shadesCount: "",
     shadePrefix: "ATB",
     shades: [],
     specs: {
-      application: "Ready to use; can be top-coated for matt, satin, or gloss finishes, and combined with other products for varied effects.",
-      thickness: "TODO",
+      application: "Ready to use; add a little water if needed for easier working. Rollers and texturing tools create many different effects, and it can be top-coated for matt, satin or gloss.",
+      thickness: "",
       substrate: "Interior walls",
-      coverage: "TODO",
-      voc: "TODO",
+      coverage: "",
+      voc: "",
       packageSizes: "1kg can, 5kg bucket, and 20kg bucket (paste)",
-      recommendedTools: ""
+      recommendedTools: "Texture rollers and texturing tools"
     },
     image: textureBubblesHero,
     textureImage: textureBubblesTexture
@@ -255,15 +255,15 @@ export const collectionsData: Collection[] = [
     name: "Matt Decor",
     tagline: "Matte Decorative Finish",
     description: "Matt Decor is a creamy paste used for colour-washing, bringing authentic old-world charm and a weathered, time-worn feel to any room. Water-based and suitable for interior and exterior walls, it is applied over a contrasting base colour to produce a mellow, soft texture. A Dead Matt variant is available for an absolute matt finish.",
-    shadesCount: "TODO",
+    shadesCount: "",
     shadePrefix: "ADCM",
     shades: [],
     specs: {
       application: "Applied as a top coat with a sponge or other tools over a contrasting base colour; tintable to any desired colour for a wash effect.",
-      thickness: "TODO",
+      thickness: "",
       substrate: "Interior and exterior walls",
-      coverage: "TODO",
-      voc: "TODO",
+      coverage: "",
+      voc: "",
       packageSizes: "1kg can (paste)",
       recommendedTools: ""
     },
@@ -275,17 +275,17 @@ export const collectionsData: Collection[] = [
     name: "Pearl Burst",
     tagline: "Pearlescent Surface Finish",
     description: "Pearl Burst is a fusion of texture and shine — a mica-based metallic pearl pigment paste that creates rugged textures with high pearl gloss for a lavish impression on any accent wall.",
-    shadesCount: "TODO",
-    shadePrefix: "APB",
+    shadesCount: "15 shades",
+    shadePrefix: "APB-01 to APB-15",
     shades: [],
     specs: {
       application: "Ready to use; applied over a base coat with brush and trowel. Tintable to any colour, and also available in gold, silver, and two-tone iridescent metallic tones.",
-      thickness: "TODO",
+      thickness: "",
       substrate: "Interior accent walls",
-      coverage: "TODO",
-      voc: "TODO",
-      packageSizes: "500g can and 1kg can",
-      recommendedTools: ""
+      coverage: "0.08 - 0.11 kg / m² (100-130 sq ft per kg, depending on the design)",
+      voc: "",
+      packageSizes: "500 g, 1 kg",
+      recommendedTools: "Decorative brush, C-brush; stencils for patterned designs"
     },
     image: pearlBurstHero,
     textureImage: pearlBurstTexture
@@ -316,17 +316,17 @@ export const collectionsData: Collection[] = [
     name: "Marmarino",
     tagline: "Polished Lime Plaster",
     description: "Marmarino is a lime-based plaster finished by hand with a steel trowel to a soft, stone-like sheen. Built up in thin layers and compressed as it sets, it gives walls the depth and quiet lustre of polished natural stone, from a matt chalky surface to a gentle polish depending on how it is worked.",
-    shadesCount: "",
-    shadePrefix: "",
+    shadesCount: "32 shades",
+    shadePrefix: "AVMN-01 to AVMN-32",
     shades: [],
     specs: {
-      application: "",
+      application: "Built up in thin layers and lightly burnished: two coats for a smooth finish, three for a micro-rough finish. Seal with a clear protective coat by roller or spray.",
       thickness: "",
       substrate: "",
       coverage: "",
       voc: "",
       packageSizes: "",
-      recommendedTools: "Stainless steel trowel"
+      recommendedTools: "Stainless steel trowel, stainless steel scraper, roller, brush"
     },
     image: marmarinoSwatch,
     textureImage: marmarinoSwatch,
