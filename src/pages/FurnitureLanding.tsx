@@ -25,7 +25,7 @@ const VERTICALS = [
   {
     key: "doors-windows",
     title: "Madio Doors and Windows",
-    desc: "Ultra-slim sliding, casement, folding and large-format aluminium systems, with a 10-year warranty per system.",
+    desc: "Aluminium sliding windows and doors, casement windows, folding doors and large-format glazing, with a 10-year warranty per system.",
     href: "/doors-windows",
     current: false,
   },
@@ -124,8 +124,8 @@ const CategoryCard: React.FC<{ cat: FurnitureCategoryMeta; index: number }> = ({
 
 export const FurnitureLanding: React.FC = () => {
   usePageMeta(
-    "Madio Furniture Hyderabad | Design-Led Furniture, Plasters, Doors & Windows",
-    "Design-led beds, sofas, tables and decor for homes and hospitality interiors across India, from MADIO in Hyderabad. Visit the Madio Experience Center in Kondapur, open daily 10 AM to 8 PM.",
+    "MADIO Hyderabad | Furniture, Architectural Plasters, Aluminium Windows & Doors",
+    "Design-led furniture, microcement and Venetian plaster finishes, and aluminium sliding windows and doors from one Hyderabad team. See all three at the Madio Experience Center in Kondapur, open daily 10 AM to 8 PM.",
     { jsonLd: [faqJsonLd(groupFaqs)] }
   );
 

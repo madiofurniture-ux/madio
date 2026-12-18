@@ -120,7 +120,11 @@ export const organizationJsonLd = {
         "Venetian plaster",
         "Decorative architectural finishes",
         "Aluminium windows and doors",
-        "Sliding and casement systems",
+        "Aluminium sliding windows and doors",
+        "Casement windows",
+        "Folding doors and large-format glazing",
+        "Glass partitions",
+        "Low-VOC wall finishes",
       ],
       potentialAction: {
         "@type": "ReserveAction",

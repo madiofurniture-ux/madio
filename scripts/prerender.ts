@@ -186,7 +186,7 @@ function llmsTxt(heads: Map<string, Head>): string {
   return [
     `# Madio Gruppo (MADIO)`,
     ``,
-    `> MADIO is a Hyderabad house of three brands: Madio Furniture (design-led furniture for homes and hospitality interiors), Madio Architectural Plasters, also called MAP (microcement, Venetian plaster, exterior stucco and decorative finishes), and Madio Doors and Windows (architectural aluminium door and window systems with a 10-year warranty per system). All three are on display at the Madio Experience Center in Kondapur, Hyderabad.`,
+    `> MADIO is a Hyderabad house of three brands: Madio Furniture (design-led furniture for homes and hospitality interiors), Madio Architectural Plasters, also called MAP (microcement, Venetian plaster, exterior stucco and decorative finishes), and Madio Doors and Windows (aluminium windows and doors: ultra-slim sliding windows and doors, casement windows, folding doors, large-format glazing and glass partitions, with a 10-year warranty per system). All three are on display at the Madio Experience Center in Kondapur, Hyderabad.`,
     ``,
     `- Experience Center: 1st Floor, Road No.1, Plot No.25, Shilpa Hills, Kondapur, Hyderabad, Telangana 500084, India`,
     `- Opening hours: every day, 10:00 AM to 8:00 PM`,
