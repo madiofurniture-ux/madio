@@ -196,6 +196,7 @@ function llmsTxt(heads: Map<string, Head>): string {
     `- Enquiries and quotes: ${SITE_URL}/contact`,
     `- Book a visit to the Experience Center: ${SITE_URL}/visit (walk-ins are welcome during opening hours)`,
     `- Architects, interior designers and builders: ${SITE_URL}/architects (trade registration, samples, specification files)`,
+    `- Company brochure (PDF, 16 pages, all three brands): ${SITE_URL}/resources/madio-brochure-2026.pdf`,
     ``,
     `## Key facts`,
     ``,

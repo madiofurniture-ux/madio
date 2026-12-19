@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import madioLogoFull from "../assets/madio-logo-full.png";
+import { BROCHURE_URL } from "../lib/brochure";
 
 export const MadioFooter: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -75,6 +76,11 @@ export const MadioFooter: React.FC = () => {
               <Link to="/sustainability" className="hover:text-white transition-colors duration-300">
                 Sustainability
               </Link>
+            </li>
+            <li>
+              <a href={BROCHURE_URL} download className="hover:text-white transition-colors duration-300">
+                Brochure (PDF)
+              </a>
             </li>
             <li>
               <Link to="/contact?source=general" className="hover:text-white transition-colors duration-300">
