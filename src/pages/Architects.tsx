@@ -11,6 +11,7 @@ import { collectionsData } from "../data/collections";
 import furnitureImg from "../assets/furniture/home-hero.jpeg";
 import mapImg from "../assets/products/cimento/3.jpg";
 import dwImg from "../assets/dw2026/project-luxury-residence-sliding.webp";
+import { BROCHURE_NOTE, BROCHURE_URL } from "../lib/brochure";
 
 const ACCENT = "#C5A059";
 
@@ -69,7 +70,8 @@ const STEPS = [
 const RESOURCES: { title: string; note: string; file?: string; to?: string }[] = [
   {
     title: "Madio company brochure",
-    note: "Printable brochure covering all three brands. Shared on request until the download is ready.",
+    note: BROCHURE_NOTE,
+    file: BROCHURE_URL,
   },
   {
     title: "Doors & Windows opening types catalogue",
