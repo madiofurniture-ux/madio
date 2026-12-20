@@ -39,8 +39,19 @@ const escapeHtml = (s: string): string =>
 // JSON inside <script> must not be able to close the tag.
 const safeJson = (o: unknown): string => JSON.stringify(o).replace(/</g, "\\u003c");
 
+// Same rule as withTrailingSlash in src/lib/seo.ts: the host redirects
+// /about to /about/, so page addresses get the slash; files keep their form.
+const withTrailingSlash = (p: string): string => {
+  const cut = p.search(/[?#]/);
+  const base = cut === -1 ? p : p.slice(0, cut);
+  const rest = cut === -1 ? "" : p.slice(cut);
+  if (base === "" || base.endsWith("/")) return p;
+  if (base.slice(base.lastIndexOf("/") + 1).includes(".")) return p;
+  return `${base}/${rest}`;
+};
+
 const absoluteUrl = (p: string): string =>
-  /^https?:\/\//.test(p) ? p : `${SITE_URL}${p.startsWith("/") ? "" : "/"}${p}`;
+  /^https?:\/\//.test(p) ? p : `${SITE_URL}${withTrailingSlash(`${p.startsWith("/") ? "" : "/"}${p}`)}`;
 
 interface Head {
   title: string;
@@ -93,6 +104,30 @@ function buildPage(template: string, route: string, head: Head, appHtml: string,
   return withHead.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
 }
 
+const REDIRECTS: Record<string, string> = {
+  "/furniture": "/",
+  "/map/quote": "/contact?source=map",
+  "/map/contact": "/contact?source=map",
+};
+
+function redirectPage(to: string): string {
+  const target = escapeHtml(absoluteUrl(to));
+  return `<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting | MADIO</title>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="${target}" />
+    <meta http-equiv="refresh" content="0; url=${target}" />
+  </head>
+  <body>
+    <p><a href="${target}">Continue to ${target}</a></p>
+  </body>
+</html>
+`;
+}
+
 function outFileFor(route: string): string {
   return route === "/" ? path.join(distDir, "index.html") : path.join(distDir, route.replace(/^\//, ""), "index.html");
 }
@@ -122,6 +157,16 @@ async function main() {
     } catch (err) {
       console.warn(`[prerender] skipped ${route}: ${(err as Error).message}`);
     }
+  }
+
+  // Addresses that only redirect in the app (React <Navigate>). On a static
+  // host they have no file, so /furniture answered "403 Forbidden" (it is a
+  // folder of category pages) and the others an empty shell. A small page
+  // per address sends visitors and crawlers on at once.
+  for (const [from, to] of Object.entries(REDIRECTS)) {
+    const file = outFileFor(from);
+    mkdirSync(path.dirname(file), { recursive: true });
+    writeFileSync(file, redirectPage(to));
   }
 
   const today = new Date().toISOString().slice(0, 10);
@@ -193,9 +238,9 @@ function llmsTxt(heads: Map<string, Head>): string {
     `- Phone: +91 99486 01899, +91 99486 01799, landline 040 3520 9199`,
     `- WhatsApp: +91 99486 01899`,
     `- Email: info@madio.in`,
-    `- Enquiries and quotes: ${SITE_URL}/contact`,
-    `- Book a visit to the Experience Center: ${SITE_URL}/visit (walk-ins are welcome during opening hours)`,
-    `- Architects, interior designers and builders: ${SITE_URL}/architects (trade registration, samples, specification files)`,
+    `- Enquiries and quotes: ${absoluteUrl("/contact")}`,
+    `- Book a visit to the Experience Center: ${absoluteUrl("/visit")} (walk-ins are welcome during opening hours)`,
+    `- Architects, interior designers and builders: ${absoluteUrl("/architects")} (trade registration, samples, specification files)`,
     `- Company brochure (PDF, 16 pages, all three brands): ${SITE_URL}/resources/madio-brochure-2026.pdf`,
     ``,
     `## Key facts`,
@@ -206,12 +251,12 @@ function llmsTxt(heads: Map<string, Head>): string {
     `- Madio Doors and Windows supports design teams from system selection and site measurement to installation coordination and project handover, with a 10-year warranty per system.`,
     `- Prices are given as project quotations rather than published online.`,
     ...(heads.has("/doors-windows/sliding-windows-doors")
-      ? [`- Madio Doors and Windows makes aluminium sliding windows and sliding doors for homes and projects in Hyderabad, including 3-track frames that carry a mosquito mesh shutter: ${SITE_URL}/doors-windows/sliding-windows-doors`]
+      ? [`- Madio Doors and Windows makes aluminium sliding windows and sliding doors for homes and projects in Hyderabad, including 3-track frames that carry a mosquito mesh shutter: ${absoluteUrl("/doors-windows/sliding-windows-doors")}`]
       : []),
     ...(heads.has("/doors-windows/mosquito-mesh")
-      ? [`- Mosquito mesh is available for Madio aluminium sliding windows, sliding doors and casement windows: ${SITE_URL}/doors-windows/mosquito-mesh`]
+      ? [`- Mosquito mesh is available for Madio aluminium sliding windows, sliding doors and casement windows: ${absoluteUrl("/doors-windows/mosquito-mesh")}`]
       : []),
-    `- Madio Doors and Windows systems use 6063-T5 aluminium, which is 100% recyclable, with thermal-break frames that accept double-glazed units. MAP lists a VOC rating on each finish page where published (for example Aar Coat is zero-VOC and Cimento is ultra-low VOC and water-based). More at ${SITE_URL}/sustainability.`,
+    `- Madio Doors and Windows systems use 6063-T5 aluminium, which is 100% recyclable, with thermal-break frames that accept double-glazed units. MAP lists a VOC rating on each finish page where published (for example Aar Coat is zero-VOC and Cimento is ultra-low VOC and water-based). More at ${absoluteUrl("/sustainability")}.`,
     ``,
     section("Madio Furniture", ["/", ...furnitureCats]),
     section("Madio Architectural Plasters (MAP)", ["/map", ...mapPages]),

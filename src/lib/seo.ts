@@ -39,8 +39,25 @@ export const headCollector = {
   },
 };
 
+// The host (Hostinger) serves each prerendered page from its folder and
+// redirects /about to /about/. Canonical links, the sitemap and structured
+// data use the slash form, so they name the address that actually answers
+// instead of one that redirects. Files (/llms.txt, /og-default.jpg) and the
+// home page keep their form; any ?query or #hash stays after the slash.
+export const withTrailingSlash = (p: string): string => {
+  const cut = p.search(/[?#]/);
+  const base = cut === -1 ? p : p.slice(0, cut);
+  const rest = cut === -1 ? "" : p.slice(cut);
+  if (base === "" || base.endsWith("/")) return p;
+  const last = base.slice(base.lastIndexOf("/") + 1);
+  if (last.includes(".")) return p;
+  return `${base}/${rest}`;
+};
+
 export const absoluteUrl = (pathOrUrl: string): string =>
-  /^https?:\/\//.test(pathOrUrl) ? pathOrUrl : `${SITE_URL}${pathOrUrl.startsWith("/") ? "" : "/"}${pathOrUrl}`;
+  /^https?:\/\//.test(pathOrUrl)
+    ? pathOrUrl
+    : `${SITE_URL}${withTrailingSlash(`${pathOrUrl.startsWith("/") ? "" : "/"}${pathOrUrl}`)}`;
 
 export const breadcrumbJsonLd = (items: { name: string; path: string }[]) => ({
   "@context": "https://schema.org",
@@ -103,14 +120,14 @@ export const organizationJsonLd = {
           contactType: "architects and interior designers",
           telephone: "+91 99486 01899",
           email: "info@madio.in",
-          url: `${SITE_URL}/architects`,
+          url: absoluteUrl("/architects"),
           areaServed: "IN",
         },
         {
           "@type": "ContactPoint",
           contactType: "showroom visits",
           telephone: "+91 99486 01899",
-          url: `${SITE_URL}/visit`,
+          url: absoluteUrl("/visit"),
           areaServed: "IN",
         },
       ],
@@ -129,13 +146,13 @@ export const organizationJsonLd = {
       potentialAction: {
         "@type": "ReserveAction",
         name: "Book a visit to the MADIO Experience Center",
-        target: `${SITE_URL}/visit`,
+        target: absoluteUrl("/visit"),
       },
       areaServed: "IN",
       department: [
         { "@type": "Organization", name: "Madio Furniture", url: `${SITE_URL}/` },
-        { "@type": "Organization", name: "Madio Architectural Plasters", url: `${SITE_URL}/map` },
-        { "@type": "Organization", name: "Madio Doors and Windows", url: `${SITE_URL}/doors-windows` },
+        { "@type": "Organization", name: "Madio Architectural Plasters", url: absoluteUrl("/map") },
+        { "@type": "Organization", name: "Madio Doors and Windows", url: absoluteUrl("/doors-windows") },
       ],
     },
     {
