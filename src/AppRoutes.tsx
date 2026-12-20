@@ -35,6 +35,7 @@ const AboutMadio = page(() => import("./pages/AboutMadio"), "AboutMadio");
 const Architects = page(() => import("./pages/Architects"), "Architects");
 const VisitExperienceCenter = page(() => import("./pages/VisitExperienceCenter"), "VisitExperienceCenter");
 const Sustainability = page(() => import("./pages/Sustainability"), "Sustainability");
+const NotFound = page(() => import("./pages/NotFound"), "NotFound");
 const AdminUpload = page(() => import("./pages/admin/AdminUpload"), "AdminUpload");
 
 export const AppRoutes: React.FC = () => (
@@ -96,6 +97,9 @@ export const AppRoutes: React.FC = () => (
           <Route path="contact" element={<Navigate to="/contact?source=map" replace />} />
           <Route path="stencils" element={<Stencils />} />
         </Route>
+
+        {/* Any other address: a real "page not found" instead of an empty page. */}
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   </Suspense>
