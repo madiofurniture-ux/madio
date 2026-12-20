@@ -241,6 +241,7 @@ function llmsTxt(heads: Map<string, Head>): string {
     `- Enquiries and quotes: ${absoluteUrl("/contact")}`,
     `- Book a visit to the Experience Center: ${absoluteUrl("/visit")} (walk-ins are welcome during opening hours)`,
     `- Architects, interior designers and builders: ${absoluteUrl("/architects")} (trade registration, samples, specification files)`,
+    `- Company brochure (PDF, 16 pages, all three brands): ${SITE_URL}/resources/madio-brochure-2026.pdf`,
     ``,
     `## Key facts`,
     ``,

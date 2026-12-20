@@ -1,6 +1,6 @@
 import React from "react";
 import { useSearchParams } from "react-router-dom";
-import { Clock, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
+import { Clock, Download, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { absoluteUrl, breadcrumbJsonLd, faqJsonLd } from "../lib/seo";
 import { visitFaqs } from "../data/faqs";
@@ -9,6 +9,7 @@ import { LeadForm } from "../components/LeadForm";
 import { ProjectJourney } from "../components/StorySections";
 import { BRANDS, EXPERIENCE_CENTER, PHONES, whatsappLink } from "../data/business";
 import heroImg from "../assets/furniture/home-hero.jpeg";
+import { BROCHURE_NOTE, BROCHURE_URL } from "../lib/brochure";
 
 const ROLES = ["Homeowner", "Architect", "Interior designer", "Builder / developer", "Other"];
 
@@ -145,6 +146,28 @@ export const VisitExperienceCenter: React.FC = () => {
           </>
         }
       />
+
+      {/* Brochure */}
+      <section className="py-14 md:py-16 px-6 md:px-12 bg-[#C4B9A8]">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div className="max-w-2xl">
+            <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium block mb-3 text-[#121212]/70">
+              Before you come
+            </span>
+            <p className="text-2xl md:text-3xl font-serif font-light text-[#121212] leading-snug">
+              Look through all three brands at your own pace, then bring your questions to the Experience Center.
+            </p>
+            <p className="mt-3 text-xs text-[#121212]/70 font-light">{BROCHURE_NOTE}</p>
+          </div>
+          <a
+            href={BROCHURE_URL}
+            download
+            className="shrink-0 inline-flex items-center gap-2 bg-[#121212] text-white px-8 py-4 text-xs uppercase tracking-[0.25em] font-sans font-medium hover:bg-[#C5A059] transition-colors duration-300"
+          >
+            Download the brochure <Download size={12} />
+          </a>
+        </div>
+      </section>
 
       {/* Booking */}
       <section id="book" className="bg-white border-t border-[#EBE8E2] py-20 md:py-28 px-6 md:px-12 scroll-mt-24">
