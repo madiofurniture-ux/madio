@@ -11,8 +11,10 @@ export const FaqSection: React.FC<{
   eyebrow?: string;
   title: React.ReactNode;
   className?: string;
-}> = ({ items, eyebrow = "Questions", title, className = "" }) => (
-  <section className={`bg-white border-t border-black/10 py-20 lg:py-28 px-6 lg:px-10 ${className}`}>
+  /** Anchor for links such as /#faq. */
+  id?: string;
+}> = ({ items, eyebrow = "Questions", title, className = "", id = "faq" }) => (
+  <section id={id} className={`bg-white border-t border-black/10 py-20 lg:py-28 px-6 lg:px-10 ${className}`}>
     <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
       <div className="lg:col-span-4">
         <span className="text-[11px] tracking-[0.3em] uppercase font-sans font-medium text-[#C5A059] block mb-4">

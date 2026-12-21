@@ -14,6 +14,8 @@
 // WhatsApp / email fallback with the enquiry already written out. A form
 // never claims an enquiry was received when it wasn't sent anywhere.
 
+import { trackEnquiry } from "./analytics";
+
 export type EnquiryResult = "sent" | "unavailable";
 
 export interface Enquiry {
@@ -66,7 +68,10 @@ export function enquiryConfigured(): boolean {
  */
 export async function deliverEnquiry(fields: Record<string, string>): Promise<EnquiryResult> {
   const urls = [sheetUrl(), crmUrl()].filter((u): u is string => Boolean(u));
-  if (urls.length === 0) return "unavailable";
+  if (urls.length === 0) {
+    trackEnquiry(fields.source ?? "", false);
+    return "unavailable";
+  }
   const body = new URLSearchParams({
     page: typeof window !== "undefined" ? window.location.href : "",
     ...fields,
@@ -81,7 +86,9 @@ export async function deliverEnquiry(fields: Record<string, string>): Promise<En
       }),
     ),
   );
-  return results.some((r) => r.status === "fulfilled") ? "sent" : "unavailable";
+  const result: EnquiryResult = results.some((r) => r.status === "fulfilled") ? "sent" : "unavailable";
+  trackEnquiry(fields.source ?? "", result === "sent");
+  return result;
 }
 
 export async function sendEnquiry(e: Enquiry): Promise<EnquiryResult> {

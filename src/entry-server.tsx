@@ -37,6 +37,7 @@ export function getRoutes(): string[] {
     "/architects",
     "/visit",
     "/sustainability",
+    "/privacy",
     "/doors-windows",
     "/doors-windows/systems",
     "/doors-windows/design-materials",

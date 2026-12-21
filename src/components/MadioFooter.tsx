@@ -172,7 +172,12 @@ export const MadioFooter: React.FC = () => {
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-[11px] text-white/40 font-light">
           <span>&copy; {year} MADIO. All rights reserved.</span>
-          <span>Kondapur, Hyderabad, Telangana, India</span>
+          <span className="flex items-center gap-6">
+            <Link to="/privacy" className="hover:text-white transition-colors">
+              Privacy
+            </Link>
+            <span>Kondapur, Hyderabad, Telangana, India</span>
+          </span>
         </div>
       </div>
     </footer>

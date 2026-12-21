@@ -36,6 +36,7 @@ const AboutMadio = page(() => import("./pages/AboutMadio"), "AboutMadio");
 const Architects = page(() => import("./pages/Architects"), "Architects");
 const VisitExperienceCenter = page(() => import("./pages/VisitExperienceCenter"), "VisitExperienceCenter");
 const Sustainability = page(() => import("./pages/Sustainability"), "Sustainability");
+const Privacy = page(() => import("./pages/Privacy"), "Privacy");
 const NotFound = page(() => import("./pages/NotFound"), "NotFound");
 const AdminUpload = page(() => import("./pages/admin/AdminUpload"), "AdminUpload");
 
@@ -63,6 +64,7 @@ export const AppRoutes: React.FC = () => (
         <Route path="architects" element={<Architects />} />
         <Route path="visit" element={<VisitExperienceCenter />} />
         <Route path="sustainability" element={<Sustainability />} />
+        <Route path="privacy" element={<Privacy />} />
 
         {/* Furniture Subpages */}
         <Route path="furniture">
