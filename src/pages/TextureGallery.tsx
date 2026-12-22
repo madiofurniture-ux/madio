@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { X, ZoomIn, Layers } from "lucide-react";
+import { X, ZoomIn, Layers, ArrowRight } from "lucide-react";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { breadcrumbJsonLd } from "../lib/seo";
+import { collectionsData } from "../data/collections";
+import { materialFamilies, familyByCollection, type MaterialFamily } from "../data/materialFamilies";
 import g1Img from "../assets/products/marbre/1.jpg";
 import g2Img from "../assets/products/cimento/3.jpg";
 import g3Img from "../assets/products/2d-metallics/1.jpg";
@@ -16,7 +18,7 @@ import g9Img from "../assets/products/exterior-stucco/1.jpeg";
 interface GalleryItem {
   id: string;
   title: string;
-  category: "venetian" | "microcement" | "metallics" | "concrete" | "custom";
+  category: MaterialFamily;
   collectionName: string;
   image: string;
   description: string;
@@ -26,7 +28,7 @@ const galleryItems: GalleryItem[] = [
   {
     id: "g1",
     title: "Minimalist Master Suite",
-    category: "venetian",
+    category: "lime",
     collectionName: "Marbre",
     image: g1Img,
     description: "Satin-sheen polished slaked-lime Marbre wall that acts as a quiet, light-absorbing canvas for the master bedroom."
@@ -42,7 +44,7 @@ const galleryItems: GalleryItem[] = [
   {
     id: "g3",
     title: "Lustrous Foyer Accents",
-    category: "metallics",
+    category: "metallic",
     collectionName: "2D Metallics",
     image: g3Img,
     description: "Gold pearl 2D Metallics finish applied in fine cross-hatch striae that responds to changing daylight and warm spotlights."
@@ -50,7 +52,7 @@ const galleryItems: GalleryItem[] = [
   {
     id: "g4",
     title: "Wabi-Sabi Kitchen Stucco",
-    category: "venetian",
+    category: "decorative",
     collectionName: "Oyster",
     image: g4Img,
     description: "A custom fine-sand Oyster plaster giving a soft, cloud-toned visual texture with an organic, chalky matte overlay."
@@ -58,7 +60,7 @@ const galleryItems: GalleryItem[] = [
   {
     id: "g5",
     title: "Limestone Facade Cladding",
-    category: "custom",
+    category: "lime",
     collectionName: "Aar Coat",
     image: g5Img,
     description: "Weather-resistant, highly breathable exterior Aar Coat limestone plaster, evoking the monumentality of cut rock cliffs."
@@ -66,7 +68,7 @@ const galleryItems: GalleryItem[] = [
   {
     id: "g6",
     title: "Urban Industrial Office Walls",
-    category: "concrete",
+    category: "decorative",
     collectionName: "Texture Bubbles",
     image: g6Img,
     description: "Water-based textured finish with a soft, bubbled surface, used here across office feature walls for tactile depth."
@@ -74,7 +76,7 @@ const galleryItems: GalleryItem[] = [
   {
     id: "g7",
     title: "Mineral Wash Library",
-    category: "venetian",
+    category: "decorative",
     collectionName: "Matt Decor",
     image: g7Img,
     description: "Soft colour-washed Matt Decor finish on brick, giving a velvety, breathable patina."
@@ -82,7 +84,7 @@ const galleryItems: GalleryItem[] = [
   {
     id: "g8",
     title: "Eco-Luxe Spa Bathroom",
-    category: "microcement",
+    category: "metallic",
     collectionName: "Pearl Burst",
     image: g8Img,
     description: "Mica-based Pearl Burst finish with a rugged, high-gloss pearl texture across the walls and bath surround."
@@ -90,7 +92,7 @@ const galleryItems: GalleryItem[] = [
   {
     id: "g9",
     title: "Modernist Villa Facade",
-    category: "custom",
+    category: "facade",
     collectionName: "Exterior Stucco",
     image: g9Img,
     description: "Flexible, aggregate-based exterior stucco facade system in custom warm off-white, protecting against heavy monsoon cycles."
@@ -99,8 +101,8 @@ const galleryItems: GalleryItem[] = [
 
 export const TextureGallery: React.FC = () => {
   usePageMeta(
-    "Texture Gallery: Venetian Plaster & Microcement Finishes | Madio Architectural Plasters",
-    "See MAP's Venetian plaster, microcement, metallic and facade textures in real architectural settings, then view samples at the Experience Center in Kondapur, Hyderabad.",
+    "Texture Gallery: Lime Plaster, Microcement & Metallic Finishes | Madio Architectural Plasters",
+    "Browse Madio Architectural Plasters by material: lime plasters, microcement, mineral stone, metallics, decorative textures and facade finishes, then see samples at the Experience Center in Kondapur, Hyderabad.",
     { jsonLd: [breadcrumbJsonLd([{ name: "Madio Architectural Plasters", path: "/map" }, { name: "Texture Gallery", path: "/map/gallery" }])] }
   );
 
@@ -108,17 +110,17 @@ export const TextureGallery: React.FC = () => {
   const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
 
   const filters = [
-    { value: "all", label: "All Works" },
-    { value: "venetian", label: "Venetian Plaster" },
-    { value: "microcement", label: "Microcement" },
-    { value: "metallics", label: "2D Metallics" },
-    { value: "concrete", label: "Concrete Finish" },
-    { value: "custom", label: "Limestone & Facades" },
+    { value: "all", label: "All Materials" },
+    ...materialFamilies.map((f) => ({ value: f.id, label: f.label })),
   ];
 
   const filteredItems = activeFilter === "all"
     ? galleryItems
     : galleryItems.filter((item) => item.category === activeFilter);
+
+  const familiesShown = activeFilter === "all"
+    ? materialFamilies
+    : materialFamilies.filter((f) => f.id === activeFilter);
 
   return (
     <div className="texture-overlay min-h-screen pt-36 pb-24 bg-[#F4F1EA]">
@@ -133,7 +135,7 @@ export const TextureGallery: React.FC = () => {
             The Texture <span className="italic font-normal text-[#C5A059]">Gallery</span>
           </h1>
           <p className="text-sm md:text-base text-[#6B6B6B] font-light leading-relaxed">
-            A visual curation of architectural projects throughout India utilizing MAP surface technologies. Browse slaked-lime Venetian finishes, monolithic floor systems, and mineral facade plasters in situ.
+            Browse the full Madio Architectural Plasters range by what it is made of: lime plasters, microcement, mineral stone grains, metallics, decorative textures and facade finishes. Every finish has its own page with shades and specs, and samples to see and touch at our Experience Center in Kondapur.
           </p>
         </div>
 
@@ -192,6 +194,76 @@ export const TextureGallery: React.FC = () => {
           ))}
         </div>
 
+        {filteredItems.length === 0 && (
+          <p className="text-sm text-[#6B6B6B] font-light mb-4">
+            Project photos for this material are on their way. Browse the finishes below in the meantime.
+          </p>
+        )}
+
+        {/* Every finish, grouped by material */}
+        <section className="mt-24" aria-labelledby="finishes-by-material">
+          <div className="max-w-3xl mb-12 reveal-on-scroll">
+            <span className="text-[10px] tracking-[0.3em] uppercase text-[#C5A059] font-sans font-semibold block mb-4">
+              The Full Range
+            </span>
+            <h2 id="finishes-by-material" className="text-3xl md:text-4xl font-serif font-light text-[#121212] leading-tight">
+              Every finish, <span className="italic font-normal text-[#C5A059]">by material</span>
+            </h2>
+          </div>
+
+          <div className="space-y-16">
+            {familiesShown.map((family) => {
+              const finishes = collectionsData.filter((c) => familyByCollection[c.id] === family.id);
+              if (finishes.length === 0) return null;
+              return (
+                <div key={family.id}>
+                  <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-2 border-b border-[#EBE8E2] pb-4 mb-8">
+                    <h3 className="text-2xl font-serif font-light text-[#121212]">{family.label}</h3>
+                    <p className="text-xs text-[#6B6B6B] font-light leading-relaxed md:max-w-md md:text-right">{family.blurb}</p>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {finishes.map((c) => (
+                      <Link
+                        key={c.id}
+                        to={`/map/products/${c.id}`}
+                        className="group bg-white/40 border border-[#EBE8E2] hover:shadow-md transition-all duration-300 flex flex-col"
+                      >
+                        <div className="h-56 overflow-hidden relative bg-[#EBE8E2]">
+                          <img
+                            src={c.image}
+                            alt={c.photoPending ? `${c.name} colour swatch` : `${c.name} ${c.tagline.toLowerCase()}`}
+                            loading="lazy"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                          />
+                          {c.photoPending && (
+                            <span className="absolute bottom-3 left-3 bg-white/90 text-[9px] tracking-[0.2em] uppercase text-[#6B6B6B] font-sans px-2 py-1">
+                              Site photos coming soon
+                            </span>
+                          )}
+                        </div>
+                        <div className="p-5 flex-1 flex flex-col">
+                          <span className="text-[9px] tracking-[0.2em] uppercase text-[#C5A059] font-sans font-semibold">
+                            {c.tagline}
+                          </span>
+                          <h4 className="text-lg font-serif font-light text-[#121212] mt-1 group-hover:text-[#C5A059] transition-colors duration-300">
+                            {c.name}
+                          </h4>
+                          {c.shadesCount.trim() !== "" && (
+                            <span className="text-xs text-[#6B6B6B] font-light mt-1">{c.shadesCount}</span>
+                          )}
+                          <span className="mt-auto pt-4 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-[#121212] group-hover:text-[#C5A059] transition-colors">
+                            View finish <ArrowRight size={12} />
+                          </span>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
         {/* Lightbox Modal */}
         {selectedItem && (
           <div className="fixed inset-0 z-50 bg-[#121212]/95 flex items-center justify-center p-4 md:p-8 animate-fade-in">
@@ -248,7 +320,7 @@ export const TextureGallery: React.FC = () => {
 
                 <div className="pt-8 border-t border-[#EBE8E2] mt-12 flex flex-col sm:flex-row gap-4">
                   <Link
-                    to={`/contact?source=map&collection=${selectedItem.collectionName.toLowerCase().replace(" ", "-")}`}
+                    to={`/contact?source=map&collection=${encodeURIComponent(selectedItem.collectionName.toLowerCase().replace(/\s+/g, "-"))}`}
                     className="flex-1 bg-[#121212] text-white text-center py-3 text-[10px] uppercase tracking-[0.2em] font-sans font-medium hover:bg-[#C5A059] transition-colors"
                   >
                     Request Sample Spec
