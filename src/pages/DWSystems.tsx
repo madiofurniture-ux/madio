@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { getCategoryMeta, getCategoryPhotos, getSystemById } from "../data/doorsWindows";
+import { dwSystems, getCategoryMeta, getCategoryPhotos, getSystemById } from "../data/doorsWindows";
 import type { DWCategoryId } from "../data/doorsWindows";
 import { DW_BASE, dwApplicationGroups, hasPublicPage } from "../data/dwArchitect";
 import { usePageMeta } from "../hooks/usePageMeta";
@@ -115,7 +115,7 @@ export const DWSystems: React.FC = () => {
             Systems, organised by <span className="italic text-[#C5A059]">how they are used.</span>
           </>
         }
-        intro="Seventeen systems from the Madio 2026 catalogue, grouped by application: sliding, large-format, casement, folding and glass partitions. Each system page carries its catalogue specification, options and documentation."
+        intro={`${dwSystems.length} systems from the Madio catalogue, grouped by application: sliding, large-format, casement, folding and glass partitions. Each system page carries its catalogue specification, options and documentation.`}
       >
         <nav aria-label="Applications" className="mt-10 flex flex-wrap gap-2">
           {dwApplicationGroups.map((g) => (

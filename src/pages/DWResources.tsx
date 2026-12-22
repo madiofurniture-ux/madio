@@ -88,7 +88,7 @@ export const DWResources: React.FC = () => {
           <SectionHeading
             eyebrow="System data sheets"
             title="Specification online, per system."
-            intro="Each system page carries its 2026 catalogue specification: frame and track dimensions, interlock, glass range, maximum sizes, roller capacity and locking, or glass, profile and finish for partitions."
+            intro="Each system page carries its catalogue specification: frame and track dimensions, interlock, glass range, maximum sizes, roller capacity, wind load, mosquito net and locking, or glass, profile and finish for partitions."
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {dwSystems.map((s) => (

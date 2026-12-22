@@ -14,15 +14,17 @@
 // ============================================================
 
 export type DoorsWindowsCategoryId =
-  | "slidefold"
-  | "vista-32"
-  | "monoslim"
-  | "breeze-35"
-  | "zephyr-29"
-  | "phantom"
-  | "titan-40"
-  | "casement-40"
-  | "casement-52"
+  | "imperial-slim"
+  | "imperial-slim-concealed"
+  | "imperial-slim-side-concealed"
+  | "vista-slim"
+  | "elite-gulf"
+  | "ultra-slim"
+  | "retro-gulf"
+  | "eco-gulf"
+  | "bifold"
+  | "casement-door-50"
+  | "casement-window-40"
   | "division-82"
   | "division-82-dg"
   | "division-85"
@@ -50,59 +52,69 @@ export interface DoorsWindowsCategoryMeta {
 
 export const doorsWindowsCategories: DoorsWindowsCategoryMeta[] = [
   {
-    id: "slidefold",
-    name: "Madio SlideFold",
-    description: "Panoramic folding system.",
-    isPopulated: true,
-    // Slide & fold panel arrangements, from the 49-option opening-types catalogue.
-    panelConfigs: ["3+0", "3+1", "5+0", "5+1", "2+2 (centre opening)", "3+3"],
-  },
-  {
-    id: "vista-32",
-    name: "Madio Vista 32",
-    description: "Classic 32 mm sliding profile for large-format openings.",
+    id: "imperial-slim",
+    name: "Madio Imperial Slim",
+    description: "Minimal-Frame Large-Format Sliding System.",
     isPopulated: true,
   },
   {
-    id: "monoslim",
-    name: "Madio Monoslim",
-    description: "Ultra-thin profile sliding window.",
+    id: "imperial-slim-concealed",
+    name: "Madio Imperial Slim Concealed",
+    description: "All-Way Concealed Frame Sliding System.",
     isPopulated: true,
   },
   {
-    id: "breeze-35",
-    name: "Madio Breeze 35",
-    description: "Versatile 35 mm sliding system.",
+    id: "imperial-slim-side-concealed",
+    name: "Madio Imperial Slim Side-Concealed",
+    description: "One-Side Concealed Sliding Door.",
     isPopulated: true,
   },
   {
-    id: "zephyr-29",
-    name: "Madio Zephyr 29",
-    description: "Compact 29 mm sliding system.",
+    id: "vista-slim",
+    name: "Madio Vista Slim",
+    description: "Premium Slim Sliding System.",
     isPopulated: true,
   },
   {
-    id: "phantom",
-    name: "Madio Phantom",
-    description: "Superslim precision sliding profile.",
+    id: "elite-gulf",
+    name: "Madio Elite Gulf",
+    description: "Heavy-Duty Slim Sliding System.",
     isPopulated: true,
   },
   {
-    id: "titan-40",
-    name: "Madio Titan 40",
-    description: "Heavy-duty 40 mm sliding system.",
+    id: "ultra-slim",
+    name: "Madio Ultra Slim",
+    description: "Minimal Sliding Window.",
     isPopulated: true,
   },
   {
-    id: "casement-40",
-    name: "Madio Casement 40",
-    description: "40 mm casement system.",
+    id: "retro-gulf",
+    name: "Madio Retro Gulf",
+    description: "Classic Gulf-Style Sliding System.",
     isPopulated: true,
   },
   {
-    id: "casement-52",
-    name: "Madio Casement 52",
-    description: "52 mm premium casement.",
+    id: "eco-gulf",
+    name: "Madio Eco Gulf",
+    description: "Value Slim Sliding System.",
+    isPopulated: true,
+  },
+  {
+    id: "bifold",
+    name: "Madio Bi-Fold",
+    description: "Sliding Folding Door System.",
+    isPopulated: true,
+  },
+  {
+    id: "casement-door-50",
+    name: "Madio Casement Door 50",
+    description: "50 mm Hinged Door System.",
+    isPopulated: true,
+  },
+  {
+    id: "casement-window-40",
+    name: "Madio Casement Window 40",
+    description: "40 mm Casement Window.",
     isPopulated: true,
   },
   {

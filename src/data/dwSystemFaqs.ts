@@ -32,7 +32,7 @@ export function systemFaqs(s: DWSystem): Faq[] {
   if (s.specRows.length) {
     out.push({
       q: `What are the technical specifications of the ${s.name}?`,
-      a: `From the Madio Doors & Windows 2026 catalogue: ${s.specRows.map((r) => `${r.label.toLowerCase()} ${r.value}`).join("; ")}.`,
+      a: `From the Madio Doors & Windows catalogue: ${s.specRows.map((r) => `${r.label.toLowerCase()} ${r.value}`).join("; ")}.`,
     });
   }
 

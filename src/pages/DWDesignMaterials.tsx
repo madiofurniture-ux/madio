@@ -64,7 +64,7 @@ export const DWDesignMaterials: React.FC = () => {
     },
   );
 
-  const bifold = getCategoryMeta("slidefold");
+  const bifold = getCategoryMeta("bifold");
   const rowValue = (id: string, re: RegExp) =>
     dwSystems.find((s) => s.id === id)?.specRows.filter((r) => re.test(r.label)).map((r) => r.value).join(" · ") || DASH;
 
@@ -98,7 +98,7 @@ export const DWDesignMaterials: React.FC = () => {
           <SectionHeading
             eyebrow="Aluminium Profiles"
             title="Slim sightlines, architectural-grade alloy."
-            intro="Profiles in 6063 aluminium alloy, with interlock sightlines from 19 mm on the Monoslim and Vista 32. Dimensions are as the 2026 catalogue states them for each system."
+            intro="Profiles in 6063 aluminium alloy, with interlock sightlines from 17 mm on the Imperial Slim and Vista Slim. Dimensions are as the Madio catalogue states them for each system."
           />
           <DataTable
             caption="Profile dimensions by system (mm)"

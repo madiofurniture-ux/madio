@@ -7,6 +7,7 @@ import { OpeningTypeGrid, SystemPicks } from "../components/dw/OpeningTypeGrid";
 import { FaqSection } from "../components/FaqSection";
 import { hingedMeshTypes, meshFaqs, meshMaterials, slidingDoorTypes, slidingWindowTypes } from "../data/dwOpenings";
 import { DW_BASE } from "../data/dwArchitect";
+import { dwSystems } from "../data/doorsWindows";
 
 const PATH = `${DW_BASE}/mosquito-mesh`;
 const meshTypes = [...slidingWindowTypes, ...slidingDoorTypes, ...hingedMeshTypes].filter((t) => t.mesh);
@@ -97,8 +98,8 @@ export const DWMosquitoMesh: React.FC = () => {
             intro="Mesh needs a third track, so choose a 3-track frame. These sliding systems come in 3-track versions."
           />
           <SystemPicks
-            ids={["breeze-35", "monoslim", "zephyr-29"]}
-            note={(id) => (id === "breeze-35" ? "Takes a mosquito net as an option." : undefined)}
+            ids={["vista-slim", "ultra-slim", "elite-gulf", "retro-gulf", "eco-gulf"]}
+            note={(id) => dwSystems.find((s) => s.id === id)?.specs.netOption}
           />
           <p className="mt-8 text-sm text-[#6B6B6B] font-light leading-relaxed max-w-2xl">
             See every sliding type on our{" "}

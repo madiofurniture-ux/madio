@@ -433,11 +433,11 @@ export const DoorsWindows: React.FC = () => {
           <h2 className="text-2xl md:text-3xl font-serif font-light text-[#121212]">
             Window &amp; Door Systems Compared
           </h2>
-          <p className="text-xs text-[#6B6B6B] font-light mt-3">From the Madio 2026 product catalogue. Glass partitions are compared on the Design &amp; Materials page.</p>
+          <p className="text-xs text-[#6B6B6B] font-light mt-3">From the Madio Doors &amp; Windows catalogue. Glass partitions are compared on the Design &amp; Materials page.</p>
         </div>
         <DataTable
-          headers={["System", "Max Height", "Max Width", "Glass", "Interlock", "Rollers", "Locking"]}
-          rows={comparisonRows.map((r) => [r.system, r.maxHeight, r.maxWidth, r.glass, r.interlock, r.loadCapacity, r.locking])}
+          headers={["System", "Max Height", "Max Width", "Glass", "Interlock", "Rollers", "Wind Load", "Locking", "Mosquito Net"]}
+          rows={comparisonRows.map((r) => [r.system, r.maxHeight, r.maxWidth, r.glass, r.interlock, r.loadCapacity, r.windLoad, r.locking, r.net])}
         />
       </div>
     </section>

@@ -7,13 +7,22 @@ import { OpeningTypeGrid, SystemPicks } from "../components/dw/OpeningTypeGrid";
 import { FaqSection } from "../components/FaqSection";
 import { slidingDoorTypes, slidingFaqs, slidingWindowTypes } from "../data/dwOpenings";
 import { DW_BASE } from "../data/dwArchitect";
-import { DW_WARRANTY } from "../data/doorsWindows";
+import { DW_WARRANTY, dwSystems } from "../data/doorsWindows";
 
 const PATH = `${DW_BASE}/sliding-windows-doors`;
 const warrantyText = DW_WARRANTY.replace(" Years", "-year");
 
-// Sliding systems in the Madio 2026 catalogue, slimmest sightline first.
-const slidingSystemIds = ["phantom", "monoslim", "vista-32", "zephyr-29", "breeze-35", "titan-40"];
+// Sliding systems in the Madio catalogue, largest first.
+const slidingSystemIds = [
+  "imperial-slim",
+  "imperial-slim-concealed",
+  "imperial-slim-side-concealed",
+  "vista-slim",
+  "elite-gulf",
+  "ultra-slim",
+  "retro-gulf",
+  "eco-gulf",
+];
 
 export const DWSliding: React.FC = () => {
   usePageMeta(
@@ -128,12 +137,12 @@ export const DWSliding: React.FC = () => {
         <div className="max-w-7xl mx-auto">
           <SectionHeading
             eyebrow="Sliding Systems"
-            title="Six sliding systems, from superslim to heavy duty."
+            title="Eight sliding systems, from concealed-frame glass walls to everyday windows."
             intro={`Each opening type above is built on one of these aluminium systems, in 6063 alloy, with a ${warrantyText} warranty per system written down at handover. Open a system to see its full specification.`}
           />
           <SystemPicks
             ids={slidingSystemIds}
-            note={(id) => (id === "breeze-35" ? "Takes a mosquito net as an option." : undefined)}
+            note={(id) => dwSystems.find((s) => s.id === id)?.specs.netOption}
           />
         </div>
       </section>
