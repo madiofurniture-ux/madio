@@ -7,6 +7,7 @@ import { usePageMeta } from "../hooks/usePageMeta";
 import { faqJsonLd } from "../lib/seo";
 import { groupFaqs } from "../data/faqs";
 import { FaqSection } from "../components/FaqSection";
+import { GoogleReviews } from "../components/GoogleReviews";
 import { ScrollCue } from "../components/ScrollCue";
 import { SustainabilityTeaser, WelcomeSection, WhoWeWorkWith } from "../components/StorySections";
 import { responsiveImg } from "../lib/image";
@@ -293,6 +294,8 @@ export const FurnitureLanding: React.FC = () => {
 
     <WhoWeWorkWith />
 
+    <GoogleReviews />
+
     {/* ================================================================
         BRAND STATEMENT STRIP
         ================================================================ */}
@@ -366,8 +369,13 @@ export const FurnitureLanding: React.FC = () => {
             <div className="flex items-start space-x-3">
               <Phone size={18} className="text-[#C5A059] shrink-0 mt-0.5" />
               <div className="text-sm text-[#121212] font-light">
-                <p>+91 99486 01899 · +91 99486 01799</p>
-                <p className="text-[#6B6B6B] mt-0.5">Landline: 040 3520 9199</p>
+                <p>
+                  <a href="tel:+919948601899" className="hover:text-[#C5A059]">+91 99486 01899</a> ·{" "}
+                  <a href="tel:+919948601799" className="hover:text-[#C5A059]">+91 99486 01799</a>
+                </p>
+                <p className="text-[#6B6B6B] mt-0.5">
+                  Landline: <a href="tel:+914035209199" className="hover:text-[#C5A059]">040 3520 9199</a>
+                </p>
               </div>
             </div>
           </div>
@@ -397,6 +405,13 @@ export const FurnitureLanding: React.FC = () => {
             >
               <Navigation size={14} />
               <span>Get Directions</span>
+            </a>
+            <a
+              href="tel:+919948601899"
+              className="inline-flex items-center space-x-2 border border-[#121212] text-[#121212] px-6 py-3 text-xs uppercase tracking-[0.2em] font-sans font-medium hover:border-[#C5A059] hover:text-[#C5A059] transition-colors duration-300"
+            >
+              <Phone size={14} />
+              <span>Call the Showroom</span>
             </a>
           </div>
         </div>
