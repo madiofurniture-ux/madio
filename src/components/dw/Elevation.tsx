@@ -158,7 +158,7 @@ const Shapes: Record<ElevationType, React.FC> = {
 
 export const Elevation: React.FC<{
   type: ElevationType;
-  /** e.g. "up to 4800 mm", drawn as a height dimension. */
+  /** e.g. "up to 6000 mm", drawn as a height dimension. */
   heightLabel?: string;
   /** e.g. "19 mm interlock", drawn under the frame. */
   noteLabel?: string;
@@ -210,10 +210,10 @@ export const Elevation: React.FC<{
 
 /** Which elevation best shows a system, by family and name. */
 export const elevationFor = (systemId: string, family?: string): ElevationType => {
-  if (systemId === "slidefold") return "slidefold";
+  if (systemId === "bifold") return "slidefold";
   if (family === "casement") return "casement";
   if (family === "glass-partitions") return "partition";
-  if (systemId === "vista-32" || systemId === "titan-40") return "sliding-3";
+  if (systemId.startsWith("imperial-slim") || systemId === "vista-slim") return "sliding-3";
   return "sliding-2";
 };
 

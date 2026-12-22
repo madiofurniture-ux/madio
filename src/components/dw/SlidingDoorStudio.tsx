@@ -44,7 +44,7 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 export const SlidingDoorStudio: React.FC = () => {
   const slidingSystems = useMemo(
-    () => dwSystems.filter((s) => s.family === "sliding-folding" && s.id !== "slidefold" && !!s.specs.interlock),
+    () => dwSystems.filter((s) => s.family === "sliding-folding" && s.id !== "bifold" && !!s.specs.interlock),
     [],
   );
   const [systemId, setSystemId] = useState(slidingSystems[0]?.id ?? "");

@@ -86,7 +86,7 @@ const sectionNav = [
 // --------------- Data, all derived from the catalogue ---------------
 
 const sys = (id: string) => dwSystems.find((s) => s.id === id);
-const titan = sys("titan-40");
+const titan = sys("imperial-slim");
 const maxGlass = Math.max(...dwSystems.map((s) => parseFloat((s.specs.glassThickness ?? "").split("–").pop() ?? "")).filter((n) => !Number.isNaN(n)));
 
 const proofPoints = [
@@ -100,10 +100,10 @@ const standard = (name: string) => performanceStandards.find((s) => s.standard =
 
 const keyFeatures = [
   { figure: dwMinInterlock, title: "Ultra-slim sightlines", body: `Interlock sightlines from ${dwMinInterlock}, so the frame recedes and the glass leads.` },
-  { figure: dwMaxHeight, title: "Full-height glazing", body: `The ${titan?.name ?? "Titan 40"} carries windows up to ${dwMaxHeight} high${titan?.specs.loadCapacity ? ` on ${titan.specs.loadCapacity} rollers` : ""}.` },
+  { figure: dwMaxHeight, title: "Full-height glazing", body: `The ${titan?.name ?? "Imperial Slim"} carries windows up to ${dwMaxHeight} high${titan?.specs.loadCapacity ? ` on ${titan.specs.loadCapacity} rollers` : ""}.` },
   { figure: "Imported", title: "European hardware", body: "Imported European hardware on every system, with single or multi-point locking." },
   { figure: "Up to 38 dB", title: "Acoustic comfort", body: "Sound reduction when paired with appropriate glazing, with acoustic seals on every sash." },
-  { figure: standard("Wind Load Classification") || "Class A", title: "Wind load", body: "Structurally engineered frames for wind-load resistance; the Casement 52 is wind-load rated." },
+  { figure: standard("Wind Load Classification") || "Class A", title: "Wind load", body: "Wind load ratings from 0.8 kPa up to 3.8 kPa on the Imperial Slim." },
   { figure: "6063-T5", title: "Architectural-grade aluminium", body: "Premium-grade alloy for strength and finish, 100% recyclable without loss of quality." },
   { figure: `Up to ${maxGlass} mm`, title: "Glass of your choice", body: "Single glazing, double-glazed units (DGU) or laminated glass, by system and opening." },
   { figure: DW_WARRANTY, title: "Warranty per system", body: "Confirmed and documented per system at handover, with care and maintenance guidance." },
@@ -129,7 +129,7 @@ const rangeGroups = rangeGroupIds
   .map((id) => dwApplicationGroups.find((g) => g.id === id))
   .filter((g) => !!g)
   .map((g) => {
-    const ids = g.id === "sliding" ? [...new Set([...g.systemIds, "titan-40"])] : g.systemIds;
+    const ids = g.id === "sliding" ? [...new Set([...g.systemIds, "imperial-slim"])] : g.systemIds;
     const systems = ids.map(sys).filter((s): s is DWSystem => !!s);
     return { ...g, systems, visual: systems.find((s) => s.visual)?.visual };
   });
@@ -538,7 +538,7 @@ export const DWAdLanding: React.FC = () => {
         <Heading
           eyebrow="Product Range"
           title="A system for every opening."
-          intro={`${dwSystems.length} systems in the 2026 catalogue. Each one below lists its own figures, so you can see what fits before we meet.`}
+          intro={`${dwSystems.length} systems in the Madio catalogue. Each one below lists its own figures, so you can see what fits before we meet.`}
         />
         <div className="space-y-6">
           {rangeGroups.map((g) => (
@@ -551,7 +551,7 @@ export const DWAdLanding: React.FC = () => {
                 )}
                 {g.visual && (
                   <figcaption className="absolute bottom-0 left-0 right-0 bg-[#121212]/70 text-[9px] uppercase tracking-[0.15em] font-sans text-white/80 px-3 py-1.5">
-                    From the Madio 2026 catalogue
+                    From the Madio catalogue
                   </figcaption>
                 )}
               </figure>
@@ -838,7 +838,7 @@ export const DWAdLanding: React.FC = () => {
             <Link to="/" className="hover:text-white">madio.in</Link>
           </p>
         </div>
-        <p className="max-w-7xl mx-auto mt-4 text-white/30">Pictures and specifications follow the Madio 2026 catalogue; final configurations are confirmed at site measurement.</p>
+        <p className="max-w-7xl mx-auto mt-4 text-white/30">Pictures and specifications follow the Madio catalogue; final configurations are confirmed at site measurement.</p>
       </footer>
 
       {/* Sticky action bar on mobile. */}

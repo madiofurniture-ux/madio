@@ -29,6 +29,16 @@ const hasValue = (v: string | undefined): v is string =>
 // Category slugs from the earlier HL-named catalogue, replaced by the 2026
 // range. Old links land on the systems overview instead of the home page.
 const LEGACY_SLUGS = new Set([
+  // The 2026 range, replaced in Dec 2026.
+  "slidefold",
+  "vista-32",
+  "monoslim",
+  "breeze-35",
+  "zephyr-29",
+  "phantom",
+  "titan-40",
+  "casement-40",
+  "casement-52",
   "hl-vista-slim",
   "hl-50-casement-door",
   "hl-retro-gulf-slim",
@@ -241,7 +251,7 @@ export const DoorsWindowsDetail: React.FC = () => {
                   {photo
                     ? `${system.name}.`
                     : illustration
-                      ? "From the Madio 2026 catalogue."
+                      ? "From the Madio Doors & Windows catalogue."
                       : "Front elevation, drawn to show how the system opens. Not to scale."}
                 </figcaption>
               </figure>
@@ -325,7 +335,7 @@ export const DoorsWindowsDetail: React.FC = () => {
                   ))}
                 </dl>
                 <p className="mt-3 text-[10px] text-[#6B6B6B] font-light">
-                  From the Madio Doors &amp; Windows 2026 product catalogue. Metric values are the specification; inch and pound figures are conversions for reference.
+                  From the Madio Doors &amp; Windows catalogue. Metric values are the specification; inch and pound figures are conversions for reference.
                 </p>
               </div>
 
@@ -394,8 +404,8 @@ export const DoorsWindowsDetail: React.FC = () => {
                     lines: [
                       system.family === "casement"
                         ? "Openable casement"
-                        : system.id === "slidefold"
-                          ? `Panel arrangements: ${meta.panelConfigs?.join(", ") ?? "on request"}`
+                        : system.id === "bifold"
+                          ? "Folding panels 500 – 900 mm wide, stacked to one side"
                           : system.specs.trackWidth?.threeTrack
                             ? "2-track and 3-track sliding"
                             : "2-track sliding",
