@@ -54,7 +54,7 @@ export const doorsWindowsCategories: DoorsWindowsCategoryMeta[] = [
   {
     id: "imperial-slim",
     name: "Madio Imperial Slim",
-    description: "Minimal-Frame Lift-Scale Sliding System.",
+    description: "Minimal-Frame Large-Format Sliding System.",
     isPopulated: true,
   },
   {

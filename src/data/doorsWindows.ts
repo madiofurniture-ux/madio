@@ -228,7 +228,7 @@ export const dwSystems: DWSystem[] = [
   sys({
     id: "imperial-slim",
     name: "Madio Imperial Slim",
-    tagline: "Minimal-Frame Lift-Scale Sliding System",
+    tagline: "Minimal-Frame Large-Format Sliding System",
     family: "sliding-folding",
     badge: "Signature",
     description:
