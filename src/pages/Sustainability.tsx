@@ -22,7 +22,7 @@ const COMMITMENTS: { goal: string; by?: string; detail?: string }[] = [];
 export const Sustainability: React.FC = () => {
   usePageMeta(
     "Sustainability at MADIO | Durable Aluminium Systems and Low-VOC Finishes",
-    "MADIO's sustainability vision: aluminium door and window systems that are 100% recyclable with thermal-break frames and DGU glazing, low and zero-VOC Madio Architectural Plasters finishes, and furniture, finishes and openings chosen to last.",
+    "MADIO's sustainability vision: recyclable aluminium door and window systems that do not rust, warp or fade, low and zero-VOC Madio Architectural Plasters finishes, and furniture, finishes and openings chosen to last.",
     {
       jsonLd: [
         breadcrumbJsonLd([

@@ -210,19 +210,19 @@ export const dwResources: DWResource[] = [
     id: "glass-spec",
     title: "Glass specification guide",
     kind: "Glass specification",
-    description: "Single, DGU and laminated glazing options and the glass thickness range each system accepts.",
+    description: "The glass thickness range each system accepts (4 – 38 mm across the range) and how glass is chosen for each opening, including options that help reduce outside noise.",
   },
   {
     id: "hardware",
     title: "Hardware and locking details",
     kind: "Hardware details",
-    description: "Imported European hardware, single and multi-point locking options.",
+    description: "Premium-grade, tested hardware: single, multi-point and top-and-bottom multi locking, and roller capacity by system.",
   },
   {
     id: "finish-chart",
     title: "Finish chart",
     kind: "Finish chart",
-    description: "Powder-coat RAL colours, anodised and wood-grain finishes.",
+    description: "Powder-coated finishes in a wide range of colour options.",
   },
   {
     id: "installation",

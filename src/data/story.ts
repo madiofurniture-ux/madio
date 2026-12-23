@@ -92,7 +92,7 @@ export const SUSTAINABILITY_PILLARS: Pillar[] = [
   },
   {
     title: "Less energy in use",
-    text: "Thermal-break technology limits heat transfer through the frame, and every system accepts double-glazed units (DGU), helping rooms stay cooler.",
+    text: "Advanced sealing keeps out drafts and leaks, and glass chosen for each opening, up to 38 mm on our largest system, helps rooms stay cooler and quieter.",
     link: { label: "Systems and glazing", to: "/doors-windows/systems" },
   },
   {

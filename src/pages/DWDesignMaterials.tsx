@@ -2,7 +2,6 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import {
-  dwHardwarePro,
   dwOpeningSystems,
   dwSystems,
   getCategoryMeta,
@@ -31,29 +30,33 @@ const sections = [
   { id: "aluminium", label: "Why Aluminium" },
 ];
 
+// Finishes as the current catalogue describes them: powder coating, done
+// in-house by the production partner, in a wide range of colour options.
 const finishes = [
   {
-    title: "Powder coat",
-    body: "Any RAL colour in QUALICOAT-certified powder coating, applied in a multi-stage process for a durable, wipe-clean architectural finish.",
+    title: "Powder-coated finish",
+    body: "A durable powder-coated finish on every profile, applied in-house by our production partner for a consistent result.",
   },
   {
-    title: "Anodised",
-    body: "Bright and matte anodised profiles for a metallic finish that reads as the material itself.",
+    title: "A wide range of colours",
+    body: "A wide range of colour options to suit the elevation, for example matte black, bronze, champagne, silver or white.",
   },
   {
-    title: "Wood-grain",
-    body: "Wood-grain finishes for projects that call for warmth without the maintenance of timber.",
+    title: "Does not fade or peel",
+    body: "Aluminium resists rust and corrosion and does not fade, warp or peel, so the finish keeps its look.",
   },
   {
-    title: "Custom colour matching",
-    body: "Special finishes and colour matching to a project's material palette, on request.",
+    title: "Easy to clean",
+    body: "A wipe-clean surface that needs no sanding, sealing or painting over the life of the window.",
   },
 ];
+
+const hardwarePoints = ["Strictly tested", "Multi-point locking", "Top & bottom multi locking", "Smooth, silent sliding", "Rollers up to 500 kg"];
 
 export const DWDesignMaterials: React.FC = () => {
   usePageMeta(
     "Design & Materials | Aluminium Profiles, Glass, Hardware & Finishes | Madio Doors & Windows",
-    "Aluminium profiles, glazing, imported European hardware, RAL and anodised finishes, and opening configurations across the Madio Doors & Windows range.",
+    "Aluminium profiles, glass ranges, premium-grade tested hardware, powder-coated finishes in a wide range of colours, and opening configurations across the Madio Doors & Windows range.",
     {
       jsonLd: [
         breadcrumbJsonLd([
@@ -97,8 +100,8 @@ export const DWDesignMaterials: React.FC = () => {
         <div className="max-w-7xl mx-auto">
           <SectionHeading
             eyebrow="Aluminium Profiles"
-            title="Slim sightlines, architectural-grade alloy."
-            intro="Profiles in 6063 aluminium alloy, with interlock sightlines from 17 mm on the Imperial Slim and Vista Slim. Dimensions are as the Madio catalogue states them for each system."
+            title="Slim sightlines, strong aluminium."
+            intro="Slim aluminium profiles, with interlock sightlines from 17 mm on the Imperial Slim and Vista Slim. Dimensions are as the Madio catalogue states them for each system."
           />
           <DataTable
             caption="Profile dimensions by system (mm)"
@@ -122,8 +125,8 @@ export const DWDesignMaterials: React.FC = () => {
         <div className="max-w-7xl mx-auto">
           <SectionHeading
             eyebrow="Glass & Glazing"
-            title="Single, double-glazed or laminated."
-            intro="Single, DGU (double-glazed unit) and laminated glazing. The glass range each window and door system takes, and the sizes it supports, are below."
+            title="Glass chosen for each opening."
+            intro="Each system takes a stated glass thickness, from 4 mm up to 38 mm (20 – 38 mm on the Imperial Slim). The glass type is chosen for each opening within that range, and specially designed glass options help reduce outside noise. The range each window and door system takes, and the sizes it supports, are below."
           />
           <DataTable
             caption="Glazing range by system"
@@ -164,8 +167,8 @@ export const DWDesignMaterials: React.FC = () => {
         <div className="max-w-7xl mx-auto">
           <SectionHeading
             eyebrow="Hardware"
-            title="Imported European hardware on every system."
-            intro="Precision tolerances, smooth long-life operation and multi-point locking where the opening calls for security."
+            title="Premium-grade, tested hardware on every system."
+            intro="Hardware that undergoes strict testing, on robust materials, with single or multi-point locking where the opening calls for security. The locking type of each window and door system is below."
           />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <DataTable
@@ -174,18 +177,16 @@ export const DWDesignMaterials: React.FC = () => {
               rows={dwOpeningSystems.map((s) => [s.name, s.specs.lockingSystem ?? DASH])}
             />
             <div>
-              <DataTable
-                caption={`${dwHardwarePro.name}: ${dwHardwarePro.tagline}`}
-                headers={["Component", "Model / Finish"]}
-                rows={dwHardwarePro.specRows.map((r) => [r.label, r.value])}
-              />
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {dwHardwarePro.highlights.map((h) => (
+              <ul className="flex flex-wrap gap-2">
+                {hardwarePoints.map((h) => (
                   <li key={h} className="text-[10px] uppercase tracking-[0.15em] font-sans border border-[#EBE8E2] bg-white px-3 py-1.5 text-[#121212]">
                     {h}
                   </li>
                 ))}
               </ul>
+              <p className="mt-4 text-xs text-[#6B6B6B] font-light leading-relaxed">
+                Smooth, silent sliding on rollers rated up to 500 kg on the Imperial Slim; the roller rating of each system is in the glass table above.
+              </p>
             </div>
           </div>
         </div>
