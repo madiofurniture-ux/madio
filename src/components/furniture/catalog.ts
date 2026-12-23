@@ -78,6 +78,8 @@ export function cleanSpecText(v: string): string {
     .replace(/[\u201C\u201D]/g, '"')
     .replace(/[\u2018\u2019]/g, "'")
     .replace(/\bmarbel\b/gi, (m) => (m[0] === "M" ? "Marble" : "marble"))
+    .replace(/\b[A-Z]:\s*"\s+(?=[A-Z]:)/g, "") // empty "D: \"" left by the PDF
+    .replace(/(\d)\s+"/g, '$1"')
     .replace(/\s{2,}/g, " ")
     .replace(/[\s:;,]+$/, "")
     .trim();
@@ -116,7 +118,7 @@ export interface MaterialFamily {
 }
 
 export const MATERIAL_FAMILIES: MaterialFamily[] = [
-  { key: "wood", label: "Wood", test: /wood|acacia|teak|\bmdf\b|\bcane\b/i },
+  { key: "wood", label: "Wood", test: /wood(?!\s+(texture|finish))|acacia|teak|\bmdf\b|\bcane\b/i },
   { key: "marble", label: "Marble", test: /marb(le|el)/i },
   { key: "metal", label: "Metal", test: /metal|\bms\b|\bss\b|\bs s\b|steel|\biron\b|alumin/i },
   { key: "brass", label: "Brass", test: /brass/i },
@@ -124,7 +126,6 @@ export const MATERIAL_FAMILIES: MaterialFamily[] = [
   { key: "fabric", label: "Fabric", test: /fabric|upholster/i },
   { key: "mesh", label: "Mesh", test: /\bmesh\b/i },
   { key: "rope", label: "Rope", test: /\brope\b/i },
-  { key: "mirror", label: "Mirror glass", test: /\bmirror\b/i },
 ];
 
 const materialText = (p: FurnitureProduct) =>
