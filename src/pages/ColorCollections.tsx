@@ -1,188 +1,109 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, X, ZoomIn } from "lucide-react";
-import { collectionsData } from "../data/collections";
+import { ArrowRight } from "lucide-react";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { breadcrumbJsonLd } from "../lib/seo";
+import {
+  collectionPath,
+  collectionsData,
+  finishPhoto,
+  finishesInFamily,
+  hasValue,
+  materialFamilies,
+} from "../components/map/mapData";
+import { MapEnquiryBand, MapPageIntro, PhotoComingSoon, container } from "../components/map/MapUI";
 
-const EXTERIOR_IDS = ["aar-coat", "cimento", "exterior-stucco"];
-const INTERIOR_IDS = ["texture-bubbles", "metallics-2d", "marbre", "oyster", "matt-decor", "pearl-burst"];
+// Count the published shade ranges ("27 shades") for the intro figure.
+const shadeTotal = collectionsData.reduce((sum, c) => {
+  const m = c.shadesCount.match(/^(\d+)\s+shades?$/i);
+  return m ? sum + Number(m[1]) : sum;
+}, 0);
+const rangedFinishes = collectionsData.filter((c) => hasValue(c.shadePrefix)).length;
 
 export const ColorCollections: React.FC = () => {
   usePageMeta(
-    "MAP Color Library: Plaster & Microcement Shades | Madio Architectural Plasters",
-    "Browse every shade across the MAP collections, from Cimento microcement and Marbre Venetian plaster to Aar Coat and Exterior Stucco facade finishes. Samples in Hyderabad.",
-    { jsonLd: [breadcrumbJsonLd([{ name: "Madio Architectural Plasters", path: "/map" }, { name: "Color Library", path: "/map/colors" }])] }
-  );
-
-  const [lightbox, setLightbox] = useState<{ name: string; tagline: string; image: string } | null>(null);
-
-  const exterior = collectionsData.filter((c) => EXTERIOR_IDS.includes(c.id));
-  const interior = collectionsData.filter((c) => INTERIOR_IDS.includes(c.id));
-
-  const renderGrid = (items: typeof collectionsData) => (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {items.map((col, i) => (
-        <div
-          key={col.id}
-          className="group relative overflow-hidden rounded-[4px] border border-[#EBE8E2] bg-white/60 backdrop-blur-sm hover:border-[#C5A059]/60 hover:shadow-lg reveal-on-scroll cursor-pointer"
-          style={{
-            transitionDelay: `${i * 0.06}s`,
-            transition: "border-color 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s cubic-bezier(0.16,1,0.3,1)",
-          }}
-          onClick={() => setLightbox({ name: col.name, tagline: col.tagline, image: col.image })}
-        >
-          {/* Finish image — this IS the swatch */}
-          <div className="relative h-56 overflow-hidden bg-[#F4F1EA]/40">
-            <img
-              src={col.image}
-              alt={`${col.name} finish`}
-              loading="lazy"
-              className="w-full h-full object-cover group-hover:scale-105"
-              style={{ transition: "transform 0.5s cubic-bezier(0.16,1,0.3,1)" }}
-            />
-            {/* Texture thumbnail overlay */}
-            <div className="absolute bottom-3 right-3 w-14 h-14 overflow-hidden border-2 border-white/80 shadow-md opacity-0 group-hover:opacity-100"
-              style={{ transition: "opacity 0.3s cubic-bezier(0.16,1,0.3,1)" }}>
-              <img
-                src={col.textureImage}
-                alt={`${col.name} texture`}
-                loading="lazy"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            {/* Zoom hint */}
-            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100"
-              style={{ transition: "opacity 0.3s cubic-bezier(0.16,1,0.3,1)" }}>
-              <div className="p-3 bg-white/90 backdrop-blur-sm rounded-full text-[#121212] scale-75 group-hover:scale-100"
-                style={{ transition: "transform 0.3s cubic-bezier(0.16,1,0.3,1)" }}>
-                <ZoomIn size={16} />
-              </div>
-            </div>
-          </div>
-
-          {/* Label */}
-          <div className="px-5 py-4 flex items-center justify-between">
-            <div>
-              <h3 className="text-base font-serif font-light text-[#121212] group-hover:text-[#C5A059]"
-                style={{ transition: "color 0.3s cubic-bezier(0.16,1,0.3,1)" }}>
-                {col.name}
-              </h3>
-              <span className="text-[10px] uppercase tracking-[0.2em] text-[#6B6B6B] font-sans font-light">
-                {col.tagline}
-              </span>
-            </div>
-            <Link
-              to={`/contact?source=map&collection=${col.id}`}
-              onClick={(e) => e.stopPropagation()}
-              className="shrink-0 ml-4 px-3 py-1.5 text-[9px] uppercase tracking-[0.15em] font-sans font-medium border border-[#C5A059]/60 text-[#C5A059] hover:bg-[#C5A059] hover:text-white"
-              style={{ transition: "all 0.3s cubic-bezier(0.16,1,0.3,1)" }}
-            >
-              Sample
-            </Link>
-          </div>
-        </div>
-      ))}
-    </div>
+    "MAP Colour Library: Shade Ranges & Codes for Every Finish | Madio Architectural Plasters",
+    `Shade ranges and shade codes for every Madio Architectural Plasters (MAP) finish, from Cimento and EarthCrete microcement to Marmarino, Limewash and Silcol. ${shadeTotal}+ published shades; physical shade cards in Kondapur, Hyderabad.`,
+    { jsonLd: [breadcrumbJsonLd([{ name: "Madio Architectural Plasters", path: "/map" }, { name: "Colour Library", path: "/map/colors" }])] }
   );
 
   return (
-    <div className="texture-overlay min-h-screen pt-36 pb-24 bg-[#F4F1EA]">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+    <div className="bg-warm-white">
+      <MapPageIntro
+        eyebrow="Colour library"
+        title={<>Every shade range, <span className="italic text-brand-gold">in one place</span></>}
+        lead="Each MAP finish comes in its own range of shades, identified by code. Use this library to note the range and codes you want, then choose the exact shade from the physical card, because a screen cannot show the true colour and depth of a plaster."
+        aside={
+          <dl className="grid grid-cols-2 gap-px bg-black/10 border border-black/10">
+            <div className="bg-white p-5">
+              <dt className="text-[10px] uppercase tracking-[0.2em] text-brand-grey">Published shades</dt>
+              <dd className="font-serif font-light text-4xl text-brand-black mt-1">{shadeTotal}+</dd>
+            </div>
+            <div className="bg-white p-5">
+              <dt className="text-[10px] uppercase tracking-[0.2em] text-brand-grey">Coded ranges</dt>
+              <dd className="font-serif font-light text-4xl text-brand-black mt-1">{rangedFinishes}</dd>
+            </div>
+          </dl>
+        }
+      />
 
-        {/* Header */}
-        <div className="max-w-3xl mb-16 reveal-on-scroll">
-          <span className="text-[10px] tracking-[0.3em] uppercase text-[#C5A059] font-sans font-semibold block mb-4">
-            Finish Library
-          </span>
-          <h1 className="text-4xl md:text-6xl font-serif font-light text-[#121212] mb-6 leading-tight">
-            The Finish <span className="italic font-normal text-[#C5A059]">Library</span>
-          </h1>
-          <p className="text-sm md:text-base text-[#6B6B6B] font-light leading-relaxed">
-            Browse all 9 MAP finish systems. Each card shows the real applied finish — click to view full detail, or request a physical sample board.
-          </p>
-        </div>
-
-        {/* Exterior section */}
-        <div className="mb-16 reveal-on-scroll">
-          <div className="flex items-center gap-4 mb-8">
-            <span className="text-[10px] uppercase tracking-[0.25em] font-sans font-semibold text-[#C5A059]">
-              Exterior Systems
-            </span>
-            <div className="flex-1 h-px bg-[#EBE8E2]" />
-            <span className="text-[10px] text-[#6B6B6B] font-mono">{exterior.length} finishes</span>
-          </div>
-          {renderGrid(exterior)}
-        </div>
-
-        {/* Interior section */}
-        <div className="reveal-on-scroll">
-          <div className="flex items-center gap-4 mb-8">
-            <span className="text-[10px] uppercase tracking-[0.25em] font-sans font-semibold text-[#C5A059]">
-              Interior Systems
-            </span>
-            <div className="flex-1 h-px bg-[#EBE8E2]" />
-            <span className="text-[10px] text-[#6B6B6B] font-mono">{interior.length} finishes</span>
-          </div>
-          {renderGrid(interior)}
-        </div>
-
-        {/* CTA strip */}
-        <div className="mt-20 pt-12 border-t border-[#EBE8E2] flex flex-col sm:flex-row items-center justify-between gap-6 reveal-on-scroll">
-          <p className="text-xs text-[#6B6B6B] font-light leading-relaxed max-w-md">
-            Physical A4 sample boards, substrate specifications, and MSDS sheets are available for all finish systems. Couriered to architecture offices nationwide.
-          </p>
-          <Link
-            to="/contact?source=map"
-            className="shrink-0 inline-flex items-center space-x-2 px-8 py-3 bg-[#121212] text-white text-[10px] uppercase tracking-[0.25em] font-sans font-medium hover:bg-[#C5A059]"
-            style={{ transition: "background-color 0.3s cubic-bezier(0.16,1,0.3,1)" }}
-          >
-            <span>Request Sample Boards</span>
-            <ArrowRight size={12} />
-          </Link>
-        </div>
+      <div className={`${container} py-20 lg:py-28 space-y-20`}>
+        {materialFamilies.map((f) => (
+          <section key={f.id} aria-labelledby={`c-${f.id}`}>
+            <h2 id={`c-${f.id}`} className="font-serif font-light text-3xl md:text-4xl text-brand-black border-b border-black/10 pb-5 mb-8 reveal-on-scroll">
+              {f.label}
+            </h2>
+            <div className="divide-y divide-black/10 border-y border-black/10 bg-white">
+              {finishesInFamily(f.id).map((c) => {
+                const photo = finishPhoto(c, 3);
+                return (
+                  <article key={c.id} className="grid grid-cols-12 gap-4 sm:gap-6 p-4 sm:p-6 items-center">
+                    <div className="col-span-4 sm:col-span-2 aspect-square overflow-hidden bg-[#EBE6DC]">
+                      {photo ? (
+                        <img src={photo} alt={`${c.name} surface`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                      ) : (
+                        <PhotoComingSoon name={c.name} className="w-full h-full [&>span:first-child]:text-base" />
+                      )}
+                    </div>
+                    <div className="col-span-8 sm:col-span-4">
+                      <h3 className="font-serif font-light text-2xl text-brand-black">
+                        <Link to={collectionPath(c.id)} className="hover:text-brand-gold transition-colors">{c.name}</Link>
+                      </h3>
+                      <p className="text-[10px] uppercase tracking-[0.2em] text-brand-gold mt-1">{c.tagline}</p>
+                    </div>
+                    <div className="col-span-6 sm:col-span-2">
+                      <span className="block text-[10px] uppercase tracking-[0.2em] text-brand-grey">Range</span>
+                      <span className="block text-base text-brand-black mt-1">{hasValue(c.shadesCount) ? c.shadesCount : "On request"}</span>
+                    </div>
+                    <div className="col-span-6 sm:col-span-2">
+                      <span className="block text-[10px] uppercase tracking-[0.2em] text-brand-grey">Codes</span>
+                      <span className="block font-mono text-xs text-brand-black mt-1.5">{hasValue(c.shadePrefix) ? c.shadePrefix : "On the card"}</span>
+                    </div>
+                    <div className="col-span-12 sm:col-span-2 flex sm:justify-end gap-4">
+                      <Link
+                        to={`/contact?source=map&collection=${c.id}`}
+                        className="text-[11px] uppercase tracking-[0.2em] text-brand-black border-b border-brand-gold pb-0.5 hover:text-brand-gold transition-colors"
+                      >
+                        Shade card
+                      </Link>
+                      <Link to={collectionPath(c.id)} aria-label={`${c.name} details`} className="text-brand-black hover:text-brand-gold transition-colors">
+                        <ArrowRight size={16} />
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        ))}
       </div>
 
-      {/* Lightbox */}
-      {lightbox && (
-        <div
-          className="fixed inset-0 z-50 bg-[#121212]/95 flex items-center justify-center p-6"
-          onClick={() => setLightbox(null)}
-        >
-          <div
-            className="relative bg-[#F4F1EA] max-w-2xl w-full shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              onClick={() => setLightbox(null)}
-              className="absolute top-4 right-4 z-10 p-2 bg-white/90 text-[#121212] hover:text-[#C5A059]"
-              style={{ transition: "color 0.3s cubic-bezier(0.16,1,0.3,1)" }}
-              aria-label="Close"
-            >
-              <X size={18} />
-            </button>
-            <img
-              src={lightbox.image}
-              alt={lightbox.name}
-              className="w-full max-h-[60vh] object-cover"
-            />
-            <div className="p-6 flex items-center justify-between">
-              <div>
-                <h2 className="text-xl font-serif font-light text-[#121212]">{lightbox.name}</h2>
-                <span className="text-[10px] uppercase tracking-[0.2em] text-[#C5A059] font-sans">{lightbox.tagline}</span>
-              </div>
-              <Link
-                to="/contact?source=map"
-                className="px-6 py-2.5 bg-[#C5A059] text-white text-[10px] uppercase tracking-[0.2em] font-sans font-medium hover:bg-[#121212]"
-                style={{ transition: "background-color 0.3s cubic-bezier(0.16,1,0.3,1)" }}
-                onClick={() => setLightbox(null)}
-              >
-                Request Sample
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
+      <MapEnquiryBand
+        eyebrow="Matching a palette?"
+        title={<>Bring a fabric, a stone <span className="italic text-brand-gold">or a mood board</span></>}
+        body="Share the colours you are working with and we will suggest the closest shades across the range, then send them on a mock-up board or lay them out for you at the Experience Center."
+        whatsappText="Hello Madio Architectural Plasters, I'd like help matching shades for my project."
+      />
     </div>
   );
 };

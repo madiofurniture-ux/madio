@@ -1,7 +1,10 @@
-import React, { useState } from "react";
-import { X } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { X, ArrowRight } from "lucide-react";
 import { usePageMeta } from "../hooks/usePageMeta";
-import { breadcrumbJsonLd } from "../lib/seo";
+import { absoluteUrl, breadcrumbJsonLd } from "../lib/seo";
+import { collectionPath } from "../components/map/mapData";
+import { MapEnquiryBand, MapPageIntro, container, eyebrowCls } from "../components/map/MapUI";
 
 const stencilModules = import.meta.glob<{ default: string }>(
   "../assets/stencils/ASN*.png",
@@ -36,99 +39,102 @@ const stencils = STENCIL_CODES.map((code) => ({ code, img: resolveImg(code) }));
 
 export const Stencils: React.FC = () => {
   usePageMeta(
-    "Decorative Wall Stencils | Madio Architectural Plasters, Hyderabad",
-    "Browse the decorative wall stencil designs from Madio Architectural Plasters (MAP), Hyderabad, for interior and exterior applications.",
-    { jsonLd: [breadcrumbJsonLd([{ name: "Madio Architectural Plasters", path: "/map" }, { name: "Stencils", path: "/map/stencils" }])] }
+    `${stencils.length} Decorative Wall Stencil Designs (ASN) | Madio Architectural Plasters`,
+    `Browse all ${stencils.length} ASN decorative wall stencil designs from Madio Architectural Plasters (MAP), Hyderabad, to pattern feature walls with Pearl Burst and other MAP finishes. Ask for a design by its ASN code.`,
+    {
+      jsonLd: [
+        breadcrumbJsonLd([{ name: "Madio Architectural Plasters", path: "/map" }, { name: "Stencils", path: "/map/stencils" }]),
+        {
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "MAP decorative wall stencils",
+          numberOfItems: stencils.length,
+          itemListElement: stencils.slice(0, 30).map((s, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: `Stencil ${s.code}`,
+            image: s.img ? absoluteUrl(s.img) : undefined,
+          })),
+        },
+      ],
+    }
   );
 
-  const [lightbox, setLightbox] = useState<{ code: string; img: string } | null>(null);
+  const [open, setOpen] = useState<{ code: string; img: string } | null>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <div className="texture-overlay min-h-screen pt-36 pb-24 bg-[#F4F1EA]">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+    <div className="bg-warm-white">
+      <MapPageIntro
+        eyebrow="Stencil library"
+        title={<>Pattern, <span className="italic text-brand-gold">by the wall</span></>}
+        lead={`${stencils.length} decorative wall stencil designs, each with its own ASN code. Laid over a MAP base coat, a stencil turns a plain finish into a patterned feature wall. Note the codes you like and we will show them to you on a board.`}
+        aside={
+          <div className="border border-black/10 bg-white p-6">
+            <span className={eyebrowCls}>Pairs well with</span>
+            <p className="font-serif font-light text-2xl text-brand-black mt-3">Pearl Burst</p>
+            <p className="text-sm text-brand-grey leading-relaxed mt-2">
+              Its published tools include stencils for patterned designs over a base coat.
+            </p>
+            <Link to={collectionPath("pearl-burst")} className="mt-4 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-brand-black hover:text-brand-gold transition-colors">
+              View Pearl Burst <ArrowRight size={13} />
+            </Link>
+          </div>
+        }
+      />
 
-        {/* Header */}
-        <div className="max-w-3xl mb-16 reveal-on-scroll">
-          <span className="text-[10px] tracking-[0.3em] uppercase text-[#C5A059] font-sans font-semibold block mb-4">
-            Stencil Library
-          </span>
-          <h1 className="text-4xl md:text-6xl font-serif font-light text-[#121212] mb-6 leading-tight">
-            ASN <span className="italic font-normal text-[#C5A059]">Stencil Designs</span>
-          </h1>
-          <p className="text-sm md:text-base text-[#6B6B6B] font-light leading-relaxed">
-            111 precision-cut stencil patterns available for use with MAP decorative surface systems. Each design is identified by its ASN code and can be specified alongside any MAP collection.
-          </p>
-        </div>
-
-        {/* Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-          {stencils.map((s, i) => (
-            <div
-              key={s.code}
-              onClick={() => setLightbox(s)}
-              className="group cursor-pointer reveal-on-scroll"
-              style={{
-                transitionDelay: `${(i % 12) * 0.04}s`,
-                transition: "transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s cubic-bezier(0.16,1,0.3,1)",
-              }}
-            >
-              {/* Card */}
-              <div
-                className="relative overflow-hidden rounded-[6px] border border-[#EBE8E2] bg-white/60 backdrop-blur-sm hover:border-[#C5A059]/50 hover:shadow-lg"
-                style={{ transition: "border-color 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s cubic-bezier(0.16,1,0.3,1)" }}
+      <section className={`${container} py-16 lg:py-24`} aria-label="Stencil designs">
+        <ul className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-8 gap-px bg-black/10 border border-black/10">
+          {stencils.map((s) => (
+            <li key={s.code} className="bg-white">
+              <button
+                type="button"
+                onClick={() => setOpen(s)}
+                className="group block w-full p-3 text-center"
+                aria-label={`View stencil ${s.code} large`}
               >
-                <div className="aspect-square overflow-hidden bg-[#F4F1EA]/40">
+                <span className="block aspect-square overflow-hidden">
                   <img
                     src={s.img}
-                    alt={s.code}
+                    alt={`MAP decorative wall stencil ${s.code}`}
                     loading="lazy"
-                    className="w-full h-full object-contain p-2 group-hover:scale-110"
-                    style={{ transition: "transform 0.5s cubic-bezier(0.16,1,0.3,1)" }}
+                    decoding="async"
+                    className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.06]"
                   />
-                </div>
-                {/* Caption pill */}
-                <div className="px-2 py-1.5 text-center">
-                  <span className="text-[9px] tracking-[0.2em] uppercase font-sans font-medium text-[#C5A059]">
-                    {s.code}
-                  </span>
-                </div>
-              </div>
-            </div>
+                </span>
+                <span className="block mt-2 text-[10px] uppercase tracking-[0.2em] text-brand-grey group-hover:text-brand-gold transition-colors">{s.code}</span>
+              </button>
+            </li>
           ))}
-        </div>
+        </ul>
+      </section>
 
-        {/* Count footer note */}
-        <p className="mt-12 text-center text-[11px] text-[#6B6B6B] uppercase tracking-[0.2em] font-light">
-          {stencils.length} designs available
-        </p>
-      </div>
+      <MapEnquiryBand
+        eyebrow="Choosing a pattern"
+        title={<>Send us your <span className="italic text-brand-gold">ASN codes</span></>}
+        body="Share the codes you have shortlisted, the wall size and the finish underneath. We will advise on scale and placement and show the pattern on a sample board."
+        whatsappText="Hello Madio Architectural Plasters, I'd like to use these stencil designs: "
+      />
 
-      {/* Lightbox */}
-      {lightbox && (
-        <div
-          className="fixed inset-0 z-50 bg-[#121212]/95 flex items-center justify-center p-6"
-          onClick={() => setLightbox(null)}
-        >
-          <div
-            className="relative bg-[#F4F1EA] rounded-[8px] p-8 max-w-lg w-full flex flex-col items-center space-y-6 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-            style={{ backdropFilter: "blur(12px)" }}
-          >
-            <button
-              onClick={() => setLightbox(null)}
-              className="absolute top-4 right-4 p-2 text-[#6B6B6B] hover:text-[#121212] transition-colors"
-              aria-label="Close"
-            >
+      {open && (
+        <div className="fixed inset-0 z-[60] bg-charcoal/95 flex items-center justify-center p-6" role="dialog" aria-modal="true" aria-label={`Stencil ${open.code}`} onClick={() => setOpen(null)}>
+          <div className="relative bg-warm-white p-8 max-w-lg w-full flex flex-col items-center" onClick={(e) => e.stopPropagation()}>
+            <button type="button" onClick={() => setOpen(null)} className="absolute top-3 right-3 p-2 text-brand-grey hover:text-brand-black" aria-label="Close">
               <X size={18} />
             </button>
-            <img
-              src={lightbox.img}
-              alt={lightbox.code}
-              className="w-full max-h-[400px] object-contain"
-            />
-            <span className="text-sm tracking-[0.25em] uppercase font-sans font-medium text-[#C5A059]">
-              {lightbox.code}
-            </span>
+            <img src={open.img} alt={`MAP decorative wall stencil ${open.code}`} className="w-full max-h-[420px] object-contain" />
+            <span className="mt-6 text-sm uppercase tracking-[0.25em] text-brand-gold">{open.code}</span>
+            <Link
+              to={`/contact?source=map&collection=stencil-${open.code.toLowerCase()}`}
+              className="mt-6 inline-flex items-center justify-center gap-2 px-7 py-4 text-[11px] uppercase tracking-[0.2em] bg-charcoal text-white hover:bg-brand-gold hover:text-charcoal transition-colors"
+            >
+              Enquire about {open.code} <ArrowRight size={14} />
+            </Link>
           </div>
         </div>
       )}
