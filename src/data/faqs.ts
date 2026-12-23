@@ -41,7 +41,7 @@ export const mapFaqs: Faq[] = [
   },
   {
     q: "Which plaster and microcement finishes does MAP offer?",
-    a: "MAP collections include Cimento microcement, Marbre Venetian plaster, Aar Coat, Exterior Stucco, 2D Metallics, Oyster, Texture Bubbles, Matt Decor and Pearl Burst, plus decorative wall stencils.",
+    a: "MAP collections include Cimento microcement, Marbre Venetian plaster, Aar Coat, Exterior Stucco, 2D Metallics, Oyster, Texture Bubbles, Matt Decor, Pearl Burst, Limewash, Marmarino, Urban Plast, Silcol and EarthCrete: 14 finishes in all, plus decorative wall stencils.",
   },
   {
     q: "Does MAP supply outside Hyderabad?",
@@ -199,5 +199,31 @@ export const sustainabilityFaqs: Faq[] = [
   {
     q: "How long are Madio door and window systems covered?",
     a: "Each Madio Doors and Windows system has a 10-year warranty, documented per system at handover, with annual maintenance guidance and lifetime technical support.",
+  },
+];
+
+// Questions for the group home page ("/"). Different questions from
+// groupFaqs (About and the Furniture landing), so no page repeats another's
+// answers. Each answer restates a fact already published on the site.
+export const homeFaqs: Faq[] = [
+  {
+    q: "Can one team handle the furniture, wall finishes and windows for my project?",
+    a: "Yes. MADIO brings Madio Furniture, Madio Architectural Plasters (MAP) and Madio Doors and Windows together, so furniture, wall and floor finishes, and aluminium door and window systems can be specified by a single project team.",
+  },
+  {
+    q: "Do I need an appointment to visit the Experience Center?",
+    a: `No. Walk-ins are welcome every day from 10:00 AM to 8:00 PM at ${ADDRESS}. Booking a slot through the Visit page or on WhatsApp at +91 99486 01899 lets the team have the right pieces, finishes and systems ready for you.`,
+  },
+  {
+    q: "Does MADIO work on projects outside Hyderabad?",
+    a: "Madio Furniture serves residential and hospitality interiors across India, and Madio Architectural Plasters supplies projects across India and couriers physical mock-up boards to architecture offices nationwide.",
+  },
+  {
+    q: "How does MADIO share prices?",
+    a: "Prices are given as project quotations rather than published online. Share your plan or a few photos through the enquiry form, WhatsApp or email and the team will come back with an itemised quotation.",
+  },
+  {
+    q: "Is there a brochure I can share with my architect or family?",
+    a: "Yes. The MADIO brochure covers furniture, Madio Architectural Plasters and Doors & Windows in 16 pages, and can be downloaded as a PDF from the footer of every page.",
   },
 ];

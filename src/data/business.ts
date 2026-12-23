@@ -32,7 +32,7 @@ export const BRANDS = [
   {
     key: "furniture",
     name: "Madio Furniture",
-    href: "/",
+    href: "/furniture",
     summary:
       "Beds, bedside tables, daybeds, sofas and office furniture, outdoor furniture, mirrors, wall art, clocks, and coffee and cafe tables for residential and hospitality interiors.",
   },

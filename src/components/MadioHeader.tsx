@@ -1,346 +1,368 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, MessageCircle, Phone, X, ArrowRight } from "lucide-react";
 import madioLogo from "../assets/madio-logo.png";
+import furnitureLogo from "../assets/brand/madio-furniture-logo-cream.webp";
+import mapLogo from "../assets/brand/map-logo-white.webp";
+import dwLogo from "../assets/brand/madio-doors-windows-logo-gold.webp";
 import { dwNavLinks } from "../data/dwNav";
 import { dwExtraLinks } from "../lib/dwExtraPages";
+import { furnitureCategories } from "../../shared/furnitureCategories";
+import { EXPERIENCE_CENTER, PHONES, EMAIL, whatsappLink } from "../data/business";
+
+// Site header for every public page (MadioLayout). Desktop (xl+): the three
+// divisions with a dark mega panel each (official division logo, one line on
+// what the division makes, its pages), then the group pages and two calls to
+// action: WhatsApp and Book a visit. Below xl: a full-screen menu with the
+// same structure as accordions and one-tap call / WhatsApp / visit buttons.
+// The Doors & Windows sub-pages come from dwNav / dwExtraPages, so the
+// division's own navigation keeps working without editing its files.
+
+interface SubLink {
+  path: string;
+  label: string;
+}
+interface Division {
+  key: string;
+  label: string;
+  fullName: string;
+  path: string;
+  logo: string;
+  logoClass: string;
+  blurb: string;
+  links: SubLink[];
+}
+
+const furnitureLinks: SubLink[] = [
+  { path: "/furniture", label: "All furniture" },
+  ...furnitureCategories.filter((c) => c.isPopulated).map((c) => ({ path: `/furniture/${c.id}`, label: c.name })),
+];
+
+const mapLinks: SubLink[] = [
+  { path: "/map", label: "Overview" },
+  { path: "/map/products", label: "Collections" },
+  { path: "/map/gallery", label: "Texture Gallery" },
+  { path: "/map/colors", label: "Color Library" },
+  { path: "/map/stencils", label: "Stencils" },
+  { path: "/map/about", label: "About MAP" },
+];
+
+const dwLinks: SubLink[] = [
+  ...dwNavLinks.filter((l) => l.end),
+  ...dwExtraLinks,
+  ...dwNavLinks.filter((l) => !l.end && !dwExtraLinks.some((e) => e.path === l.path)),
+];
+
+const DIVISIONS: Division[] = [
+  {
+    key: "furniture",
+    label: "Furniture",
+    fullName: "Madio Furniture",
+    path: "/furniture",
+    logo: furnitureLogo,
+    logoClass: "h-7",
+    blurb: "Beds, daybeds, sofas, office and outdoor furniture, mirrors, wall art and clocks for homes and hospitality.",
+    links: furnitureLinks,
+  },
+  {
+    key: "map",
+    label: "Architectural Plasters",
+    fullName: "Madio Architectural Plasters (MAP)",
+    path: "/map",
+    logo: mapLogo,
+    logoClass: "h-8",
+    blurb: "Microcement, Venetian plaster, exterior stucco, metallics and decorative finishes, applied by our own team.",
+    links: mapLinks,
+  },
+  {
+    key: "dw",
+    label: "Doors & Windows",
+    fullName: "Madio Doors and Windows",
+    path: "/doors-windows",
+    logo: dwLogo,
+    logoClass: "h-8",
+    blurb: "Architectural aluminium systems: ultra-slim sliding, casement, folding, large-format glazing and glass partitions.",
+    links: dwLinks,
+  },
+];
+
+const GROUP_LINKS: SubLink[] = [
+  { path: "/about", label: "About" },
+  { path: "/architects", label: "Architects" },
+  { path: "/visit", label: "Visit" },
+  { path: "/contact", label: "Contact" },
+];
+
+const VISIT_MESSAGE = "Hello MADIO, I'd like to visit the Experience Center in Kondapur.";
+
+const topLinkBase =
+  "relative inline-flex items-center gap-1 py-2 text-[11px] uppercase tracking-[0.16em] font-sans font-normal whitespace-nowrap transition-colors duration-300 " +
+  "after:absolute after:left-0 after:-bottom-0.5 after:h-px after:bg-brand-gold after:transition-all after:duration-300";
+const topLink = (active: boolean) =>
+  `${topLinkBase} ${active ? "text-brand-gold after:w-full" : "text-white/75 hover:text-white after:w-0 hover:after:w-full"}`;
 
 export const MadioHeader: React.FC = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isMapDrawerOpen, setIsMapDrawerOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openPanel, setOpenPanel] = useState<string | null>(null);
+  const [mobileSection, setMobileSection] = useState<string | null>(null);
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close everything on navigation.
   useEffect(() => {
-    setIsMobileMenuOpen(false);
-    setIsMapDrawerOpen(false);
-  }, [location]);
+    setMobileOpen(false);
+    setOpenPanel(null);
+  }, [location.pathname, location.search]);
 
-  const navLinks = [
-    { path: "/",              label: "Madio Furniture" },
-    { path: "/map",           label: "Madio Architectural Plasters" },
-    { path: "/doors-windows", label: "Madio Doors and Windows" },
-    { path: "/contact?source=general",       label: "Contact" },
-  ];
+  // Lock page scroll behind the mobile menu; Escape closes menus.
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        setOpenPanel(null);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [mobileOpen]);
 
-  // Group pages, listed in the mobile menu and the Site Navigation drawer
-  // (the desktop bar keeps to the three brands plus Contact).
-  const groupLinks = [
-    { path: "/visit",      label: "Book a Visit" },
-    { path: "/architects", label: "For Architects & Designers" },
-    { path: "/about",      label: "About MADIO" },
-    { path: "/sustainability", label: "Sustainability" },
-  ];
-
-  // Doors & Windows subpages, plus the sliding and mosquito mesh pages once they exist
-  const dwSubLinks = [
-    ...dwExtraLinks,
-    ...dwNavLinks.filter((l) => !l.end && !dwExtraLinks.some((e) => e.path === l.path)),
-  ];
-
-  // MAP vertical subpages
-  const mapSubLinks = [
-    { path: "/map/about",    label: "About" },
-    { path: "/map/products", label: "Collections" },
-    { path: "/map/gallery",  label: "Texture Gallery" },
-    { path: "/map/stencils", label: "Stencils" },
-    { path: "/map/colors",   label: "Color Library" },
-    { path: "/contact?source=map",  label: "Contact" },
-  ];
-
-  // Sub-pages per vertical, shown as a hover dropdown on desktop and as
-  // indented links in the mobile menu.
-  const subLinksFor: Record<string, { path: string; label: string }[]> = {
-    "/map": mapSubLinks,
-    "/doors-windows": dwSubLinks,
-  };
-
-  const navLinkClass = ({ isActive }: { isActive: boolean }) => {
-    const base =
-      "text-[11px] font-sans tracking-[0.15em] uppercase font-light transition-all duration-300 relative pb-1 whitespace-nowrap " +
-      "after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[1px] after:bg-[#C5A059] after:transition-all after:duration-300 ";
-    return base + (isActive
-      ? "text-[#C5A059] after:w-full"
-      : "text-white/70 hover:text-white after:w-0 hover:after:w-full");
-  };
+  const inDivision = (d: Division) => location.pathname === d.path || location.pathname.startsWith(`${d.path}/`);
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out ${
-          isScrolled
-            ? "py-4 bg-[#121212]/95 backdrop-blur-md shadow-sm border-b border-white/10"
-            : "py-6 bg-[#121212]/80 backdrop-blur-md border-b border-white/10"
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,padding,border-color] duration-500 border-b ${
+          scrolled || openPanel ? "bg-charcoal/95 backdrop-blur-md border-white/10 py-3" : "bg-charcoal/70 backdrop-blur-md border-white/5 py-5"
         }`}
+        onMouseLeave={() => setOpenPanel(null)}
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-
-          {/* Logo — dark wordmark on light contexts */}
-          <Link to="/" className="select-none cursor-pointer shrink-0">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10 flex items-center justify-between gap-6">
+          <Link to="/" className="shrink-0 select-none" aria-label="MADIO home">
             <img
               src={madioLogo}
               alt="MADIO"
-              className="h-6 md:h-7 w-auto transition-all duration-500"
+              width={2314}
+              height={349}
+              className="h-6 md:h-7 w-auto"
               style={{ filter: "brightness(0) invert(1)" }}
             />
           </Link>
 
-          {/* Desktop nav — shown from xl up, where all four full division names fit
-              on one line; narrower screens use the Site Navigation drawer. */}
-          <nav className="hidden xl:flex items-center gap-x-10 flex-1 justify-center">
-            {navLinks.map((link) =>
-              subLinksFor[link.path] ? (
-                <div key={link.path} className="relative group py-2 -my-2">
-                  <NavLink to={link.path} end className={navLinkClass}>
-                    {link.label}
-                  </NavLink>
-                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                    <div className="bg-[#F4F1EA] border border-[#EBE8E2] shadow-lg py-2 min-w-[180px]">
-                      {subLinksFor[link.path].map((sub) => (
-                        <NavLink
-                          key={sub.path}
-                          to={sub.path}
-                          className={({ isActive }) =>
-                            `block px-5 py-2.5 whitespace-nowrap text-[11px] font-sans tracking-[0.1em] uppercase font-light transition-colors duration-200 ${
-                              isActive ? "text-[#C5A059]" : "text-[#121212] hover:text-[#C5A059] hover:bg-[#F4F1EA]"
-                            }`
-                          }
-                        >
-                          {sub.label}
-                        </NavLink>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <div key={link.path} className="relative py-2 -my-2">
-                  <NavLink to={link.path} end={link.path === "/"} className={navLinkClass}>
-                    {link.label}
-                  </NavLink>
-                </div>
-              )
-            )}
+          <nav aria-label="Main" className="hidden xl:flex items-center gap-5 2xl:gap-8 flex-1 justify-center min-w-0">
+            {DIVISIONS.map((d) => (
+              <div key={d.key} className="relative" onMouseEnter={() => setOpenPanel(d.key)}>
+                <Link
+                  to={d.path}
+                  className={topLink(inDivision(d))}
+                  aria-haspopup="true"
+                  aria-expanded={openPanel === d.key}
+                  onFocus={() => setOpenPanel(d.key)}
+                >
+                  {d.label}
+                  <ChevronDown
+                    size={12}
+                    aria-hidden="true"
+                    className={`transition-transform duration-300 ${openPanel === d.key ? "rotate-180" : ""}`}
+                  />
+                </Link>
+              </div>
+            ))}
+            <span aria-hidden="true" className="w-px h-4 bg-white/15" />
+            {GROUP_LINKS.map((l) => (
+              <NavLink
+                key={l.path}
+                to={l.path}
+                className={({ isActive }) => topLink(isActive)}
+                onMouseEnter={() => setOpenPanel(null)}
+                onFocus={() => setOpenPanel(null)}
+              >
+                {l.label}
+              </NavLink>
+            ))}
           </nav>
 
-          {/* Right slot: email (lg) + Map Hamburger + mobile toggle */}
-          <div className="flex items-center space-x-6 shrink-0">
+          <div className="flex items-center gap-3 shrink-0">
             <a
-              href="mailto:info@madio.in"
-              className="hidden 2xl:block text-[11px] tracking-[0.15em] uppercase font-sans transition-colors duration-300 text-white/50 hover:text-[#C5A059]"
+              href={whatsappLink(VISIT_MESSAGE)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Message MADIO on WhatsApp"
+              className="hidden sm:inline-flex items-center justify-center w-10 h-10 border border-white/15 text-white/80 hover:text-brand-gold hover:border-brand-gold transition-colors"
             >
-              info@madio.in
+              <MessageCircle size={16} aria-hidden="true" />
             </a>
-
-            {/* Primary walk-in call to action, on every page from tablet up */}
             <Link
               to="/visit"
-              className="hidden md:inline-flex items-center px-4 py-2 text-[10px] tracking-[0.2em] uppercase font-sans font-medium border border-[#C5A059] text-[#C5A059] hover:bg-[#C5A059] hover:text-white transition-colors duration-300 whitespace-nowrap"
+              className="hidden md:inline-flex shrink-0 whitespace-nowrap items-center gap-2 h-10 px-5 text-[10px] uppercase tracking-[0.22em] font-sans font-medium bg-brand-gold text-charcoal hover:bg-white transition-colors"
             >
-              Book a Visit
+              Book a visit
             </Link>
-
-            {/* Desktop MAP Hamburger Button — visible on every page so MAP
-                subpages are reachable without first navigating into /map */}
             <button
-              onClick={() => setIsMapDrawerOpen(!isMapDrawerOpen)}
-              className="hidden md:block transition-colors focus:outline-none text-white/80 hover:text-[#C5A059] p-1"
-              aria-label="Toggle site navigation"
-              title="Site Navigation"
+              type="button"
+              onClick={() => setMobileOpen((o) => !o)}
+              className="xl:hidden inline-flex items-center justify-center w-10 h-10 text-white/85 hover:text-brand-gold"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              aria-controls="site-menu"
             >
-              <Menu size={22} />
-            </button>
-
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden transition-colors focus:outline-none text-white/80 hover:text-[#C5A059]"
-              aria-label="Toggle menu"
-            >
-              {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
-      </header>
 
-      {/* Full-screen mobile menu — always light cream */}
-      <div
-        className={`fixed inset-0 z-40 bg-[#121212] transition-all duration-500 ease-in-out md:hidden flex flex-col pt-20 ${
-          isMobileMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-full pointer-events-none"
-        }`}
-      >
-        <div className="flex-1 overflow-y-auto px-10 py-8 flex flex-col space-y-6">
-          {navLinks.map((link) => (
-            <div key={link.path}>
-              <NavLink
-                to={link.path}
-                end={link.path === "/"}
-                className={({ isActive }) =>
-                  `text-3xl font-serif tracking-[0.06em] font-light transition-all duration-300 ${
-                    isActive
-                      ? "text-[#C5A059] pl-4 border-l-2 border-[#C5A059]"
-                      : "text-white/75 hover:text-white"
-                  }`
-                }
-              >
-                {link.label}
-              </NavLink>
-              {subLinksFor[link.path] && (
-                <div className="mt-4 ml-4 flex flex-col space-y-3">
-                  {subLinksFor[link.path].map((sub) => (
+        {/* Desktop mega panels */}
+        {DIVISIONS.map((d) => (
+          <div
+            key={d.key}
+            className={`hidden xl:block absolute inset-x-0 top-full bg-charcoal border-y border-white/10 shadow-2xl transition-all duration-300 ${
+              openPanel === d.key ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-1 pointer-events-none"
+            }`}
+            onMouseEnter={() => setOpenPanel(d.key)}
+          >
+            <div className="mx-auto max-w-7xl px-10 py-10 grid grid-cols-12 gap-10">
+              <div className="col-span-4 border-r border-white/10 pr-10">
+                <img src={d.logo} alt={d.fullName} className={`${d.logoClass} w-auto`} loading="lazy" decoding="async" />
+                <p className="mt-6 text-sm text-white/60 font-light leading-relaxed">{d.blurb}</p>
+                <Link
+                  to={d.path}
+                  className="mt-6 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-brand-gold hover:text-white transition-colors"
+                >
+                  Explore {d.label} <ArrowRight size={12} aria-hidden="true" />
+                </Link>
+              </div>
+              <ul className="col-span-8 grid grid-cols-3 gap-x-10 gap-y-1 content-start">
+                {d.links.map((s) => (
+                  <li key={s.path}>
                     <NavLink
-                      key={sub.path}
-                      to={sub.path}
+                      to={s.path}
+                      end
                       className={({ isActive }) =>
-                        `text-sm font-sans uppercase tracking-[0.1em] font-light transition-colors duration-300 ${
-                          isActive ? "text-[#C5A059]" : "text-white/50 hover:text-[#C5A059]"
+                        `block py-2.5 border-b border-white/5 text-[13px] font-light transition-colors ${
+                          isActive ? "text-brand-gold" : "text-white/75 hover:text-white"
                         }`
                       }
                     >
-                      {sub.label}
+                      {s.label}
                     </NavLink>
-                  ))}
-                </div>
-              )}
+                  </li>
+                ))}
+              </ul>
             </div>
-          ))}
-          <div className="pt-6 border-t border-white/10 flex flex-col space-y-4">
-            {groupLinks.map((link) => (
-              <NavLink
-                key={link.path}
-                to={link.path}
-                className={({ isActive }) =>
-                  `text-lg font-serif tracking-[0.04em] font-light transition-colors duration-300 ${
-                    isActive ? "text-[#C5A059]" : "text-white/75 hover:text-white"
-                  }`
-                }
-              >
-                {link.label}
-              </NavLink>
-            ))}
           </div>
-        </div>
-        <div className="p-10 border-t border-white/10 bg-white/5 shrink-0">
-          <p className="text-[10px] tracking-[0.2em] uppercase text-[#C5A059] font-sans mb-2">
-            Madio Furniture | Madio Architectural Plasters | Madio Doors and Windows
-          </p>
-          <p className="text-xs text-white/50 font-light mt-3">Kondapur, Hyderabad, India</p>
-          <p className="text-xs text-white/50 font-light mt-1">info@madio.in</p>
-        </div>
-      </div>
+        ))}
+      </header>
 
-      {/* Desktop Site Navigation Drawer — all verticals plus MAP subpages */}
-      <div 
-        className={`fixed inset-0 z-50 overflow-hidden md:flex justify-end hidden transition-all duration-500 ${
-          isMapDrawerOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+      {/* Mobile / tablet menu */}
+      <div
+        id="site-menu"
+        className={`xl:hidden fixed inset-0 z-40 bg-charcoal flex flex-col pt-20 transition-[opacity,transform] duration-500 ${
+          mobileOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"
         }`}
+        aria-hidden={!mobileOpen}
       >
-        {/* Scrim */}
-        <div 
-          className="absolute inset-0 bg-black/40 backdrop-blur-sm" 
-          onClick={() => setIsMapDrawerOpen(false)}
-        />
-        {/* Drawer content */}
-        <div 
-          className={`relative w-[380px] h-full bg-[#F4F1EA] border-l border-[#EBE8E2] shadow-2xl p-12 flex flex-col justify-between z-10 transition-transform duration-500 ease-out ${
-            isMapDrawerOpen ? "translate-x-0" : "translate-x-full"
-          }`}
-        >
-          <div className="overflow-y-auto">
-            <div className="flex justify-between items-center mb-10">
-              <span className="text-[10px] tracking-[0.25em] uppercase text-[#C5A059] font-sans font-semibold">
-                Site Navigation
-              </span>
-              <button
-                onClick={() => setIsMapDrawerOpen(false)}
-                className="text-[#121212] hover:text-[#C5A059] transition-colors p-1"
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            {/* All pages — every vertical, reachable from anywhere */}
-            <nav className="flex flex-col space-y-4 mb-8 pb-8 border-b border-[#EBE8E2]">
-              {navLinks.map((link) => (
+        <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-6 sm:px-10 py-6">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-brand-gold mb-2">Our divisions</p>
+          <ul className="border-t border-white/10">
+            {DIVISIONS.map((d) => {
+              const open = mobileSection === d.key;
+              return (
+                <li key={d.key} className="border-b border-white/10">
+                  <div className="flex items-center justify-between gap-3">
+                    <Link
+                      to={d.path}
+                      tabIndex={mobileOpen ? 0 : -1}
+                      className={`py-5 text-2xl font-serif font-light leading-tight ${inDivision(d) ? "text-brand-gold" : "text-white"}`}
+                    >
+                      {d.fullName}
+                    </Link>
+                    <button
+                      type="button"
+                      tabIndex={mobileOpen ? 0 : -1}
+                      onClick={() => setMobileSection(open ? null : d.key)}
+                      aria-expanded={open}
+                      aria-label={`${open ? "Hide" : "Show"} ${d.fullName} pages`}
+                      className="shrink-0 w-11 h-11 inline-flex items-center justify-center text-white/60"
+                    >
+                      <ChevronDown size={18} className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+                    </button>
+                  </div>
+                  <ul className={`grid grid-cols-2 gap-x-4 overflow-hidden transition-all duration-300 ${open ? "max-h-[520px] pb-5" : "max-h-0"}`}>
+                    {d.links.map((s) => (
+                      <li key={s.path}>
+                        <Link
+                          to={s.path}
+                          tabIndex={mobileOpen && open ? 0 : -1}
+                          className="block py-2 text-sm text-white/60 hover:text-brand-gold font-light"
+                        >
+                          {s.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              );
+            })}
+          </ul>
+          <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+            {[
+              { path: "/about", label: "About MADIO" },
+              { path: "/architects", label: "For Architects & Designers" },
+              { path: "/visit", label: "Visit the Experience Center" },
+              { path: "/sustainability", label: "Sustainability" },
+              { path: "/contact", label: "Contact" },
+            ].map((l) => (
+              <li key={l.path}>
                 <NavLink
-                  key={link.path}
-                  to={link.path}
-                  end={link.path === "/"}
-                  className={({ isActive }) =>
-                    `text-base font-serif tracking-wide font-light transition-all duration-300 ${
-                      isActive ? "text-[#C5A059] pl-4 border-l-2 border-[#C5A059]" : "text-[#121212] hover:text-[#C5A059]"
-                    }`
-                  }
+                  to={l.path}
+                  tabIndex={mobileOpen ? 0 : -1}
+                  className={({ isActive }) => `block py-3 text-lg font-serif font-light ${isActive ? "text-brand-gold" : "text-white/80"}`}
                 >
-                  {link.label}
+                  {l.label}
                 </NavLink>
-              ))}
-              {groupLinks.map((link) => (
-                <NavLink
-                  key={link.path}
-                  to={link.path}
-                  className={({ isActive }) =>
-                    `text-base font-serif tracking-wide font-light transition-all duration-300 ${
-                      isActive ? "text-[#C5A059] pl-4 border-l-2 border-[#C5A059]" : "text-[#121212] hover:text-[#C5A059]"
-                    }`
-                  }
-                >
-                  {link.label}
-                </NavLink>
-              ))}
-            </nav>
-
-            {/* Madio Architectural Plasters — deep links into the MAP vertical */}
-            <span className="text-[10px] tracking-[0.25em] uppercase text-[#C5A059] font-sans font-semibold block mb-6">
-              Madio Architectural Plasters
-            </span>
-            <nav className="flex flex-col space-y-4">
-              {mapSubLinks.map((sub) => (
-                <NavLink
-                  key={sub.path}
-                  to={sub.path}
-                  className={({ isActive }) =>
-                    `text-base font-serif tracking-wide font-light transition-all duration-300 ${
-                      isActive ? "text-[#C5A059] pl-4 border-l-2 border-[#C5A059]" : "text-[#121212] hover:text-[#C5A059]"
-                    }`
-                  }
-                >
-                  {sub.label}
-                </NavLink>
-              ))}
-            </nav>
-
-            {/* Madio Doors & Windows — deep links into the division */}
-            <span className="text-[10px] tracking-[0.25em] uppercase text-[#C5A059] font-sans font-semibold block mt-10 mb-6">
-              Doors &amp; Windows
-            </span>
-            <nav className="flex flex-col space-y-4">
-              {dwSubLinks.map((sub) => (
-                <NavLink
-                  key={sub.path}
-                  to={sub.path}
-                  className={({ isActive }) =>
-                    `text-base font-serif tracking-wide font-light transition-all duration-300 ${
-                      isActive ? "text-[#C5A059] pl-4 border-l-2 border-[#C5A059]" : "text-[#121212] hover:text-[#C5A059]"
-                    }`
-                  }
-                >
-                  {sub.label}
-                </NavLink>
-              ))}
-            </nav>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="shrink-0 border-t border-white/10 px-6 sm:px-10 py-6 bg-white/[0.03]">
+          <div className="grid grid-cols-3 gap-2">
+            <a
+              href={`tel:${PHONES[0].tel}`}
+              tabIndex={mobileOpen ? 0 : -1}
+              className="flex flex-col items-center gap-1.5 py-3 border border-white/15 text-white text-[10px] uppercase tracking-[0.18em]"
+            >
+              <Phone size={16} aria-hidden="true" /> Call
+            </a>
+            <a
+              href={whatsappLink(VISIT_MESSAGE)}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={mobileOpen ? 0 : -1}
+              className="flex flex-col items-center gap-1.5 py-3 border border-white/15 text-white text-[10px] uppercase tracking-[0.18em]"
+            >
+              <MessageCircle size={16} aria-hidden="true" /> WhatsApp
+            </a>
+            <Link
+              to="/visit"
+              tabIndex={mobileOpen ? 0 : -1}
+              className="flex flex-col items-center justify-center gap-1.5 py-3 bg-brand-gold text-charcoal text-[10px] uppercase tracking-[0.18em] font-medium"
+            >
+              Book a visit
+            </Link>
           </div>
-          <div className="border-t border-[#EBE8E2] pt-8">
-            <p className="text-[9px] uppercase tracking-[0.2em] text-[#C5A059] font-sans font-medium mb-1">
-              Kondapur, Hyderabad
-            </p>
-            <p className="text-xs text-[#6B6B6B] font-light mt-2">info@madio.in</p>
-            <p className="text-xs text-[#6B6B6B] font-light mt-1">+91 99486 01899</p>
-          </div>
+          <p className="mt-4 text-xs text-white/50 font-light">
+            {EXPERIENCE_CENTER.name}, Kondapur, Hyderabad · Open daily, 10 AM to 8 PM · {EMAIL}
+          </p>
         </div>
       </div>
     </>

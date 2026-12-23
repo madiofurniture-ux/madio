@@ -17,10 +17,10 @@ export const ExperienceCenterBand: React.FC<{
 }> = ({ product, brand, eyebrow = "See it in person" }) => {
   const message = `Hello ${brand}, I'd like to visit the Experience Center to see ${product}.`;
   return (
-    <section className="bg-white border-t border-[#EBE8E2] py-16 md:py-20 px-6 md:px-12">
+    <section className="bg-white border-t border-black/10 py-16 md:py-20 px-6 lg:px-10">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
         <div className="lg:col-span-5">
-          <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium text-[#C5A059] block mb-4">{eyebrow}</span>
+          <span className="text-[11px] tracking-[0.3em] uppercase font-sans font-medium text-[#C5A059] block mb-4">{eyebrow}</span>
           <h2 className="text-3xl md:text-4xl font-serif font-light text-[#121212] leading-tight">
             See {product} at the <span className="italic text-[#C5A059]">Experience Center</span>.
           </h2>
@@ -28,7 +28,7 @@ export const ExperienceCenterBand: React.FC<{
             Walk in any day, or message us first so the team can have it ready to show you.
           </p>
         </div>
-        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#EBE8E2] border border-[#EBE8E2]">
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#EBE8E2] border border-black/10">
           <div className="bg-[#F4F1EA]/50 p-6">
             <MapPin size={16} className="text-[#C5A059] mb-3" aria-hidden="true" />
             <p className="text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#121212] mb-2">Madio Experience Center</p>

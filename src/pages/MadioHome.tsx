@@ -1,242 +1,477 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import heroImg        from "../assets/hero.png";
-import mapCardImg     from "../assets/products/marbre/1.jpg";
+import { ArrowRight, ArrowUpRight, Clock, MapPin, MessageCircle, Phone, Star } from "lucide-react";
+import { usePageMeta } from "../hooks/usePageMeta";
+import { faqJsonLd, absoluteUrl, SITE_URL } from "../lib/seo";
+import { homeFaqs } from "../data/faqs";
+import { EXPERIENCE_CENTER, PHONES, BRANDS, whatsappLink } from "../data/business";
+import { GOOGLE_RATING, GOOGLE_REVIEWS_URL } from "../data/reviews";
+import { FaqSection } from "../components/FaqSection";
+import { GoogleReviews } from "../components/GoogleReviews";
+import { LeadForm } from "../components/LeadForm";
+import { ArrowLink, BODY, BODY_DARK, CONTAINER, Eyebrow, H1, H2, SECTION, btn } from "../components/core/ui";
 
-export const MadioHome: React.FC = () => (
-  <div className="bg-[#F4F1EA]">
+// Official division logos (src/assets/brand, from Drive "MADIO Brand Logos (Official)").
+import furnitureLogo from "../assets/brand/madio-furniture-logo-cream.webp";
+import mapLogo from "../assets/brand/map-logo-white.webp";
+import dwLogo from "../assets/brand/madio-doors-windows-logo-gold.webp";
 
-    {/* ================================================================
-        HERO — full viewport, dark-overlay on hero.png
-        ================================================================ */}
-    <section className="relative min-h-screen flex items-end overflow-hidden">
-      {/* Background image */}
-      <img
-        src={heroImg}
-        alt=""
-        role="presentation"
-        className="absolute inset-0 w-full h-full object-cover"
-        loading="eager"
-      />
-      {/* Warm charcoal overlay — two layers for richer depth */}
-      <div className="absolute inset-0 bg-[#121212]/60" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#121212]/90 via-[#121212]/20 to-transparent" />
+// Photos: one per slot, none of them the division landings' own hero photos.
+import heroFurniture from "../assets/core/home-furniture-daybed.webp";
+import heroMap from "../assets/core/home-map-wall.webp";
+import heroDw from "../assets/dw2026/project-luxury-residence-sliding-2.webp";
+import rowFurniture from "../assets/core/home-furniture-terrace.webp";
+import rowMap from "../assets/core/home-map-bath.webp";
+import rowDw from "../assets/doors-windows/glass-partitions.jpeg";
+import architectsImg from "../assets/core/home-architects-corridor.webp";
 
-      {/* Content — anchored to bottom */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pb-24 md:pb-32">
-        <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium text-[#C5A059] block mb-6">
-          Furniture | MAP | Doors &amp; Windows
-        </span>
-        <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-light text-white leading-[1.05] mb-8 max-w-3xl">
-          Spaces shaped by <span className="italic font-normal">craft</span>.
-        </h1>
-        <p className="text-sm md:text-base text-[#C4B9A8] font-light leading-relaxed max-w-lg mb-12">
-          MADIO is a Hyderabad-based design house developing premium furniture, architectural surface finishes, and building products for architects and luxury developers across India.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4">
-          <Link
-            to="/furniture"
-            className="inline-flex items-center justify-center space-x-2 bg-[#C5A059] text-white px-8 py-4 text-xs uppercase tracking-[0.25em] font-sans font-medium hover:bg-[#4A5938] transition-all duration-300"
-          >
-            <span>Explore Madio Furniture</span>
-            <ArrowRight size={13} />
-          </Link>
-          <Link
-            to="/contact?source=general"
-            className="inline-flex items-center justify-center space-x-2 border border-white/50 text-white px-8 py-4 text-xs uppercase tracking-[0.25em] font-sans font-medium hover:border-white hover:bg-white/10 transition-all duration-300"
-          >
-            <span>Enquire</span>
-            <ArrowRight size={13} />
-          </Link>
-        </div>
-      </div>
+const TITLE = "Madio Gruppo | Furniture, Architectural Plasters & Doors and Windows in Hyderabad";
+const DESCRIPTION =
+  "MADIO, Hyderabad: Madio Furniture, Madio Architectural Plasters (MAP) and Madio Doors and Windows under one roof at the Experience Center in Kondapur. Open daily 10 AM to 8 PM.";
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 right-8 md:right-12 z-10 flex flex-col items-center space-y-2 opacity-40">
-        <span className="text-[9px] uppercase tracking-[0.3em] text-white font-sans rotate-90 origin-center mb-4">
-          Scroll
-        </span>
-        <div className="w-px h-12 bg-white/60" />
-      </div>
-    </section>
+const brand = (key: string) => BRANDS.find((b) => b.key === key)!;
 
-    {/* ================================================================
-        THREE VERTICALS — asymmetric grid, Furniture dominant
-        ================================================================ */}
-    <section className="bg-[#F4F1EA]">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 pt-20 pb-6">
-        <span className="text-[10px] tracking-[0.25em] uppercase text-[#C5A059] font-sans font-medium">
-          Our Brands
-        </span>
-      </div>
+const HERO_PANELS = [
+  { key: "furniture", to: "/furniture", logo: furnitureLogo, logoH: "h-6", img: heroFurniture, alt: "A Madio Furniture daybed with cushions in a softly lit living room", label: "Furniture" },
+  { key: "map", to: "/map", logo: mapLogo, logoH: "h-8", img: heroMap, alt: "A charcoal Madio Architectural Plasters wall finish in a hallway", label: "Architectural Plasters" },
+  { key: "doors-windows", to: "/doors-windows", logo: dwLogo, logoH: "h-8", img: heroDw, alt: "Floor-to-ceiling aluminium sliding doors opening a living room to the outside", label: "Doors & Windows" },
+];
 
-      {/* Asymmetric grid: Furniture 2/3, MAP + D&W stacked 1/3 */}
-      <div className="max-w-7xl mx-auto px-6 md:px-12 pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-3 lg:grid-rows-2 gap-3">
+const DIVISION_ROWS = [
+  {
+    key: "furniture",
+    eyebrow: "Madio Furniture",
+    title: "Pieces to live with, for homes and hospitality.",
+    img: rowFurniture,
+    alt: "Woven outdoor chairs and tables on a cafe terrace",
+    links: [
+      { label: "Beds", to: "/furniture/beds" },
+      { label: "Daybeds", to: "/furniture/daybeds" },
+      { label: "Office Furniture & Sofa", to: "/furniture/office-furniture-sofa" },
+      { label: "Outdoor", to: "/furniture/outdoor" },
+      { label: "Mirrors", to: "/furniture/mirrors" },
+      { label: "Wall Art", to: "/furniture/wall-art" },
+    ],
+    cta: { label: "Explore Madio Furniture", to: "/furniture" },
+  },
+  {
+    key: "map",
+    eyebrow: "Madio Architectural Plasters (MAP)",
+    title: "Walls and floors with depth you can feel.",
+    img: rowMap,
+    alt: "A green Venetian plaster wall above a timber bathtub",
+    links: [
+      { label: "Collections", to: "/map/products" },
+      { label: "Cimento microcement", to: "/map/products/cimento" },
+      { label: "Marbre Venetian plaster", to: "/map/products/marbre" },
+      { label: "Exterior Stucco", to: "/map/products/exterior-stucco" },
+      { label: "Texture Gallery", to: "/map/gallery" },
+      { label: "Stencils", to: "/map/stencils" },
+    ],
+    cta: { label: "Explore MAP", to: "/map" },
+  },
+  {
+    key: "doors-windows",
+    eyebrow: "Madio Doors and Windows",
+    title: "Slim aluminium systems that frame the view.",
+    img: rowDw,
+    alt: "Aluminium-framed glass partition doors in a bright interior",
+    links: [
+      { label: "Architectural Systems", to: "/doors-windows/systems" },
+      { label: "Design & Materials", to: "/doors-windows/design-materials" },
+      { label: "Technical Resources", to: "/doors-windows/resources" },
+      { label: "For Architects", to: "/doors-windows/architects" },
+      { label: "Discuss a Project", to: "/doors-windows/consultation" },
+    ],
+    cta: { label: "Explore Doors & Windows", to: "/doors-windows" },
+  },
+];
 
-          {/* ── Furniture: dominant left block ── */}
-          <Link
-            to="/furniture"
-            className="lg:col-span-2 lg:row-span-2 relative min-h-[420px] lg:min-h-[560px] group overflow-hidden flex flex-col justify-end"
-          >
-            {/* TODO: client to provide hero furniture photography for this block */}
-            <div className="absolute inset-0 bg-[#EBE8E2]" />
-            {/* Olive texture lines — placeholder visual treatment */}
-            <div className="absolute inset-0 opacity-[0.06]"
-              style={{
-                backgroundImage: "repeating-linear-gradient(45deg, #C5A059 0, #C5A059 1px, transparent 0, transparent 50%)",
-                backgroundSize: "20px 20px",
-              }}
-            />
-            <div className="absolute top-8 right-8 text-[9px] uppercase tracking-[0.25em] text-[#C5A059] font-sans border border-[#EBE8E2] px-3 py-1.5">
-              {/* TODO: client to provide furniture photography */}
-              Photography coming soon
+const REASONS = [
+  {
+    n: "01",
+    title: "One team, three trades",
+    text: "Furniture, wall and floor finishes, and aluminium openings planned together, so fewer vendors meet on your site and the details line up.",
+  },
+  {
+    n: "02",
+    title: "See it before you choose",
+    text: "Every brand is on display in Kondapur. Sit on the sofa, run a hand along the plaster, slide the door, then decide.",
+  },
+  {
+    n: "03",
+    title: "Finishes by our own hands",
+    text: "Madio Architectural Plasters are formulated and applied in-house, so the wall you approved on a mock-up board is the wall you get.",
+  },
+  {
+    n: "04",
+    title: "Made to the opening",
+    text: "Every door and window is measured on site and produced to its built dimensions, with a 10-year warranty documented per system.",
+  },
+];
+
+export const MadioHome: React.FC = () => {
+  usePageMeta(TITLE, DESCRIPTION, {
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": `${SITE_URL}/#home`,
+        url: `${SITE_URL}/`,
+        name: TITLE,
+        description: DESCRIPTION,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#organization` },
+        hasPart: BRANDS.map((b) => ({ "@type": "WebPage", name: b.name, url: absoluteUrl(b.href) })),
+      },
+      faqJsonLd(homeFaqs),
+    ],
+  });
+
+  return (
+    <div className="bg-warm-white">
+      {/* ============================ HERO ============================ */}
+      <section className="relative bg-charcoal text-white overflow-hidden">
+        <div className={`${CONTAINER} pt-32 lg:pt-40 pb-12 lg:pb-16`}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end animate-fade-in-up">
+            <div className="lg:col-span-8">
+              <Eyebrow>Madio Gruppo · Kondapur, Hyderabad</Eyebrow>
+              <h1 className={`${H1} mt-6 text-white`}>
+                Furniture, finishes and openings, <span className="italic text-brand-gold">designed together.</span>
+              </h1>
             </div>
-            {/* Hover reveal overlay */}
-            <div className="absolute inset-0 bg-[#C5A059]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            {/* Content */}
-            <div className="relative z-10 p-8 md:p-12">
-              <div className="w-10 h-[2px] bg-[#C5A059] mb-6 transition-all duration-300 group-hover:w-16" />
-              <span className="text-[10px] uppercase tracking-[0.25em] text-[#C5A059] font-sans font-medium block mb-2">
-                Flagship Vertical
-              </span>
-              <h2 className="text-4xl md:text-5xl font-serif font-light text-[#121212] mb-3">
-                Madio Furniture
-              </h2>
-              <p className="text-xs text-[#6B6B6B] font-light leading-relaxed max-w-sm mb-6">
-                Design-led furniture for residential and hospitality projects, crafted in Hyderabad.
+            <div className="lg:col-span-4">
+              <p className={BODY_DARK}>
+                Three brands under one roof: Madio Furniture, Madio Architectural Plasters (MAP) and Madio Doors and Windows.
+                One team for the pieces you live with, the walls around them and the openings that frame the light.
               </p>
-              <span className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#121212] group-hover:space-x-3 transition-all duration-300">
-                <span>Explore</span>
-                <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform duration-300" />
-              </span>
+              <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                <Link to="/visit" className={btn.primaryOnDark}>
+                  Book a visit <ArrowRight size={13} aria-hidden="true" />
+                </Link>
+                <a href="#divisions" className={btn.secondaryOnDark}>
+                  Explore the brands
+                </a>
+              </div>
             </div>
-          </Link>
+          </div>
+        </div>
 
-          {/* ── MAP ── */}
-          <Link
-            to="/map"
-            className="relative min-h-[260px] group overflow-hidden flex flex-col justify-end"
-          >
+        {/* Triptych: one panel per division */}
+        <div className={`${CONTAINER} pb-16 lg:pb-24`}>
+          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {HERO_PANELS.map((p, i) => (
+              <li key={p.key}>
+                <Link
+                  to={p.to}
+                  className="group relative block overflow-hidden aspect-[16/10] sm:aspect-[3/4] lg:aspect-[4/5] bg-white/5"
+                  aria-label={brand(p.key).name}
+                >
+                  <img
+                    src={p.img}
+                    alt={p.alt}
+                    {...(i === 0 ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}
+                    decoding="async"
+                    className="media-zoom absolute inset-0 w-full h-full object-cover"
+                  />
+                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/30 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-6 lg:p-8">
+                    <img src={p.logo} alt="" aria-hidden="true" className={`${p.logoH} w-auto`} decoding="async" />
+                    <p className="mt-5 text-sm text-white/70 font-light leading-relaxed max-w-xs hidden lg:block">{brand(p.key).summary.split(",").slice(0, 3).join(",")}.</p>
+                    <span className="mt-5 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-white group-hover:text-brand-gold transition-colors">
+                      {p.label} <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          {/* Quick facts — each one published elsewhere on the site */}
+          <dl className="mt-12 grid grid-cols-2 lg:grid-cols-4 border-t border-white/10">
+            {[
+              { k: "Brands", v: "Three", s: "Furniture · MAP · Doors & Windows" },
+              { k: "Experience Center", v: "Kondapur", s: "Shilpa Hills, Hyderabad" },
+              { k: "Open", v: "Every day", s: "10:00 AM to 8:00 PM" },
+              { k: "Google rating", v: `${GOOGLE_RATING} / 5`, s: "From MADIO's Google listing" },
+            ].map((f) => (
+              <div key={f.k} className="pt-6 pr-6 pb-2">
+                <dt className="text-[10px] uppercase tracking-[0.25em] text-white/45">{f.k}</dt>
+                <dd className="mt-2 font-serif font-light text-3xl text-white">{f.v}</dd>
+                <dd className="mt-1 text-xs text-white/45 font-light">{f.s}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* ============================ DIVISIONS ============================ */}
+      <section id="divisions" className={`${SECTION} bg-warm-white`}>
+        <div className={CONTAINER}>
+          <div className="max-w-3xl reveal-on-scroll">
+            <Eyebrow>Our brands</Eyebrow>
+            <h2 className={`${H2} mt-6 text-brand-black`}>Three specialists, one address.</h2>
+            <p className={`${BODY} mt-6`}>
+              Each brand has its own range, its own experts and its own pages. Together they let a home, a villa or a
+              hotel be specified by one team, from the sofa to the plaster to the sliding door.
+            </p>
+          </div>
+
+          <div className="mt-16 lg:mt-20 space-y-20 lg:space-y-28">
+            {DIVISION_ROWS.map((d, i) => (
+              <article key={d.key} className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center reveal-on-scroll">
+                <Link
+                  to={d.cta.to}
+                  className={`group relative block overflow-hidden aspect-[4/3] lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}
+                  tabIndex={-1}
+                  aria-hidden="true"
+                >
+                  <img src={d.img} alt={d.alt} loading="lazy" decoding="async" className="media-zoom absolute inset-0 w-full h-full object-cover" />
+                </Link>
+                <div className={`lg:col-span-5 ${i % 2 ? "lg:order-1" : ""}`}>
+                  <p className="text-[11px] uppercase tracking-[0.3em] text-brand-gold font-medium">{d.eyebrow}</p>
+                  <h3 className="mt-5 font-serif font-light text-3xl md:text-4xl leading-tight text-brand-black">{d.title}</h3>
+                  <p className="mt-5 text-base leading-relaxed text-brand-grey font-light">{brand(d.key).summary}</p>
+                  <ul className="mt-8 grid grid-cols-2 border-t border-black/10">
+                    {d.links.map((l) => (
+                      <li key={l.to} className="border-b border-black/10">
+                        <Link to={l.to} className="group flex items-center justify-between gap-2 py-3 pr-3 text-sm text-brand-black font-light hover:text-brand-gold transition-colors">
+                          {l.label}
+                          <ArrowUpRight size={13} className="text-black/30 group-hover:text-brand-gold transition-colors" aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link to={d.cta.to} className={`${btn.primary} mt-8`}>
+                    {d.cta.label} <ArrowRight size={13} aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================ WHY MADIO ============================ */}
+      <section className={`${SECTION} bg-white border-y border-black/5`}>
+        <div className={CONTAINER}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-14">
+            <div className="lg:col-span-5 reveal-on-scroll">
+              <Eyebrow>Why MADIO</Eyebrow>
+              <h2 className={`${H2} mt-6 text-brand-black`}>Fewer hand-offs. Better details.</h2>
+            </div>
+            <p className={`${BODY} lg:col-span-6 lg:col-start-7 self-end reveal-on-scroll`}>
+              The places where furniture meets a wall, and a wall meets a window, are where projects usually lose their
+              finish. Keeping all three under one roof is how MADIO keeps them sharp.
+            </p>
+          </div>
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 hairline-grid border border-black/10">
+            {REASONS.map((r) => (
+              <li key={r.n} className="bg-white p-8 lg:p-10 reveal-on-scroll">
+                <span className="font-serif text-brand-gold text-2xl font-light">{r.n}</span>
+                <h3 className="mt-6 font-serif font-light text-2xl text-brand-black leading-snug">{r.title}</h3>
+                <p className="mt-4 text-sm leading-relaxed text-brand-grey font-light">{r.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ============================ EXPERIENCE CENTER ============================ */}
+      <section className="bg-charcoal text-white">
+        <div className={`${CONTAINER} ${SECTION} grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16`}>
+          <div className="lg:col-span-6 reveal-on-scroll">
+            <Eyebrow>The Experience Center</Eyebrow>
+            <h2 className={`${H2} mt-6 text-white`}>
+              Come and see all three, <span className="italic text-brand-gold">in Kondapur.</span>
+            </h2>
+            <p className={`${BODY_DARK} mt-6 max-w-lg`}>
+              Furniture, plaster finishes and door and window systems side by side. Bring a floor plan or a few photos of
+              your space, and a design consultant will help you put it together.
+            </p>
+            <div className="mt-10 flex flex-col sm:flex-row gap-3">
+              <Link to="/visit" className={btn.primaryOnDark}>
+                Book a visit <ArrowRight size={13} aria-hidden="true" />
+              </Link>
+              <a
+                href={whatsappLink("Hello MADIO, I'd like to visit the Experience Center in Kondapur.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={btn.secondaryOnDark}
+              >
+                <MessageCircle size={14} aria-hidden="true" /> WhatsApp to plan
+              </a>
+            </div>
+          </div>
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/10 border border-white/10 self-start reveal-on-scroll">
+            <div className="bg-charcoal p-8">
+              <MapPin size={18} className="text-brand-gold" aria-hidden="true" />
+              <p className="mt-5 text-[11px] uppercase tracking-[0.22em] text-white">Address</p>
+              <address className="not-italic mt-3 text-sm text-white/65 font-light leading-relaxed">
+                {EXPERIENCE_CENTER.streetLine},<br />
+                {EXPERIENCE_CENTER.locality}
+              </address>
+              <a href={EXPERIENCE_CENTER.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-brand-gold hover:text-white">
+                Get directions <ArrowUpRight size={12} aria-hidden="true" />
+              </a>
+            </div>
+            <div className="bg-charcoal p-8">
+              <Clock size={18} className="text-brand-gold" aria-hidden="true" />
+              <p className="mt-5 text-[11px] uppercase tracking-[0.22em] text-white">Hours</p>
+              <p className="mt-3 text-sm text-white/65 font-light leading-relaxed tabular">
+                Every day
+                <br />
+                10:00 AM to 8:00 PM
+              </p>
+              <p className="mt-5 text-xs text-white/45 font-light">Walk-ins welcome.</p>
+            </div>
+            <div className="bg-charcoal p-8 sm:col-span-2">
+              <Phone size={18} className="text-brand-gold" aria-hidden="true" />
+              <p className="mt-5 text-[11px] uppercase tracking-[0.22em] text-white">Call</p>
+              <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-2 text-sm text-white/80 font-light tabular">
+                {PHONES.map((p) => (
+                  <li key={p.tel}>
+                    <a href={`tel:${p.tel}`} className="hover:text-brand-gold">
+                      {p.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================ ARCHITECTS ============================ */}
+      <section className={`${SECTION} bg-warm-white`}>
+        <div className={`${CONTAINER} grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center`}>
+          <div className="lg:col-span-6 relative overflow-hidden aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] reveal-on-scroll">
             <img
-              src={mapCardImg}
-              alt="MAP architectural finishes"
-              className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              src={architectsImg}
+              alt="A long corridor finished in grey microcement with a timber bench"
               loading="lazy"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-[#121212]/55 group-hover:bg-[#121212]/40 transition-colors duration-500" />
-            <div className="relative z-10 p-6 md:p-8">
-              <div className="w-8 h-[2px] bg-[#C5A059] mb-4 transition-all duration-300 group-hover:w-12" />
-              <span className="text-[9px] uppercase tracking-[0.2em] text-[#C5A059] font-sans font-medium block mb-1">
-                Architectural Plasters
-              </span>
-              <h2 className="text-2xl font-serif font-light text-white mb-4">MAP</h2>
-              <span className="inline-flex items-center space-x-2 text-[11px] uppercase tracking-[0.2em] font-sans font-medium text-white group-hover:space-x-3 transition-all duration-300">
-                <span>Explore</span>
-                <ArrowRight size={11} className="group-hover:translate-x-1 transition-transform duration-300" />
-              </span>
+          </div>
+          <div className="lg:col-span-6 reveal-on-scroll">
+            <Eyebrow>For architects &amp; interior designers</Eyebrow>
+            <h2 className={`${H2} mt-6 text-brand-black`}>Specify three trades with one partner.</h2>
+            <p className={`${BODY} mt-6`}>
+              Register your studio for project support across all three brands: private consultations for you and your
+              client, MAP mock-up boards to judge in your own light, and door and window systems recommended opening by
+              opening, with drawings for approval.
+            </p>
+            <ul className="mt-8 space-y-3 text-sm text-brand-black font-light">
+              {[
+                "Trade registration and a single point of contact",
+                "Physical MAP mock-up boards, couriered to studios across India",
+                "Itemised project quotations and site measurement",
+              ].map((t) => (
+                <li key={t} className="flex gap-3">
+                  <span aria-hidden="true" className="mt-2.5 w-4 h-px bg-brand-gold shrink-0" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-10 flex flex-col sm:flex-row gap-3">
+              <Link to="/architects" className={btn.primary}>
+                The trade programme <ArrowRight size={13} aria-hidden="true" />
+              </Link>
+              <Link to="/architects#register" className={btn.secondary}>
+                Register your studio
+              </Link>
             </div>
-          </Link>
+          </div>
+        </div>
+      </section>
 
-          {/* ── Doors & Windows ── */}
-          <Link
-            to="/doors-windows"
-            className="relative min-h-[260px] group overflow-hidden flex flex-col justify-end"
-          >
-            {/* TODO: client to provide Doors & Windows product/showroom photography */}
-            <div className="absolute inset-0 bg-[#EBE8E2]" />
-            <div className="absolute inset-0 opacity-[0.04]"
-              style={{
-                backgroundImage: "repeating-linear-gradient(-45deg, #C5A059 0, #C5A059 1px, transparent 0, transparent 50%)",
-                backgroundSize: "16px 16px",
-              }}
+      <GoogleReviews />
+
+      <FaqSection items={homeFaqs} eyebrow="Good to know" title="Questions before you visit" />
+
+      {/* ============================ ENQUIRY ============================ */}
+      <section id="enquire" className={`${SECTION} bg-warm-white border-t border-black/5`}>
+        <div className={`${CONTAINER} grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16`}>
+          <div className="lg:col-span-5 reveal-on-scroll">
+            <Eyebrow>Start a conversation</Eyebrow>
+            <h2 className={`${H2} mt-6 text-brand-black`}>Tell us about your space.</h2>
+            <p className={`${BODY} mt-6`}>
+              A room, a whole home or a hotel lobby: send a few lines and the right specialist will reply by phone,
+              WhatsApp or email. Prefer to talk now? Call or message us directly.
+            </p>
+            <ul className="mt-10 space-y-4">
+              <li>
+                <a href={`tel:${PHONES[0].tel}`} className="flex items-center gap-4 text-brand-black hover:text-brand-gold transition-colors">
+                  <span className="w-11 h-11 inline-flex items-center justify-center border border-black/10">
+                    <Phone size={16} aria-hidden="true" />
+                  </span>
+                  <span className="text-base font-light tabular">{PHONES[0].label}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={whatsappLink("Hello MADIO, I have an enquiry.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-4 text-brand-black hover:text-brand-gold transition-colors"
+                >
+                  <span className="w-11 h-11 inline-flex items-center justify-center border border-black/10">
+                    <MessageCircle size={16} aria-hidden="true" />
+                  </span>
+                  <span className="text-base font-light">WhatsApp us</span>
+                </a>
+              </li>
+              <li>
+                <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-brand-black hover:text-brand-gold transition-colors">
+                  <span className="w-11 h-11 inline-flex items-center justify-center border border-black/10">
+                    <Star size={16} aria-hidden="true" />
+                  </span>
+                  <span className="text-base font-light">Read our Google reviews</span>
+                </a>
+              </li>
+            </ul>
+            <ArrowLink to="/contact" className="mt-10">
+              All contact details
+            </ArrowLink>
+          </div>
+          <div className="lg:col-span-7">
+            <LeadForm
+              id="home-enquiry"
+              title="Send an enquiry"
+              intro="A few details are enough. The right specialist will get back to you."
+              subject="Website enquiry: madio.io home"
+              source="home"
+              interestedIn={{ field: "interest" }}
+              fields={[
+                {
+                  name: "interest",
+                  label: "Interested in",
+                  type: "select",
+                  options: [
+                    "Madio Furniture",
+                    "Madio Architectural Plasters (MAP)",
+                    "Madio Doors and Windows",
+                    "More than one brand",
+                  ],
+                  wide: true,
+                },
+                { name: "city", label: "City", placeholder: "e.g. Hyderabad" },
+                {
+                  name: "project",
+                  label: "Project type",
+                  type: "select",
+                  options: ["Home / apartment", "Villa", "Office", "Hotel / hospitality", "Other"],
+                },
+                { name: "message", label: "Tell us a little more", type: "textarea", placeholder: "Rooms, timelines, anything that helps." },
+              ]}
+              submitLabel="Send enquiry"
+              successTitle="Thank you, we have your enquiry."
+              successText="The MADIO team will reply by phone, WhatsApp or email."
             />
-            <div className="absolute inset-0 bg-[#C5A059]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="relative z-10 p-6 md:p-8">
-              <div className="w-8 h-[2px] bg-[#C5A059] mb-4 transition-all duration-300 group-hover:w-12" />
-              <span className="text-[9px] uppercase tracking-[0.2em] text-[#C5A059] font-sans font-medium block mb-1">
-                Fenestration Systems
-              </span>
-              <h2 className="text-2xl font-serif font-light text-[#121212] mb-4">
-                Madio Doors and Windows
-              </h2>
-              <span className="inline-flex items-center space-x-2 text-[11px] uppercase tracking-[0.2em] font-sans font-medium text-[#121212] group-hover:space-x-3 transition-all duration-300">
-                <span>Explore</span>
-                <ArrowRight size={11} className="group-hover:translate-x-1 transition-transform duration-300" />
-              </span>
-            </div>
-          </Link>
-
+          </div>
         </div>
-      </div>
-    </section>
-
-    {/* ================================================================
-        BRAND INTRO STRIP
-        ================================================================ */}
-    <section className="border-t border-[#EBE8E2] bg-[#F4F1EA]/50 py-20 px-6 md:px-12">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <div>
-          <span className="text-[10px] tracking-[0.3em] uppercase text-[#C5A059] font-sans font-medium block mb-5">
-            About MADIO
-          </span>
-          <h2 className="text-3xl md:text-4xl font-serif font-light text-[#121212] leading-snug mb-6">
-            A Hyderabad-based house of design brands.
-          </h2>
-          <p className="text-sm text-[#6B6B6B] font-light leading-relaxed">
-            {/* TODO: client to provide company about copy — founding story, philosophy, scale */}
-            MADIO develops and distributes design-led products across three verticals: furniture, architectural surface finishes, and precision building products. Our work is rooted in craft, material honesty, and the needs of contemporary Indian architecture.
-          </p>
-        </div>
-        <div className="flex flex-col space-y-6 md:pl-8 md:border-l border-[#EBE8E2]">
-          {[
-            { label: "Verticals", value: "Three" },
-            { label: "Base", value: "Hyderabad, India" },
-            { label: "Served",  value: "Architects & Developers" },
-          ].map((item) => (
-            <div key={item.label} className="flex items-baseline justify-between border-b border-[#EBE8E2] pb-4">
-              <span className="text-[10px] uppercase tracking-[0.2em] text-[#6B6B6B] font-sans">{item.label}</span>
-              <span className="text-sm font-serif font-light text-[#121212]">{item.value}</span>
-            </div>
-          ))}
-          <Link
-            to="/contact?source=general"
-            className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#C5A059] hover:text-[#121212] transition-colors duration-300 pt-2"
-          >
-            <span>Get in Touch</span>
-            <ArrowRight size={12} />
-          </Link>
-        </div>
-      </div>
-    </section>
-
-    {/* ================================================================
-        TAGLINE STRIP
-        ================================================================ */}
-    <section className="bg-[#C4B9A8] py-16 px-6 md:px-12">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-        <p className="text-2xl md:text-3xl font-serif font-light text-[#121212] leading-snug max-w-lg">
-          Built on craft.<br className="hidden md:block" /> Specified by architects.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4">
-          <Link
-            to="/furniture"
-            className="inline-flex items-center space-x-2 bg-[#C5A059] text-white px-8 py-3.5 text-xs uppercase tracking-[0.25em] font-sans font-medium hover:bg-[#4A5938] transition-all duration-300"
-          >
-            <span>View Madio Furniture</span>
-            <ArrowRight size={13} />
-          </Link>
-          <Link
-            to="/contact?source=general"
-            className="inline-flex items-center space-x-2 border border-[#121212] text-[#121212] px-8 py-3.5 text-xs uppercase tracking-[0.25em] font-sans font-medium hover:border-[#C5A059] hover:text-[#C5A059] transition-all duration-300"
-          >
-            <span>Enquire</span>
-            <ArrowRight size={13} />
-          </Link>
-        </div>
-      </div>
-    </section>
-
-  </div>
-);
+      </section>
+    </div>
+  );
+};

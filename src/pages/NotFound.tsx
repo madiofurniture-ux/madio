@@ -14,21 +14,23 @@ export const NotFound: React.FC = () => {
   );
 
   const links = [
-    { to: "/", label: "Madio Furniture" },
-    { to: "/map", label: "Madio Architectural Plasters" },
+    { to: "/", label: "MADIO home" },
+    { to: "/furniture", label: "Madio Furniture" },
+    { to: "/map", label: "Madio Architectural Plasters (MAP)" },
     { to: "/doors-windows", label: "Madio Doors and Windows" },
     { to: "/visit", label: "Book a visit" },
-    { to: "/contact?source=general", label: "Contact us" },
+    { to: "/contact", label: "Contact us" },
   ];
 
   return (
-    <section className="bg-[#F4F1EA] min-h-[70vh] flex items-center">
+    <section className="bg-charcoal text-white min-h-[80vh] flex items-center pt-24">
       <div className="max-w-3xl mx-auto px-6 py-24 md:py-32 text-center">
-        <p className="text-[11px] uppercase tracking-[0.3em] text-[#C5A059] font-sans font-semibold">Page not found</p>
-        <h1 className="mt-6 text-4xl md:text-5xl font-serif font-light text-[#121212]">
+        <p aria-hidden="true" className="font-serif font-light text-[120px] md:text-[180px] leading-none text-white/[0.06] select-none">404</p>
+        <p className="text-[11px] uppercase tracking-[0.3em] text-[#C5A059] font-sans font-medium -mt-10 md:-mt-14">Page not found</p>
+        <h1 className="mt-6 font-serif font-light text-5xl md:text-6xl leading-[1.05] text-white">
           We couldn't find <span className="italic text-[#C5A059]">that page.</span>
         </h1>
-        <p className="mt-6 text-sm md:text-base text-[#6B6B6B] font-light leading-relaxed">
+        <p className="mt-6 text-base md:text-lg text-white/70 font-light leading-relaxed">
           The link may be old or mistyped. Here are the places most visitors are looking for.
         </p>
         <ul className="mt-10 flex flex-wrap justify-center gap-3">
@@ -36,7 +38,7 @@ export const NotFound: React.FC = () => {
             <li key={l.to}>
               <Link
                 to={l.to}
-                className="inline-flex items-center gap-2 border border-[#121212] px-5 py-3 text-[11px] uppercase tracking-[0.2em] font-sans text-[#121212] hover:bg-[#121212] hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 border border-white/30 px-5 py-3 text-[11px] uppercase tracking-[0.2em] font-sans text-white hover:border-brand-gold hover:text-brand-gold transition-colors"
               >
                 {l.label} <ArrowRight size={13} />
               </Link>
@@ -47,7 +49,7 @@ export const NotFound: React.FC = () => {
           href={whatsappLink("Hello MADIO, I was looking for a page on your website and couldn't find it.")}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-8 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] font-sans text-[#6B6B6B] hover:text-[#121212]"
+          className="mt-8 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] font-sans text-white/60 hover:text-brand-gold"
         >
           <MessageCircle size={14} /> Or ask us on WhatsApp
         </a>

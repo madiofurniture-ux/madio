@@ -32,7 +32,7 @@ export const FurnitureHeader: React.FC = () => {
         <div className="max-w-7xl mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
 
           {/* Compound wordmark: MADIO / Furniture */}
-          <Link to="/" className="flex flex-col leading-none group">
+          <Link to="/furniture" className="flex flex-col leading-none group">
             <img
               src={madioLogo}
               alt="Madio Furniture"
@@ -50,7 +50,7 @@ export const FurnitureHeader: React.FC = () => {
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center space-x-8">
             {[
-              { to: "/",                  label: "All Furniture" },
+              { to: "/furniture",         label: "All Furniture" },
               { to: "/contact?source=furniture", label: "Enquire"       },
             ].map(({ to, label }) => (
               <Link
@@ -70,7 +70,7 @@ export const FurnitureHeader: React.FC = () => {
               <div className="absolute top-full right-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
                 <div className="bg-[#F4F1EA] border border-[#EBE8E2] shadow-lg py-2 min-w-[200px] text-left">
                   <Link to="/map" className="block px-5 py-2.5 text-[11px] font-sans tracking-[0.1em] uppercase font-light text-[#121212] hover:text-[#C5A059] hover:bg-[#F4F1EA]">
-                    MAP Finishes
+                    Madio Architectural Plasters (MAP)
                   </Link>
                   <Link to="/doors-windows" className="block px-5 py-2.5 text-[11px] font-sans tracking-[0.1em] uppercase font-light text-[#121212] hover:text-[#C5A059] hover:bg-[#F4F1EA]">
                     Doors &amp; Windows
@@ -100,7 +100,7 @@ export const FurnitureHeader: React.FC = () => {
               Madio Furniture
             </span>
             {[
-              { to: "/",           label: "All Furniture" },
+              { to: "/furniture",  label: "All Furniture" },
               { to: "/contact?source=furniture", label: "Enquire"       },
             ].map(({ to, label }) => (
               <Link
@@ -120,7 +120,7 @@ export const FurnitureHeader: React.FC = () => {
                 to="/map"
                 className="text-lg font-serif font-light text-white/75 hover:text-[#C5A059] transition-colors"
               >
-                MAP Finishes
+                Madio Architectural Plasters (MAP)
               </Link>
               <Link
                 to="/doors-windows"

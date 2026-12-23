@@ -1,292 +1,333 @@
-import React from "react";
-import { Link, useParams, Navigate } from "react-router-dom";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import {
-  furnitureCategories,
-  getProductsByCategory,
-  isFurnitureCategoryId,
-} from "../data/furniture";
-import type { FurnitureProduct } from "../data/furniture";
+import React, { useMemo, useState } from "react";
+import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
+import { ArrowRight, MessageCircle } from "lucide-react";
+import { furnitureCategories, isFurnitureCategoryId } from "../data/furniture";
+import { whatsappLink } from "../data/business";
 import { usePageMeta } from "../hooks/usePageMeta";
-import { responsiveImg, cld } from "../lib/image";
+import { cld } from "../lib/image";
 import { absoluteUrl, breadcrumbJsonLd } from "../lib/seo";
+import { Breadcrumbs } from "../components/furniture/Breadcrumbs";
+import { ProductTile } from "../components/furniture/ProductTile";
+import { FurnitureEnquiry } from "../components/furniture/FurnitureEnquiry";
+import {
+  FURNITURE_HOME,
+  categoryPath,
+  familiesIn,
+  familiesOf,
+  formatCount,
+  getCategory,
+  productPath,
+  productTitle,
+  typesIn,
+  visibleProducts,
+  withPhoto,
+} from "../components/furniture/catalog";
 
-const FURNITURE_ACCENT = "#C5A059";
+const PAGE_SIZE = 24;
 
-// Product card for the listing grid
-const ProductCard: React.FC<{ product: FurnitureProduct; categoryId: string }> = ({
-  product,
-  categoryId,
-}) => {
-  const imgSrc = product.images[0];
-  return (
-  <Link
-    to={`/furniture/${categoryId}/${product.id}`}
-    className="group flex flex-col overflow-hidden border border-[#EBE8E2] bg-white hover:border-[#C5A059]/30 transition-all duration-400 reveal-on-scroll"
-  >
-    {/* Image — real photo when available, placeholder otherwise */}
-    <div
-      className="relative h-44 overflow-hidden shrink-0"
-      style={{ backgroundColor: "#EBE8E2" }}
-    >
-      {imgSrc ? (
-        <img
-          {...responsiveImg(imgSrc, "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw", 500)}
-          alt={product.name}
-          loading="lazy"
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-        />
-      ) : (
-        <>
-          {/* TODO: client to provide licensed furniture photography */}
-          <div
-            className="absolute inset-0 opacity-[0.05]"
-            style={{
-              backgroundImage:
-                "repeating-linear-gradient(45deg, #C5A059 0, #C5A059 1px, transparent 0, transparent 50%)",
-              backgroundSize: "18px 18px",
-            }}
-          />
-          <span className="absolute bottom-3 left-3 text-[9px] font-mono text-[#6B6B6B] tracking-wider">
-            {product.sku}
-          </span>
-        </>
-      )}
-      <div className="absolute inset-0 bg-[#C5A059]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
-    </div>
+type SortKey = "newest" | "code";
 
-    {/* Card body */}
-    <div className="p-4 flex flex-col flex-grow">
-      {product.subcategory && (
-        <span
-          className="text-[8px] uppercase tracking-[0.25em] font-sans font-medium mb-1"
-          style={{ color: FURNITURE_ACCENT }}
-        >
-          {product.subcategory}
-        </span>
-      )}
-      <p className="text-sm font-serif font-light text-[#121212] group-hover:text-[#C5A059] transition-colors duration-300 mb-auto">
-        {product.name}
-      </p>
-      <div className="flex items-center justify-between mt-3 pt-3 border-t border-[#EBE8E2]">
-        <span className="text-[8px] uppercase tracking-[0.2em] font-sans text-[#6B6B6B]">
-          View Details
-        </span>
-        <ArrowRight
-          size={11}
-          className="text-[#C5A059] group-hover:translate-x-0.5 transition-transform duration-300"
-        />
-      </div>
-    </div>
-  </Link>
-  );
-};
-
-// Coming soon state for un-populated categories
-const ComingSoonState: React.FC<{ name: string }> = ({ name }) => (
-  <div className="py-32 text-center">
-    <div
-      className="w-8 h-[2px] mx-auto mb-8"
-      style={{ backgroundColor: FURNITURE_ACCENT }}
-    />
-    <h2 className="text-3xl font-serif font-light text-[#121212] mb-4">
-      {name}
-    </h2>
-    <p className="text-sm text-[#6B6B6B] font-light max-w-xs mx-auto mb-10 leading-relaxed">
-      This collection is being prepared. Enquire below and we'll get in touch when it's available.
-    </p>
-    <Link
-      to="/contact?source=furniture"
-      className="inline-flex items-center space-x-2 px-8 py-4 text-xs uppercase tracking-[0.25em] font-sans font-medium text-white transition-opacity hover:opacity-90"
-      style={{ backgroundColor: FURNITURE_ACCENT }}
-    >
-      <span>Enquire</span>
-      <ArrowRight size={12} />
-    </Link>
-  </div>
-);
+const chipClass = (active: boolean) =>
+  `shrink-0 px-4 py-2 text-[11px] uppercase tracking-[0.18em] border transition-colors duration-300 ${
+    active
+      ? "bg-charcoal border-charcoal text-white"
+      : "border-black/15 text-brand-black hover:border-brand-gold hover:text-brand-gold"
+  }`;
 
 export const FurnitureCategoryPage: React.FC = () => {
   const { category } = useParams<{ category: string }>();
-  const previewMeta =
-    category && isFurnitureCategoryId(category)
-      ? furnitureCategories.find((c) => c.id === category)
-      : undefined;
+  const meta = category && isFurnitureCategoryId(category) ? getCategory(category) : undefined;
+  const products = useMemo(() => (meta ? visibleProducts(meta) : []), [meta]);
+  const photographed = useMemo(() => withPhoto(products), [products]);
 
   usePageMeta(
-    previewMeta ? `${previewMeta.name} in Hyderabad | Madio Furniture` : "Madio Furniture",
-    previewMeta
-      ? `${previewMeta.description ? previewMeta.description.replace(/\.$/, "") + ". " : ""}See ${previewMeta.name.toLowerCase()} from Madio Furniture at the Experience Center in Kondapur, Hyderabad, open daily 10 AM to 8 PM, or enquire online.`
-      : "Madio Furniture — design-led furniture for residential and hospitality interiors.",
-    previewMeta
+    meta ? `${meta.name} in Hyderabad | Madio Furniture` : "Madio Furniture",
+    meta
+      ? `${meta.description ? meta.description.replace(/\.$/, "") + ". " : ""}Browse ${
+          products.length > 0 ? `${formatCount(products.length)} of ` : ""
+        }${meta.name.toLowerCase()} by reference code from Madio Furniture, then see them at the Experience Center in Kondapur, Hyderabad, open daily 10 AM to 8 PM.`
+      : "Madio Furniture: design-led furniture for residential and hospitality interiors.",
+    meta
       ? {
-          image: cld(getProductsByCategory(previewMeta.id).find((p) => p.images.length > 0)?.images[0], 1200),
+          image: cld(photographed[0]?.images[0], 1200),
           jsonLd: [
             breadcrumbJsonLd([
-              { name: "Madio Furniture", path: "/" },
-              { name: previewMeta.name, path: `/furniture/${previewMeta.id}` },
+              { name: "MADIO", path: "/" },
+              { name: "Madio Furniture", path: FURNITURE_HOME },
+              { name: meta.name, path: categoryPath(meta.id) },
             ]),
             {
               "@context": "https://schema.org",
               "@type": "ItemList",
-              name: `${previewMeta.name} by Madio Furniture`,
-              itemListElement: getProductsByCategory(previewMeta.id)
-                .filter((p) => p.images.length > 0)
-                .map((p, i) => ({
-                  "@type": "ListItem",
-                  position: i + 1,
-                  name: p.name,
-                  url: absoluteUrl(`/furniture/${previewMeta.id}/${p.id}`),
-                })),
+              name: `${meta.name} by Madio Furniture`,
+              numberOfItems: photographed.length,
+              itemListElement: photographed.map((p, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name: productTitle(p),
+                url: absoluteUrl(productPath(p)),
+              })),
             },
           ],
         }
-      : undefined
+      : undefined,
   );
 
-  // Unknown slug → redirect to landing
-  if (!category || !isFurnitureCategoryId(category)) {
-    return <Navigate to="/" replace />;
-  }
+  const [params, setParams] = useSearchParams();
+  // "Show more" count, reset whenever the category changes (the page stays
+  // mounted when moving between categories).
+  const [more, setMore] = useState<{ cat?: string; n: number }>({ cat: category, n: PAGE_SIZE });
+  const shown = more.cat === category ? more.n : PAGE_SIZE;
+  const setShown = (n: number) => setMore({ cat: category, n });
 
-  const meta = furnitureCategories.find((c) => c.id === category);
-  const products = getProductsByCategory(category);
+  const families = useMemo(() => familiesIn(products), [products]);
+  const types = useMemo(() => typesIn(products), [products]);
 
-  // isPopulated tracks the static PDF catalogue only (e.g. Bar Chairs is
-  // false because its 24 source images are unusable branded catalogue crops
-  // — not because the category is empty). For a category pulled back like
-  // that, show ONLY client-uploaded photos in the grid, never the hidden
-  // static catalogue; for a populated category, show everything merged.
-  //
-  // Sorted most-recently-uploaded first, by Cloudinary's own creation
-  // timestamp — not by product code — since code order isn't guaranteed to
-  // match real upload order. Anything with no photo at all (no createdAt —
-  // a migrated code whose photo was later deleted, or one that never had
-  // one) sorts to the end rather than clumping at an arbitrary position.
-  const visibleProducts = (meta?.isPopulated ? products : products.filter((p) => p.isClientUploaded))
-    .slice()
-    .sort((a, b) => {
-      if (!a.createdAt && !b.createdAt) return 0;
-      if (!a.createdAt) return 1;
-      if (!b.createdAt) return -1;
-      return a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0;
-    });
+  const material = families.some((f) => f.family.key === params.get("material")) ? params.get("material") : null;
+  const type = types.some((t) => t.name === params.get("type")) ? params.get("type") : null;
+  const sort: SortKey = params.get("sort") === "code" ? "code" : "newest";
 
-  // Beds and Bedside Tables (split into separate categories, but both still
-  // came from the same dense catalogue import) keep the tighter 6-column
-  // grid they've always used; every other category keeps its existing
-  // looser 4-column grid. Preserved as-is rather than unified, so this split
-  // doesn't visually change any category's existing layout.
-  const isDenseGrid = category === "beds" || category === "bedside-tables";
-  const gridClassName = isDenseGrid
-    ? "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3"
-    : "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4";
+  const filtered = useMemo(() => {
+    let list = products;
+    if (material) list = list.filter((p) => familiesOf(p).includes(material));
+    if (type) list = list.filter((p) => p.name.trim() === type);
+    if (sort === "code") list = list.slice().sort((a, b) => a.sku.localeCompare(b.sku, "en", { numeric: true }));
+    return list;
+  }, [products, material, type, sort]);
+
+  if (!meta) return <Navigate to={FURNITURE_HOME} replace />;
+
+  const update = (key: string, value: string | null) => {
+    const next = new URLSearchParams(params);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setParams(next, { replace: true, preventScrollReset: true });
+    setShown(PAGE_SIZE);
+  };
+
+  const showFilters = families.length > 1 || types.length > 1;
+  const otherCategories = furnitureCategories.filter((c) => c.id !== meta.id && withPhoto(visibleProducts(c)).length > 0);
 
   return (
-    <div className="bg-[#F4F1EA]">
-
-      {/* ── Header banner ── */}
-      <section className="relative bg-[#F4F1EA] pt-32 pb-14 px-6 md:px-12 overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-[0.04]"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(-45deg, #C5A059 0, #C5A059 1px, transparent 0, transparent 50%)",
-            backgroundSize: "20px 20px",
-          }}
-        />
-        <div className="relative z-10 max-w-7xl mx-auto">
-          <Link
-            to="/"
-            className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.2em] font-sans text-[#6B6B6B] hover:text-[#121212] transition-colors mb-10"
-          >
-            <ArrowLeft size={13} />
-            <span>All Furniture</span>
-          </Link>
-
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <div>
-              <span
-                className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium block mb-3"
-                style={{ color: FURNITURE_ACCENT }}
-              >
-                Madio Furniture
-              </span>
-              <h1 className="text-4xl md:text-6xl font-serif font-light text-[#121212] leading-tight">
-                {meta?.name}
+    <div className="bg-warm-white">
+      {/* ── Header ── */}
+      <section className="bg-warm-white pt-28 lg:pt-32 pb-10 border-b border-black/10">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <Breadcrumbs items={[{ name: "MADIO", to: "/" }, { name: "Furniture", to: FURNITURE_HOME }, { name: meta.name }]} />
+          <div className="mt-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+            <div className="max-w-3xl">
+              <p className="text-[11px] uppercase tracking-[0.3em] text-brand-gold font-medium">Madio Furniture</p>
+              <h1 className="mt-5 font-serif font-light text-5xl md:text-6xl lg:text-7xl leading-[1.05] text-brand-black">
+                {meta.name}
               </h1>
+              {meta.description && (
+                <p className="mt-6 text-base md:text-lg leading-relaxed text-brand-grey max-w-xl">{meta.description}</p>
+              )}
             </div>
-            {visibleProducts.length > 0 && (
-              <span className="text-xs font-sans text-[#6B6B6B] font-light pb-1">
-                {visibleProducts.length} piece{visibleProducts.length !== 1 ? "s" : ""}
-              </span>
+            {products.length > 0 && (
+              <div className="flex items-center gap-6">
+                <p className="font-serif text-2xl font-light text-brand-black whitespace-nowrap">{formatCount(products.length)}</p>
+                <a
+                  href="#enquire"
+                  className="inline-flex items-center gap-3 bg-charcoal text-white px-7 py-4 text-[11px] uppercase tracking-[0.2em] hover:bg-brand-gold hover:text-charcoal transition-colors duration-300"
+                >
+                  Enquire <ArrowRight size={13} aria-hidden="true" />
+                </a>
+              </div>
             )}
           </div>
 
-          {meta?.description && (
-            <p className="text-sm text-[#6B6B6B] font-light leading-relaxed max-w-xl mt-4">
-              {meta.description}
-            </p>
+          {/* Category switcher */}
+          <nav aria-label="Furniture categories" className="mt-10 -mx-6 px-6 lg:mx-0 lg:px-0 overflow-x-auto">
+            <ul className="flex gap-2 pb-1 min-w-max">
+              {furnitureCategories
+                .filter((c) => c.id === meta.id || withPhoto(visibleProducts(c)).length > 0)
+                .map((c) => (
+                  <li key={c.id}>
+                    <Link
+                      to={categoryPath(c.id)}
+                      aria-current={c.id === meta.id ? "page" : undefined}
+                      className={chipClass(c.id === meta.id)}
+                    >
+                      {c.name}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </nav>
+        </div>
+      </section>
+
+      {/* ── Grid ── */}
+      <section className="py-12 lg:py-16">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          {products.length === 0 ? (
+            <div className="py-24 text-center max-w-lg mx-auto">
+              <span className="block w-10 h-px bg-brand-gold mx-auto mb-8" aria-hidden="true" />
+              <h2 className="font-serif font-light text-4xl text-brand-black">Photos coming soon.</h2>
+              <p className="mt-5 text-base leading-relaxed text-brand-grey">
+                The {meta.name.toLowerCase()} collection is being photographed. Ask the team on WhatsApp or visit the
+                Experience Center in Kondapur to see what is available now.
+              </p>
+              <div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
+                <a
+                  href={whatsappLink(`Hello Madio Furniture, I'd like to know about your ${meta.name.toLowerCase()}.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-3 bg-charcoal text-white px-7 py-4 text-[11px] uppercase tracking-[0.2em] hover:bg-brand-gold hover:text-charcoal transition-colors"
+                >
+                  <MessageCircle size={14} aria-hidden="true" /> Ask on WhatsApp
+                </a>
+                <Link
+                  to="/visit"
+                  className="inline-flex items-center justify-center border border-brand-black/70 px-7 py-4 text-[11px] uppercase tracking-[0.2em] text-brand-black hover:border-brand-gold hover:text-brand-gold transition-colors"
+                >
+                  Book a visit
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <>
+              {/* Toolbar */}
+              <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 mb-8">
+                {showFilters ? (
+                  <div className="flex flex-col gap-3 min-w-0">
+                    {families.length > 1 && (
+                      <div className="flex items-center gap-2 overflow-x-auto -mx-6 px-6 lg:mx-0 lg:px-0" role="group" aria-label="Filter by material">
+                        <span className="shrink-0 mr-2 text-[11px] uppercase tracking-[0.2em] text-brand-grey">Material</span>
+                        <button type="button" className={chipClass(!material)} onClick={() => update("material", null)} aria-pressed={!material}>
+                          All
+                        </button>
+                        {families.map(({ family, count }) => (
+                          <button
+                            key={family.key}
+                            type="button"
+                            className={chipClass(material === family.key)}
+                            aria-pressed={material === family.key}
+                            onClick={() => update("material", material === family.key ? null : family.key)}
+                          >
+                            {family.label} <span className="opacity-60">{count}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                    {types.length > 1 && (
+                      <div className="flex items-center gap-2 overflow-x-auto -mx-6 px-6 lg:mx-0 lg:px-0" role="group" aria-label="Filter by type">
+                        <span className="shrink-0 mr-2 text-[11px] uppercase tracking-[0.2em] text-brand-grey">Type</span>
+                        <button type="button" className={chipClass(!type)} onClick={() => update("type", null)} aria-pressed={!type}>
+                          All
+                        </button>
+                        {types.map((t) => (
+                          <button
+                            key={t.name}
+                            type="button"
+                            className={chipClass(type === t.name)}
+                            aria-pressed={type === t.name}
+                            onClick={() => update("type", type === t.name ? null : t.name)}
+                          >
+                            {t.name} <span className="opacity-60">{t.count}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <p className="text-sm text-brand-grey">Every piece is listed with its reference code. Quote the code when you enquire.</p>
+                )}
+                <label className="flex items-center gap-3 shrink-0 text-[11px] uppercase tracking-[0.2em] text-brand-grey">
+                  Sort
+                  <select
+                    value={sort}
+                    onChange={(e) => update("sort", e.target.value === "code" ? "code" : null)}
+                    className="border border-black/15 bg-white px-3 py-2 text-[11px] uppercase tracking-[0.15em] text-brand-black focus:outline-none focus:border-brand-gold"
+                  >
+                    <option value="newest">Newest first</option>
+                    <option value="code">Reference code</option>
+                  </select>
+                </label>
+              </div>
+
+              <p className="sr-only" aria-live="polite">
+                {formatCount(filtered.length)} shown
+              </p>
+
+              {filtered.length === 0 ? (
+                <div className="py-20 text-center">
+                  <p className="font-serif text-3xl font-light text-brand-black">No pieces match these filters.</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setParams(new URLSearchParams(), { replace: true, preventScrollReset: true });
+                      setShown(PAGE_SIZE);
+                    }}
+                    className="mt-6 text-[11px] uppercase tracking-[0.2em] text-brand-gold underline underline-offset-4"
+                  >
+                    Clear filters
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <ul className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-5">
+                    {filtered.slice(0, shown).map((p, i) => (
+                      <li key={p.id}>
+                        <ProductTile product={p} eager={i < 4} />
+                      </li>
+                    ))}
+                  </ul>
+                  {filtered.length > shown && (
+                    <div className="mt-12 flex flex-col items-center gap-4">
+                      <p className="text-[11px] uppercase tracking-[0.2em] text-brand-grey">
+                        Showing {shown} of {filtered.length}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setShown(shown + PAGE_SIZE)}
+                        className="border border-brand-black/70 px-7 py-4 text-[11px] uppercase tracking-[0.2em] text-brand-black hover:border-brand-gold hover:text-brand-gold transition-colors"
+                      >
+                        Show more
+                      </button>
+                    </div>
+                  )}
+                </>
+              )}
+            </>
           )}
         </div>
       </section>
 
-      {/* ── Content area ── */}
-      <div className="max-w-7xl mx-auto px-6 md:px-12 py-16">
-
-        {visibleProducts.length === 0 ? (
-          // Nothing to show yet — neither catalogue nor client uploads
-          <ComingSoonState name={meta?.name ?? ""} />
-        ) : (
+      <FurnitureEnquiry
+        key={meta.id}
+        source={`furniture-${meta.id}`}
+        category={meta.name}
+        title={
           <>
-            {/* Catalogue note — explains placeholder state honestly */}
-            <div className="bg-[#F4F1EA] border border-[#EBE8E2] px-6 py-4 mb-10 flex items-start space-x-3">
-              <div
-                className="w-[2px] h-10 shrink-0 mt-0.5"
-                style={{ backgroundColor: FURNITURE_ACCENT }}
-              />
-              <p className="text-xs text-[#6B6B6B] font-light leading-relaxed">
-                Product photography and full specifications are being finalised. Browse reference codes below — our team can share detailed lookbooks and samples on request.
-              </p>
-            </div>
-
-            {/* TODO: add pagination when product count warrants it */}
-            <div className={gridClassName}>
-              {visibleProducts.map((p) => (
-                <ProductCard key={p.id} product={p} categoryId={category} />
-              ))}
-            </div>
-
-            {/* CTA strip */}
-            <div className="border-t border-[#EBE8E2] mt-16 pt-10 flex flex-col sm:flex-row gap-4 items-start">
-              <Link
-                to={`/contact?source=furniture&category=${category}`}
-                className="inline-flex items-center space-x-2 px-8 py-4 text-xs uppercase tracking-[0.25em] font-sans font-medium text-white hover:opacity-90 transition-opacity"
-                style={{ backgroundColor: FURNITURE_ACCENT }}
-              >
-                {/* Commerce extension point: when e-commerce is enabled, add "Shop Now" /
-                    cart action here. product.price is already typed — just populate when ready. */}
-                <span>Request a Quote</span>
-                <ArrowRight size={13} />
-              </Link>
-              <Link
-                to="/visit"
-                className="inline-flex items-center space-x-2 px-8 py-4 text-xs uppercase tracking-[0.25em] font-sans font-medium border border-[#C5A059] text-[#121212] hover:bg-[#C5A059] hover:text-white transition-all duration-300"
-              >
-                <span>Book a Visit</span>
-              </Link>
-              <Link
-                to="/"
-                className="inline-flex items-center space-x-2 px-8 py-4 text-xs uppercase tracking-[0.25em] font-sans font-medium border border-[#EBE8E2] text-[#6B6B6B] hover:border-[#121212] hover:text-[#121212] transition-all duration-300"
-              >
-                <ArrowLeft size={13} />
-                <span>All Categories</span>
-              </Link>
-            </div>
+            Like something in <span className="italic text-brand-gold">{meta.name.toLowerCase()}?</span>
           </>
-        )}
+        }
+        intro="Note the reference codes of the pieces you like and send them with your enquiry. The team will reply with details, options and a quotation, or set a time for you to see them at the Experience Center."
+      />
 
-      </div>
+      {/* ── Other categories ── */}
+      {otherCategories.length > 0 && (
+        <section className="bg-white border-t border-black/10 py-16 lg:py-20">
+          <div className="mx-auto max-w-7xl px-6 lg:px-10">
+            <p className="text-[11px] uppercase tracking-[0.3em] text-brand-gold font-medium">Keep browsing</p>
+            <ul className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-px bg-black/10 border border-black/10">
+              {otherCategories.map((c) => (
+                <li key={c.id} className="bg-white">
+                  <Link
+                    to={categoryPath(c.id)}
+                    className="group flex items-center justify-between gap-3 px-5 py-5 font-serif text-xl font-light text-brand-black hover:text-brand-gold transition-colors"
+                  >
+                    <span>{c.name}</span>
+                    <ArrowRight size={13} aria-hidden="true" className="shrink-0 text-brand-gold transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
     </div>
   );
 };

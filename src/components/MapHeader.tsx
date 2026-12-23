@@ -1,132 +1,141 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Menu, X, ArrowRight } from "lucide-react";
-import mapLogo from "../assets/map-logo.png";
+import { Menu, X, ArrowRight, ChevronDown } from "lucide-react";
+// Official MAP logo (Drive "MADIO Brand Logos (Official)"), white on the charcoal bar.
+import mapLogo from "../assets/brand/map-logo-white.webp";
+import { EXPERIENCE_CENTER, PHONES } from "../data/business";
+
+const NAV = [
+  { path: "/map/products", label: "Collections" },
+  { path: "/map/gallery", label: "Gallery" },
+  { path: "/map/colors", label: "Colours" },
+  { path: "/map/stencils", label: "Stencils" },
+  { path: "/map/about", label: "About" },
+  { path: "/visit", label: "Visit" },
+];
+
+const OTHER = [
+  { to: "/", label: "Madio Furniture" },
+  { to: "/doors-windows", label: "Madio Doors & Windows" },
+];
 
 export const MapHeader: React.FC = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [location]);
+  // Only the MAP landing has a dark full-bleed hero under the bar.
+  const overHero = location.pathname.replace(/\/$/, "") === "/map";
 
-  const navLinks = [
-    { path: "/map",          label: "Home" },
-    { path: "/map/about",    label: "About" },
-    { path: "/map/products", label: "Collections" },
-    { path: "/map/gallery",  label: "Texture Gallery" },
-    { path: "/map/stencils", label: "Stencils" },
-    { path: "/map/colors",   label: "Color Library" },
-    { path: "/contact?source=map",  label: "Contact" },
-  ];
+  useEffect(() => setOpen(false), [location]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out ${
-          isScrolled || isMobileMenuOpen
-            ? "py-4 bg-[#F4F1EA]/95 backdrop-blur-md shadow-sm border-b border-[#EBE8E2]"
-            : "py-7 bg-transparent"
+        className={`fixed top-0 inset-x-0 z-50 h-16 transition-colors duration-500 ${
+          scrolled || open || !overHero ? "bg-charcoal/95 backdrop-blur-md border-b border-white/10" : "bg-gradient-to-b from-charcoal/80 to-charcoal/0"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-          {/* Logo */}
-          <Link to="/map" className="select-none cursor-pointer shrink-0">
-            <img src={mapLogo} alt="MAP" className="h-7 md:h-[34px] w-auto" />
+        <div className="mx-auto max-w-7xl px-6 lg:px-10 h-full flex items-center justify-between gap-6">
+          <Link to="/map" className="shrink-0" aria-label="Madio Architectural Plasters (MAP) home">
+            <img src={mapLogo} alt="Madio Architectural Plasters (MAP)" width={1400} height={416} className="h-8 w-auto" />
           </Link>
 
-          {/* Right Slot: Switcher, CTA, and Menu Toggle */}
-          <div className="flex items-center space-x-6 md:space-x-8 shrink-0">
-            {/* Switch Vertical dropdown */}
-            <div className="hidden md:block relative group py-2 -my-2">
-              <span className="text-[11px] tracking-[0.15em] uppercase font-sans text-[#6B6B6B] hover:text-[#C5A059] transition-colors cursor-pointer select-none">
-                Switch Vertical
-              </span>
-              <div className="absolute top-full right-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                <div className="bg-[#F4F1EA] border border-[#EBE8E2] shadow-lg py-2 min-w-[200px] text-left">
-                  <Link to="/" className="block px-5 py-2.5 text-[11px] font-sans tracking-[0.1em] uppercase font-light text-[#121212] hover:text-[#C5A059] hover:bg-[#F4F1EA]">
-                    Madio Furniture
-                  </Link>
-                  <Link to="/doors-windows" className="block px-5 py-2.5 text-[11px] font-sans tracking-[0.1em] uppercase font-light text-[#121212] hover:text-[#C5A059] hover:bg-[#F4F1EA]">
-                    Doors &amp; Windows
-                  </Link>
+          <nav aria-label="MAP" className="hidden lg:flex items-center gap-7">
+            {NAV.map((l) => (
+              <NavLink
+                key={l.path}
+                to={l.path}
+                className={({ isActive }) =>
+                  `text-[11px] uppercase tracking-[0.2em] transition-colors ${isActive ? "text-brand-gold" : "text-white/75 hover:text-white"}`
+                }
+              >
+                {l.label}
+              </NavLink>
+            ))}
+            <div className="relative group">
+              <button type="button" className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.2em] text-white/60 hover:text-white">
+                MADIO <ChevronDown size={12} aria-hidden="true" />
+              </button>
+              <div className="absolute right-0 top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity">
+                <div className="bg-charcoal border border-white/10 py-2 min-w-[220px]">
+                  {OTHER.map((o) => (
+                    <Link key={o.to} to={o.to} className="block px-5 py-2.5 text-[11px] uppercase tracking-[0.15em] text-white/75 hover:text-brand-gold">
+                      {o.label}
+                    </Link>
+                  ))}
                 </div>
               </div>
             </div>
+          </nav>
 
-            {/* Request Quote button */}
+          <div className="flex items-center gap-4">
             <Link
               to="/contact?source=map"
-              className="hidden md:flex items-center space-x-2 border border-[#C5A059]/60 px-6 py-2.5 text-xs tracking-[0.2em] uppercase font-sans text-[#121212] hover:bg-[#C5A059] hover:text-white hover:border-[#C5A059] transition-all duration-300"
+              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] bg-brand-gold text-charcoal hover:bg-white transition-colors"
             >
-              <span>Request Quote</span>
-              <ArrowRight size={14} />
+              Request a quote <ArrowRight size={13} />
             </Link>
-
-            {/* Hamburger Button (Always Visible) */}
             <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-[#121212] hover:text-[#C5A059] transition-colors focus:outline-none p-2 -mr-2"
-              aria-label="Toggle Menu"
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              className="lg:hidden p-2 -mr-2 text-white"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
             >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {open ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Full-screen Overlay Menu (Always Used) */}
+      {/* Mobile menu */}
       <div
-        className={`fixed inset-0 z-40 bg-[#F4F1EA] transition-all duration-500 ease-in-out flex flex-col pt-24 md:pt-28 ${
-          isMobileMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-full pointer-events-none"
+        className={`lg:hidden fixed inset-0 z-40 bg-charcoal text-white pt-16 transition-opacity duration-300 ${
+          open ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
+        aria-hidden={!open}
       >
-        <div className="flex-1 overflow-y-auto px-6 md:px-20 py-8 flex flex-col items-center justify-center text-center space-y-6 md:space-y-8 max-h-[80vh]">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              end={link.path === "/map"}
-              className={({ isActive }) =>
-                `text-2xl md:text-4xl font-serif tracking-[0.05em] font-light transition-all duration-300 ${
-                  isActive ? "text-[#C5A059] border-b border-[#C5A059] pb-1" : "text-[#121212] hover:text-[#C5A059]"
-                }`
-              }
-            >
-              {link.label}
+        <nav aria-label="MAP mobile" className="mx-auto max-w-7xl px-6 py-10 flex flex-col gap-5">
+          <NavLink to="/map" end className={({ isActive }) => `font-serif font-light text-3xl ${isActive ? "text-brand-gold" : "text-white"}`}>
+            MAP home
+          </NavLink>
+          {NAV.map((l) => (
+            <NavLink key={l.path} to={l.path} className={({ isActive }) => `font-serif font-light text-3xl ${isActive ? "text-brand-gold" : "text-white"}`}>
+              {l.label}
             </NavLink>
           ))}
-          
-          <div className="pt-6 border-t border-[#EBE8E2] w-full max-w-xs flex flex-col space-y-3">
-            <span className="text-[9px] uppercase tracking-[0.25em] text-[#C5A059] font-sans font-semibold">
-              Other Verticals
-            </span>
-            <Link
-              to="/"
-              className="text-lg font-serif font-light text-[#121212] hover:text-[#C5A059] transition-colors"
-            >
-              Madio Furniture
-            </Link>
-            <Link
-              to="/doors-windows"
-              className="text-lg font-serif font-light text-[#121212] hover:text-[#C5A059] transition-colors"
-            >
-              Doors &amp; Windows
-            </Link>
+          <Link to="/contact?source=map" className="mt-4 inline-flex items-center justify-center gap-2 px-7 py-4 text-[11px] uppercase tracking-[0.2em] bg-brand-gold text-charcoal">
+            Request a quote <ArrowRight size={13} />
+          </Link>
+          <div className="mt-6 pt-6 border-t border-white/10 flex flex-col gap-3">
+            <span className="text-[10px] uppercase tracking-[0.3em] text-brand-gold">Other MADIO brands</span>
+            {OTHER.map((o) => (
+              <Link key={o.to} to={o.to} className="text-lg font-serif font-light text-white/80">
+                {o.label}
+              </Link>
+            ))}
           </div>
-        </div>
-        <div className="p-8 md:p-12 border-t border-[#EBE8E2] bg-[#F4F1EA]/60 shrink-0 text-center">
-          <p className="text-xs text-[#121212] font-light">Kondapur, Hyderabad, India</p>
-          <p className="text-xs text-[#121212] font-light mt-1">+91 99486 01899</p>
-        </div>
+          <p className="mt-6 text-xs text-white/50 leading-relaxed">
+            {EXPERIENCE_CENTER.locality} · {EXPERIENCE_CENTER.hours}
+            <br />
+            <a href={`tel:${PHONES[0].tel}`} className="hover:text-white">{PHONES[0].label}</a>
+          </p>
+        </nav>
       </div>
     </>
   );

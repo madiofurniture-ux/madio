@@ -10,6 +10,7 @@ const page = <T extends Record<string, React.ComponentType>>(
   name: keyof T,
 ) => lazy(() => load().then((m) => ({ default: m[name] })));
 
+const MadioHome = page(() => import("./pages/MadioHome"), "MadioHome");
 const FurnitureLanding = page(() => import("./pages/FurnitureLanding"), "FurnitureLanding");
 const FurnitureCategoryPage = page(() => import("./pages/FurnitureCategoryPage"), "FurnitureCategoryPage");
 const FurnitureProductDetail = page(() => import("./pages/FurnitureProductDetail"), "FurnitureProductDetail");
@@ -51,8 +52,8 @@ export const AppRoutes: React.FC = () => (
 
       {/* All pages share the unified MadioLayout which includes the vertical switcher header */}
       <Route element={<MadioLayout />}>
-        {/* Flagship Furniture Homepage */}
-        <Route index element={<FurnitureLanding />} />
+        {/* Group home: all three divisions, Experience Center, enquiry */}
+        <Route index element={<MadioHome />} />
 
         {/* Contact Page */}
         <Route path="contact" element={<Contact />} />
@@ -65,7 +66,7 @@ export const AppRoutes: React.FC = () => (
 
         {/* Furniture Subpages */}
         <Route path="furniture">
-          <Route index element={<Navigate to="/" replace />} />
+          <Route index element={<FurnitureLanding />} />
           <Route path=":category" element={<FurnitureCategoryPage />} />
           <Route path=":category/:productId" element={<FurnitureProductDetail />} />
         </Route>
