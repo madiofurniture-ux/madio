@@ -56,7 +56,7 @@ export const SlidingWindow3D: React.FC = () => {
   const [systemId, setSystemId] = useState(systems[0]?.id ?? "");
   const [finishId, setFinishId] = useState<(typeof FINISHES)[number]["id"]>("black");
   const [tracksPick, setTracksPick] = useState(2);
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState(0.4);
   const [state, setState] = useState<"poster" | "loading" | "ready" | "failed">("poster");
   const s = systems.find((x) => x.id === systemId) ?? systems[0];
   const tracks = s?.specs.trackWidth?.threeTrack ? tracksPick : 2;

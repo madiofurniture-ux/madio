@@ -26,14 +26,14 @@ export interface SlidingScene {
   dispose(): void;
 }
 
-const WALL = 0xf1ede6;
+const WALL = 0xe4ddd2;
 
 export function createSlidingScene(container: HTMLElement, backdropUrl: string, initial: SceneSpec): SlidingScene {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 0.95;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   container.appendChild(renderer.domElement);
@@ -48,24 +48,24 @@ export function createSlidingScene(container: HTMLElement, backdropUrl: string, 
   const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = envTex;
 
-  const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 60);
-  camera.position.set(0.9, 1.45, 4.6);
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 60);
+  camera.position.set(0.7, 1.4, 3.7);
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.set(0, 1.25, 0);
   controls.enablePan = false;
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
-  controls.minDistance = 2.2;
-  controls.maxDistance = 6.5;
-  controls.minAzimuthAngle = -0.75;
-  controls.maxAzimuthAngle = 0.75;
+  controls.minDistance = 1.8;
+  controls.maxDistance = 5.2;
+  controls.minAzimuthAngle = -0.6;
+  controls.maxAzimuthAngle = 0.6;
   controls.minPolarAngle = 1.15;
   controls.maxPolarAngle = 1.72;
   controls.update();
 
   // ---------- lights ----------
-  scene.add(new THREE.HemisphereLight(0xfff7ea, 0x8a7f72, 0.55));
+  scene.add(new THREE.HemisphereLight(0xfff3e2, 0x6e6458, 0.38));
   const sun = new THREE.DirectionalLight(0xfff1dc, 1.6);
   sun.position.set(-2.5, 4, -5);
   sun.castShadow = true;
@@ -76,14 +76,14 @@ export function createSlidingScene(container: HTMLElement, backdropUrl: string, 
   sun.shadow.camera.bottom = -1;
   sun.shadow.bias = -0.0004;
   scene.add(sun);
-  const fill = new THREE.PointLight(0xffe3b8, 6, 9, 2);
+  const fill = new THREE.PointLight(0xffdcae, 4, 8, 2);
   fill.position.set(0, 2.9, 2.2);
   scene.add(fill);
 
   // ---------- static room ----------
   const room = new THREE.Group();
   scene.add(room);
-  const floorMat = new THREE.MeshStandardMaterial({ color: 0xd9d1c3, roughness: 0.22, metalness: 0.0 });
+  const floorMat = new THREE.MeshStandardMaterial({ color: 0xbfae96, roughness: 0.3, metalness: 0.0 });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 10), floorMat);
   floor.rotation.x = -Math.PI / 2;
   floor.position.set(0, 0, 3);
@@ -113,13 +113,13 @@ export function createSlidingScene(container: HTMLElement, backdropUrl: string, 
   const aluMat = new THREE.MeshPhysicalMaterial({ color: initial.finish, metalness: 0.55, roughness: 0.38, clearcoat: 0.35, clearcoatRoughness: 0.4 });
   const gasketMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.8 });
   const glassMat = new THREE.MeshPhysicalMaterial({
-    color: 0xf2f8f7,
+    color: 0xd7e8e2,
     metalness: 0,
-    roughness: 0.02,
-    transmission: 1,
+    roughness: 0.03,
+    transmission: 0.9,
     thickness: 0.02,
     ior: 1.52,
-    envMapIntensity: 1.4,
+    envMapIntensity: 2.2,
     transparent: true,
     opacity: 1,
     specularIntensity: 1,
@@ -159,13 +159,17 @@ export function createSlidingScene(container: HTMLElement, backdropUrl: string, 
 
     // Wall with the opening (wall plane at z = 0, frame sits in its reveal).
     const wallT = 0.23;
-    const span = 12;
+    const span = 8;
     const wallH = 3.2;
     const sideW = (span - W) / 2 - F;
     box(sideW, wallH, wallT, wallMat, -(W / 2 + F + sideW / 2), wallH / 2, 0, built);
     box(sideW, wallH, wallT, wallMat, W / 2 + F + sideW / 2, wallH / 2, 0, built);
     const headH = wallH - (H + F * 2 + sill);
     if (headH > 0) box(W + F * 2, headH, wallT, wallMat, 0, H + F * 2 + sill + headH / 2, 0, built);
+    // Side walls close the room at the widest viewing angles.
+    const depth = 8;
+    box(wallT, wallH, depth, wallMat, -span / 2, wallH / 2, depth / 2, built);
+    box(wallT, wallH, depth, wallMat, span / 2, wallH / 2, depth / 2, built);
     // Ceiling, with a warm cove line along the wall.
     const ceil = new THREE.Mesh(new THREE.PlaneGeometry(span, 8), ceilMat);
     ceil.rotation.x = Math.PI / 2;
