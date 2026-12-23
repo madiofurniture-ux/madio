@@ -27,7 +27,7 @@ const slidingSystemIds = [
 export const DWSliding: React.FC = () => {
   usePageMeta(
     "Aluminium Sliding Windows & Sliding Doors in Hyderabad | Madio Doors & Windows",
-    `Aluminium sliding windows and sliding doors in Hyderabad: 2-track, 3-track with mosquito mesh, centre-opening, lift & slide and slim-line, measured and installed by Madio, with a ${warrantyText} warranty per system.`,
+    `Aluminium sliding windows and sliding doors in Hyderabad: 2-track, 3-track with mosquito mesh, centre-opening, concealed-frame and slim-line, measured and installed by Madio, with a ${warrantyText} warranty per system.`,
     {
       jsonLd: [
         breadcrumbJsonLd([
@@ -70,7 +70,7 @@ export const DWSliding: React.FC = () => {
             Aluminium sliding windows and doors, <span className="italic text-[#C5A059]">sized to your openings.</span>
           </>
         }
-        intro="A sliding window or door opens without swinging into the room, so furniture can sit close and the glass can be wide. Here is every way we offer one, from a simple 2-track bedroom window to a lift & slide door across a whole living room, so you can pick what suits each room."
+        intro="A sliding window or door opens without swinging into the room, so furniture can sit close and the glass can be wide. Here is every way we offer one, from a simple 2-track bedroom window to a concealed-frame door across a whole living room, so you can pick what suits each room."
       >
         <nav aria-label="On this page" className="mt-10 flex flex-wrap gap-2">
           {[
@@ -116,7 +116,7 @@ export const DWSliding: React.FC = () => {
           <SectionHeading
             eyebrow="Sliding Doors"
             title="Aluminium sliding doors for balconies, terraces and gardens."
-            intro="From a two-panel balcony door to a lift & slide door that opens a living room to the garden. Larger doors use thicker toughened glass or double-glazed units, on heavy-duty rollers with proper locks."
+            intro="From a two-panel balcony door to a floor-to-ceiling sliding door that opens a living room to the garden. Larger doors take thicker glass, up to 38 mm on the Imperial Slim, on rollers rated up to 500 kg with multi-point locks."
           />
           <OpeningTypeGrid items={slidingDoorTypes} />
           <p className="mt-8 text-sm text-[#6B6B6B] font-light leading-relaxed max-w-2xl">
@@ -138,7 +138,7 @@ export const DWSliding: React.FC = () => {
           <SectionHeading
             eyebrow="Sliding Systems"
             title="Eight sliding systems, from concealed-frame glass walls to everyday windows."
-            intro={`Each opening type above is built on one of these aluminium systems, in 6063 alloy, with a ${warrantyText} warranty per system written down at handover. Open a system to see its full specification.`}
+            intro={`Each opening type above is built on one of these aluminium systems, with a ${warrantyText} warranty per system written down at handover. Open a system to see its full specification.`}
           />
           <SystemPicks
             ids={slidingSystemIds}

@@ -56,7 +56,7 @@ export const mapFaqs: Faq[] = [
 export const dwFaqs: Faq[] = [
   {
     q: "What door and window systems does Madio offer?",
-    a: "Madio Doors and Windows offers architectural aluminium systems: ultra-slim sliding systems, casement doors and windows, large-format glazing, folding systems, glass partitions and motorised integrated blinds, with imported European hardware.",
+    a: "Madio Doors and Windows offers architectural aluminium systems: ultra-slim sliding systems, casement doors and windows, large-format glazing, folding systems, glass partitions and motorised integrated blinds, with premium-grade hardware that undergoes strict testing.",
   },
   {
     q: "What warranty comes with Madio aluminium doors and windows?",
@@ -182,11 +182,11 @@ export const visitFaqs: Faq[] = [
 export const sustainabilityFaqs: Faq[] = [
   {
     q: "Are Madio aluminium doors and windows recyclable?",
-    a: "Yes. Madio Doors and Windows systems are made in 6063-T5 architectural-grade aluminium, which is 100% recyclable without loss of quality.",
+    a: "Yes. Madio Doors and Windows systems are made in aluminium, which is recyclable. Aluminium is also non-combustible, resists rust and corrosion, and does not fade, warp or peel, so frames last a long time before they need replacing.",
   },
   {
     q: "Do Madio windows help keep rooms cooler?",
-    a: "Thermal-break technology limits heat transfer through the frame, and every Madio system accepts single, double-glazed (DGU) or laminated glass, so sun-facing openings can be specified with double glazing.",
+    a: "Aluminium frames give good insulation, and how comfortable a room stays depends mostly on the glass chosen. Glass is chosen for each opening, so for sun-facing openings Madio can specify glass for heat and noise within each system's glass range (from 4 mm up to 38 mm, by system).",
   },
   {
     q: "Which Madio Architectural Plasters finishes are low-VOC?",

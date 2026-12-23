@@ -19,6 +19,7 @@ import { usePageMeta } from "../hooks/usePageMeta";
 import { breadcrumbJsonLd, faqJsonLd } from "../lib/seo";
 import { dwFaqs } from "../data/faqs";
 import { FaqSection } from "../components/FaqSection";
+import { SlidingWindow3D } from "../components/dw/SlidingWindow3D";
 import { ScrollCue } from "../components/ScrollCue";
 import {
   DW_BASE,
@@ -44,18 +45,18 @@ const heroPhoto = dwAsset("project-luxury-residence-sliding");
 // "manufacturer" framing and the blanket 15-Year Warranty claim.
 const whyPoints = [
   `Slim aluminium profiles, with interlock sightlines as narrow as ${dwMinInterlock}, so you see more of the view and less of the frame.`,
-  "Imported European hardware on every system, so a door still slides smoothly years after the day it was fitted.",
+  "Premium-grade hardware that undergoes strict testing, with multi-point locking, so a door still slides smoothly and silently years after the day it was fitted.",
   "One team from the first drawing to the last adjustment: shop drawings for your approval, then installation on site.",
-  "Finishes to suit the design: powder-coat in any RAL shade, or bright and matte anodised profiles.",
+  "Finishes to suit the design: a powder-coated finish in a wide range of colour options, applied in-house by our production partner.",
   `A ${DW_WARRANTY.replace(" Years", "-year")} warranty on each system, written down for you at handover.`,
 ];
 
 // Lead proof points for the hero, per the brand brief: ultra-slim profiles,
-// imported hardware, warranty.
+// scale, wind load, warranty (all from the current catalogue).
 const heroProofPoints = [
   { figure: dwMinInterlock, label: "Ultra-slim interlock" },
   { figure: dwMaxHeight, label: "Max window height" },
-  { figure: "Imported", label: "European hardware" },
+  { figure: "3.8 kPa", label: "Wind load rating" },
   { figure: DW_WARRANTY, label: "Warranty per system" },
 ];
 
@@ -133,7 +134,7 @@ const CategoryCard: React.FC<{ cat: DWCategoryMeta; index: number }> = ({ cat, i
 export const DoorsWindows: React.FC = () => {
   usePageMeta(
     "Aluminium Windows & Doors in Hyderabad | Madio Doors & Windows",
-    "Aluminium sliding windows and doors, casement windows, mosquito mesh options, glass partitions and motorised blinds, measured and installed across Hyderabad, with imported European hardware and a " + DW_WARRANTY.replace(" Years", "-year") + " warranty per system.",
+    "Aluminium sliding windows and doors, casement windows, mosquito mesh options, glass partitions and motorised blinds, measured and installed across Hyderabad, with premium-grade, tested hardware and a " + DW_WARRANTY.replace(" Years", "-year") + " warranty per system.",
     {
       jsonLd: [
         breadcrumbJsonLd([
@@ -224,8 +225,7 @@ export const DoorsWindows: React.FC = () => {
       </div>
     </section>
 
-    {/* "Try a sliding system" configurator taken off the page on the owner's request
-        (Dec 23): to come back only as a professional, drawing-led version. */}
+    <SlidingWindow3D />
 
     {/* ================================================================
         ABOUT — reworded to remove the "premium manufacturer" claim.
@@ -258,7 +258,7 @@ export const DoorsWindows: React.FC = () => {
         <Link to={`${DW_BASE}/sliding-windows-doors`} className="group block border border-[#EBE8E2] p-8 hover:border-[#C5A059] transition-colors">
           <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium text-[#C5A059]">Sliding</span>
           <h2 className="text-xl font-serif font-light text-[#121212] mt-3 mb-3">Aluminium sliding windows &amp; doors</h2>
-          <p className="text-sm text-[#6B6B6B] font-light leading-relaxed mb-4">2-track, 3-track, centre-opening, lift &amp; slide and slim-line sliding, with the system that suits each opening.</p>
+          <p className="text-sm text-[#6B6B6B] font-light leading-relaxed mb-4">2-track, 3-track, centre-opening, concealed-frame and slim-line sliding, with the system that suits each opening.</p>
           <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-[#121212] group-hover:text-[#C5A059]">See sliding types <ArrowRight size={11} /></span>
         </Link>
         <Link to={`${DW_BASE}/mosquito-mesh`} className="group block border border-[#EBE8E2] p-8 hover:border-[#C5A059] transition-colors">
@@ -398,7 +398,7 @@ export const DoorsWindows: React.FC = () => {
     </section>
 
     {/* ================================================================
-        PERFORMANCE — acoustic, thermal and wind load, per the brand brief.
+        PERFORMANCE — wind load, sightline and scale, per the brand brief.
         Figures come from the catalogue data in doorsWindows.ts.
         ================================================================ */}
     <section className="border-t border-[#EBE8E2] bg-[#121212] py-20 px-6 md:px-12">
@@ -407,7 +407,7 @@ export const DoorsWindows: React.FC = () => {
           Technical Performance
         </span>
         <h2 className="text-3xl md:text-5xl font-serif font-light text-white leading-tight mb-12">
-          Quiet, temperate, <span className="italic font-normal text-[#C5A059]">unmoved.</span>
+          Slim, strong, <span className="italic font-normal text-[#C5A059]">unmoved.</span>
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#2A2A2A]">
           {dwPerformanceHighlights.map((h) => (
@@ -463,6 +463,9 @@ export const DoorsWindows: React.FC = () => {
             </Link>
             <Link to={`${DW_BASE}/resources`} className="text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-[#121212] hover:text-[#C5A059] inline-flex items-center gap-1.5">
               Technical resources <ArrowRight size={11} />
+            </Link>
+            <Link to={`${DW_BASE}/resources#guide`} className="text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-[#121212] hover:text-[#C5A059] inline-flex items-center gap-1.5">
+              Expert specification guide <ArrowRight size={11} />
             </Link>
           </div>
         </div>

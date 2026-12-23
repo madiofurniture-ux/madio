@@ -15,7 +15,6 @@ import { imperialOf } from "../lib/units";
 import { systemFaqs } from "../data/dwSystemFaqs";
 import { FaqSection } from "../components/FaqSection";
 import { ExperienceCenterBand } from "../components/ExperienceCenterBand";
-import { madioProcess } from "../data/doorsWindows";
 import { DW_BASE, dwApplicationGroups, hasPublicPage, resourcesForSystem, dwResources } from "../data/dwArchitect";
 import { ConsultBand } from "../components/dw/DWUI";
 import { Elevation, elevationFor } from "../components/dw/Elevation";
@@ -344,8 +343,9 @@ export const DoorsWindowsDetail: React.FC = () => {
                 <div className="flex items-start space-x-3 bg-[#F4F1EA] border border-[#EBE8E2] p-5">
                   <CheckCircle size={16} style={{ color: DW_ACCENT }} className="shrink-0 mt-0.5" />
                   <p className="text-xs text-[#6B6B6B] font-light leading-relaxed">
-                    {system.specs.warranty} Warranty.{" "}
-                    {isPartition ? "Powder-coated finish." : "Custom RAL powder-coat and anodized finishes available on request."}
+                    {isPartition
+                      ? `${system.specs.warranty} Warranty. Powder-coated finish.`
+                      : `${system.specs.warranty} warranty, documented at handover.`}
                   </p>
                 </div>
               )}
@@ -372,49 +372,56 @@ export const DoorsWindowsDetail: React.FC = () => {
         )}
       </div>
 
-      {/* ── Options, installation and documentation (populated systems) ── */}
-      {meta.isPopulated && system && (
+      {/* ── Options and documentation (populated systems) ── */}
+      {meta.isPopulated && system && (() => {
+        const { specs } = system;
+        const sizeLine =
+          specs.maxHeight && specs.maxWidth
+            ? `${system.id === "bifold" ? "Panels" : "Shutters"} up to ${specs.maxHeight.replace(/\s*mm$/, "")} × ${specs.maxWidth}`
+            : specs.maxHeight
+              ? `Shutters up to ${specs.maxHeight} high`
+              : specs.maxWidth && `Shutters up to ${specs.maxWidth} wide`;
+        const configLine =
+          system.family === "casement"
+            ? "Openable casement"
+            : system.id === "bifold"
+              ? "Folding panels 500 – 900 mm wide, stacked to one side"
+              : specs.trackWidth?.threeTrack
+                ? "2-track and 3-track sliding"
+                : specs.trackWidth?.twoTrack
+                  ? "2-track sliding"
+                  : undefined;
+        const blocks = (isPartition
+          ? [
+              { title: "Glass", lines: [specs.glassThickness && `${specs.glassThickness} glass`, system.tagline] },
+              { title: "Profile", lines: system.specRows.filter((r) => /profile|board|configuration/i.test(r.label)).map((r) => `${r.label}: ${r.value}`) },
+              { title: "Finish", lines: ["Powder coated"] },
+              {
+                title: "Options",
+                lines: [...system.specRows.filter((r) => /special/i.test(r.label)).map((r) => `${r.value} option`), "Single and double glass versions in the range"],
+              },
+            ]
+          : [
+              {
+                title: "Glass",
+                lines: [specs.glassThickness && `${specs.glassThickness} glass`, "Glass type chosen for each opening within this range"],
+              },
+              {
+                title: "Hardware",
+                lines: [specs.lockingSystem && `Locking: ${specs.lockingSystem}`, specs.loadCapacity && `Rollers: ${specs.loadCapacity}`],
+              },
+              {
+                title: "Performance",
+                lines: [specs.windLoad && `Wind load: ${specs.windLoad}`, sizeLine, specs.netOption && `Mosquito net: ${specs.netOption}`],
+              },
+              { title: "Configurations", lines: [configLine] },
+            ]
+        ).filter((b) => b.lines.some(Boolean));
+        const lgCols = blocks.length >= 4 ? "lg:grid-cols-4" : blocks.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2";
+        return (
         <section className="border-t border-[#EBE8E2] bg-white py-16 px-6 md:px-12">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-[#EBE8E2] border border-[#EBE8E2]">
-            {(isPartition
-              ? [
-                  { title: "Glass", lines: [system.specs.glassThickness && `${system.specs.glassThickness} glass`, system.tagline] },
-                  { title: "Profile", lines: system.specRows.filter((r) => /profile|board|configuration/i.test(r.label)).map((r) => `${r.label}: ${r.value}`) },
-                  { title: "Finish", lines: ["Powder coated"] },
-                  {
-                    title: "Options",
-                    lines: [...system.specRows.filter((r) => /special/i.test(r.label)).map((r) => `${r.value} option`), "Single and double glass versions in the range"],
-                  },
-                ]
-              : [
-                  {
-                    title: "Glass",
-                    lines: [system.specs.glassThickness && `${system.specs.glassThickness} glass`, "Single, DGU or laminated glazing"],
-                  },
-                  {
-                    title: "Hardware",
-                    lines: ["Imported European hardware", system.specs.lockingSystem && `Locking: ${system.specs.lockingSystem}`],
-                  },
-                  {
-                    title: "Finishes",
-                    lines: ["Any RAL powder coat (QUALICOAT)", "Anodised and wood-grain finishes"],
-                  },
-                  {
-                    title: "Configurations",
-                    lines: [
-                      system.family === "casement"
-                        ? "Openable casement"
-                        : system.id === "bifold"
-                          ? "Folding panels 500 – 900 mm wide, stacked to one side"
-                          : system.specs.trackWidth?.threeTrack
-                            ? "2-track and 3-track sliding"
-                            : "2-track sliding",
-                      "Fixed and combination units",
-                      system.specs.netOption && `Insect mesh: ${system.specs.netOption}`,
-                    ],
-                  },
-                ]
-            ).map((block) => (
+          <div className={`max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 ${lgCols} gap-px bg-[#EBE8E2] border border-[#EBE8E2]`}>
+            {blocks.map((block) => (
               <div key={block.title} className="bg-white p-6">
                 <h2 className="text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#121212] mb-4">{block.title}</h2>
                 <ul className="space-y-2">
@@ -426,44 +433,29 @@ export const DoorsWindowsDetail: React.FC = () => {
             ))}
           </div>
 
-          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 mt-14">
-            <div>
-              <h2 className="text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#121212] mb-4">Installation considerations</h2>
-              <ul className="space-y-2">
-                {[
-                  "Final opening sizes are confirmed by Madio's site measurement before production.",
-                  ...(madioProcess.find((p) => p.step === 3)?.bullets.slice(1, 4) ?? []),
-                ].map((b) => (
-                  <li key={b} className="text-xs text-[#6B6B6B] font-light leading-relaxed flex items-start">
-                    <span className="mt-1.5 mr-2.5 w-1 h-1 rounded-full shrink-0 bg-[#C5A059]" />
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h2 className="text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#121212] mb-4">Technical documentation</h2>
-              <ul className="border-t border-[#EBE8E2]">
-                {[dwResources[0], ...resourcesForSystem(system.id)].map((r) => (
-                  <li key={r.id} className="border-b border-[#EBE8E2] py-3 flex items-center justify-between gap-4 text-xs">
-                    <span className="text-[#121212]">{r.title}</span>
-                    {r.file ? (
-                      <a href={r.file} download className="text-[10px] uppercase tracking-[0.2em] text-[#C5A059]">Download</a>
-                    ) : (
-                      <Link
-                        to={`${DW_BASE}/consultation?system=${system.id}&resource=${encodeURIComponent(r.title)}`}
-                        className="text-[10px] uppercase tracking-[0.2em] text-[#C5A059] whitespace-nowrap"
-                      >
-                        Request
-                      </Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="max-w-3xl mx-auto mt-14">
+            <h2 className="text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#121212] mb-4">Technical documentation</h2>
+            <ul className="border-t border-[#EBE8E2]">
+              {[dwResources[0], ...resourcesForSystem(system.id)].map((r) => (
+                <li key={r.id} className="border-b border-[#EBE8E2] py-3 flex items-center justify-between gap-4 text-xs">
+                  <span className="text-[#121212]">{r.title}</span>
+                  {r.file ? (
+                    <a href={r.file} download className="text-[10px] uppercase tracking-[0.2em] text-[#C5A059]">Download</a>
+                  ) : (
+                    <Link
+                      to={`${DW_BASE}/consultation?system=${system.id}&resource=${encodeURIComponent(r.title)}`}
+                      className="text-[10px] uppercase tracking-[0.2em] text-[#C5A059] whitespace-nowrap"
+                    >
+                      Request
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
-      )}
+        );
+      })()}
 
       {/* ── Related systems strip ── */}
       <section className="border-t border-[#EBE8E2] bg-[#F4F1EA]/40 py-16 px-6 md:px-12">

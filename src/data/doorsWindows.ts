@@ -196,7 +196,10 @@ const visuals = import.meta.glob<string>("../assets/dw2026/*.webp", { eager: tru
 // were filed under (Phantom: ornate glazed screens; Titan 40: arched hinged
 // doors). These systems are drawn as elevations instead until a real photo
 // of the system exists.
-const offTopicVisuals = new Set<string>();
+// Catalogue images shared by more than one partition system (byte-identical
+// files) are shown once only, on the first system that uses them, so no two
+// system pages carry the same picture.
+const offTopicVisuals = new Set<string>(["division-85-dg", "ultraslim-16x25", "slimwall-25x50", "grandwall-100"]);
 const visual = (id: string, alt: string): DWVisual | undefined => {
   if (offTopicVisuals.has(id)) return undefined;
   const src = visuals[`../assets/dw2026/${id}.webp`];
@@ -245,7 +248,7 @@ export const dwSystems: DWSystem[] = [
       row("Roller Capacity", "Up to 500 kg"),
       row("Wind Load Capacity", "3.8 kPa"),
     ],
-    highlights: ["Sound Insulation", "Water Tightness", "Wind Load Rated", "Colour Options", "Impact Resistance"],
+    highlights: ["17 mm interlock", "Shutters to 6000 × 3500 mm", "Rollers to 500 kg", "3.8 kPa wind load", "Integrated pleated net"],
     specs: { frameWidth: "164 mm", frameHeight: "68 mm", interlock: "17 mm", glassThickness: "20 – 38 mm", maxHeight: "6000 mm", maxWidth: "3500 mm", lockingSystem: "Multi locking (top & bottom)", netOption: "Integrated pleated net", loadCapacity: "Up to 500 kg", windLoad: "3.8 kPa" },
     bestFor: "Double-height living rooms, villas and penthouses with very large openings.",
     visualAlt: "Floor-to-ceiling slim-framed sliding glass wall",
@@ -268,7 +271,7 @@ export const dwSystems: DWSystem[] = [
       row("Mosquito Net", "Not available"),
       row("Roller Capacity", "Up to 500 kg"),
     ],
-    highlights: ["Sound Insulation", "Water Tightness", "Wind Load Rated", "Colour Options", "Impact Resistance"],
+    highlights: ["Frame hidden in walls, floor and ceiling", "225 × 105 mm track frame", "Shutters to 6000 × 3500 mm", "Rollers to 500 kg"],
     specs: { frameWidth: "225 mm", frameHeight: "105 mm", interlock: "17 mm", glassThickness: "20 – 38 mm", maxHeight: "6000 mm", maxWidth: "3500 mm", lockingSystem: "Multi locking (top & bottom)", loadCapacity: "Up to 500 kg" },
     bestFor: "Statement openings where the frame should disappear completely; planned with the civil work.",
     visualAlt: "Frameless-looking glass opening with the frame hidden in the walls",
@@ -291,7 +294,7 @@ export const dwSystems: DWSystem[] = [
       row("Mosquito Net", "Not available"),
       row("Roller Capacity", "Up to 500 kg"),
     ],
-    highlights: ["Sound Insulation", "Water Tightness", "Wind Load Rated", "Colour Options", "Impact Resistance"],
+    highlights: ["Frame hidden on one side", "Floating-door look", "Shutters to 6000 × 3500 mm", "Top & bottom multi locking"],
     specs: { frameWidth: "164 mm", frameHeight: "68 mm", interlock: "17 mm", glassThickness: "20 – 38 mm", maxHeight: "6000 mm", maxWidth: "3500 mm", lockingSystem: "Multi locking (top & bottom)", loadCapacity: "Up to 500 kg" },
     bestFor: "Living-to-terrace doors where one edge of the frame should vanish into the wall.",
     visualAlt: "Large sliding door with its frame hidden on one side",
@@ -316,7 +319,7 @@ export const dwSystems: DWSystem[] = [
       row("Roller Capacity", "Up to 300 kg"),
       row("Wind Load Capacity", "2.8 kPa"),
     ],
-    highlights: ["Sound Insulation", "Water Tightness", "Wind Load Rated", "Colour Options", "Impact Resistance"],
+    highlights: ["31 mm frame height", "17 mm interlock", "12 – 32 mm glass", "2.8 kPa wind load", "Rollers to 300 kg"],
     specs: { trackWidth: { twoTrack: "150 mm", threeTrack: "217 mm" }, frameHeight: "31 mm", interlock: "17 mm", glassThickness: "12 – 32 mm", maxHeight: "4500 mm", maxWidth: "3000 mm", lockingSystem: "Multi locking (top & bottom)", netOption: "Pleated net", loadCapacity: "Up to 300 kg", windLoad: "2.8 kPa" },
     bestFor: "Luxury apartments and villas: living rooms, balconies and terraces.",
     visualAlt: "Wide sliding glass doors opening a living room to the outside",
@@ -342,7 +345,7 @@ export const dwSystems: DWSystem[] = [
       row("Roller Capacity", "Up to 250 kg"),
       row("Wind Load Capacity", "2.8 kPa"),
     ],
-    highlights: ["Sound Insulation", "Water Tightness", "Wind Load Rated", "Colour Options", "Impact Resistance"],
+    highlights: ["Heavy-duty 41 mm frame", "10 – 28 mm glass", "Shutters to 4000 mm high", "2.8 kPa wind load"],
     specs: { trackWidth: { twoTrack: "108 mm", threeTrack: "161 mm" }, frameHeight: "41 mm", interlock: "21 mm", glassThickness: "10 – 28 mm", maxHeight: "4000 mm", maxWidth: "2100 mm", lockingSystem: "Single / multi-point", netOption: "Shutter or pleated net", loadCapacity: "Up to 250 kg", windLoad: "2.8 kPa" },
     bestFor: "High-rise apartments and commercial buildings with large, wind-exposed openings.",
     visualAlt: "Large heavy-duty sliding window in a residential facade",
@@ -368,7 +371,7 @@ export const dwSystems: DWSystem[] = [
       row("Roller Capacity", "Up to 250 kg"),
       row("Wind Load Capacity", "2 kPa"),
     ],
-    highlights: ["Sound Insulation", "Water Tightness", "Wind Load Rated", "Colour Options", "Impact Resistance"],
+    highlights: ["28 mm frame height", "19 mm interlock", "Shutters to 3600 mm high", "Pleated net"],
     specs: { trackWidth: { twoTrack: "118 mm", threeTrack: "173 mm" }, frameHeight: "28 mm", interlock: "19 mm", glassThickness: "5 – 20 mm", maxHeight: "3600 mm", maxWidth: "2000 mm", lockingSystem: "Multi locking (top & bottom)", netOption: "Pleated net", loadCapacity: "Up to 250 kg", windLoad: "2 kPa" },
     bestFor: "Modern homes and premium projects: bedrooms, living rooms and balconies.",
     visualAlt: "Slim-framed sliding window in a modern home",
@@ -393,7 +396,7 @@ export const dwSystems: DWSystem[] = [
       row("Roller Capacity", "Up to 120 kg"),
       row("Wind Load Capacity", "1.8 kPa"),
     ],
-    highlights: ["Sound Insulation", "Water Tightness", "Wind Load Rated", "Colour Options", "Impact Resistance"],
+    highlights: ["Gulf-style profiles", "5 – 23 mm glass", "Shutter or pleated net", "1.8 kPa wind load"],
     specs: { trackWidth: { twoTrack: "100 mm", threeTrack: "150 mm" }, frameHeight: "41 mm", interlock: "25 mm", glassThickness: "5 – 23 mm", maxHeight: "3500 mm", maxWidth: "2000 mm", lockingSystem: "Single / multi-point", netOption: "Shutter or pleated net", loadCapacity: "Up to 120 kg", windLoad: "1.8 kPa" },
     bestFor: "Residential and commercial projects that want a classic look with low maintenance.",
     visualAlt: "Classic sliding window in a residential room",
@@ -418,7 +421,7 @@ export const dwSystems: DWSystem[] = [
       row("Roller Capacity", "Up to 80 kg"),
       row("Wind Load Capacity", "0.8 kPa"),
     ],
-    highlights: ["Sound Insulation", "Water Tightness", "Wind Load Rated", "Colour Options", "Impact Resistance"],
+    highlights: ["Compact 83 mm 2-track frame", "5 – 11.5 mm glass", "For standard window sizes", "Shutter or pleated net"],
     specs: { trackWidth: { twoTrack: "83 mm", threeTrack: "120 mm" }, frameHeight: "41 mm", interlock: "19 mm", glassThickness: "5 – 11.5 mm", maxHeight: "2100 mm", maxWidth: "1200 mm", lockingSystem: "Single / multi-point", netOption: "Shutter or pleated net", loadCapacity: "Up to 80 kg", windLoad: "0.8 kPa" },
     bestFor: "New homes, renovations, kitchens and bedrooms with standard window sizes.",
     visualAlt: "Compact sliding window in a home",
@@ -460,7 +463,7 @@ export const dwSystems: DWSystem[] = [
       row("Max Shutter Width", "1350 mm"),
       row("Locking Type", "Single / Multi-Point"),
     ],
-    highlights: ["Sound Insulation", "Water Tightness", "Wind Load Rated", "Colour Options", "Impact Resistance"],
+    highlights: ["Hinged door to 2500 × 1350 mm", "5 – 38 mm glass", "Reinforced 50 mm profile", "Single / multi-point locking"],
     specs: { frameWidth: "50 mm", frameHeight: "46 mm", glassThickness: "5 – 38 mm", maxHeight: "2500 mm", maxWidth: "1350 mm", lockingSystem: "Single / multi-point" },
     bestFor: "Main balcony and terrace doors, and commercial entrances.",
     visualAlt: "Hinged aluminium glass door opening onto a terrace",
@@ -480,7 +483,7 @@ export const dwSystems: DWSystem[] = [
       row("Max Shutter Width", "700 mm"),
       row("Locking Type", "Single / Multi-Point"),
     ],
-    highlights: ["Sound Insulation", "Water Tightness", "Wind Load Rated", "Colour Options", "Impact Resistance"],
+    highlights: ["Slim 40 mm profile", "4 – 24 mm glass", "For kitchens and bathrooms", "Single / multi-point locking"],
     specs: { frameWidth: "40 mm", frameHeight: "39 mm", glassThickness: "4 – 24 mm", maxHeight: "1900 mm", maxWidth: "700 mm", lockingSystem: "Single / multi-point" },
     bestFor: "Kitchens, bathrooms, hallways and other compact rooms.",
     visualAlt: "Casement window opened for ventilation",
@@ -591,20 +594,6 @@ export const dwSystems: DWSystem[] = [
   }),
 ];
 
-// Hardware collection, from the same catalogue.
-export const dwHardwarePro = {
-  name: "Madio Hardware Pro",
-  tagline: "Premium Hardware Collection",
-  specRows: [
-    row("Handle Models", "WPHH 2512, WPHH 2518"),
-    row("Lock Model", "533 BTF"),
-    row("Slide Controller", "WDSC 800, WDSC 900"),
-    row("Multi-Lock Body", "WMLBS 9"),
-    row("Finish", "Powder Coated / Chrome"),
-  ],
-  highlights: ["Multi-Point Locks", "Heavy Duty Rollers", "Premium Handles", "Corrosion Resistant"],
-};
-
 export const systemsInFamily = (f: DWFamily) => dwSystems.filter((s) => s.family === f);
 /** Window and door systems (everything except interior glass partitions). */
 export const dwOpeningSystems = dwSystems.filter((s) => s.family !== "glass-partitions");
@@ -612,13 +601,13 @@ export const dwOpeningSystems = dwSystems.filter((s) => s.family !== "glass-part
 // --------------- Overview page content (real, client-supplied data) ---------------
 
 export const materialComparison = [
-  { parameter: "Durability", aluminium: "40+ year lifespan; corrosion-resistant", wood: "15–25 years; prone to rot, termites", upvc: "20–30 years; yellows and warps" },
+  { parameter: "Durability", aluminium: "Long life; resists rust and corrosion", wood: "15–25 years; prone to rot, termites", upvc: "20–30 years; yellows and warps" },
   { parameter: "Maintenance", aluminium: "Near-zero; wipe-clean finish", wood: "High; regular sanding, sealing, painting", upvc: "Low initially; non-repairable damage" },
   { parameter: "Strength-to-Weight", aluminium: "Superior; enables slim profiles and large spans", wood: "Heavy; limits maximum panel sizes", upvc: "Requires steel reinforcement for strength" },
-  { parameter: "Design Flexibility", aluminium: "Powder-coated in any RAL colour, anodised finishes", wood: "Limited to paint or stain colours", upvc: "Limited colour options; cannot be repainted" },
-  { parameter: "Thermal Performance", aluminium: "Thermal break technology for excellent insulation", wood: "Natural insulator but degrades with age", upvc: "Good insulation; weakens at weld joints" },
-  { parameter: "Fire Resistance", aluminium: "Non-combustible; does not emit toxic fumes", wood: "Combustible; fire hazard", upvc: "Self-extinguishing but releases toxic gases" },
-  { parameter: "Sustainability", aluminium: "100% recyclable; low embodied energy in recycling", wood: "Renewable but often unsustainably sourced", upvc: "Non-biodegradable; difficult to recycle" },
+  { parameter: "Design Flexibility", aluminium: "A wide range of profiles, finishes and colour options", wood: "Limited to paint or stain colours", upvc: "Limited colour options; cannot be repainted" },
+  { parameter: "Thermal Performance", aluminium: "Good insulation; comfort depends on the glass chosen", wood: "Natural insulator but degrades with age", upvc: "Good insulation; weakens at weld joints" },
+  { parameter: "Fire Resistance", aluminium: "Naturally non-combustible", wood: "Combustible; fire hazard", upvc: "Self-extinguishing but releases toxic gases" },
+  { parameter: "Sustainability", aluminium: "Recyclable", wood: "Renewable but often unsustainably sourced", upvc: "Non-biodegradable; difficult to recycle" },
   { parameter: "Max Span Capability", aluminium: "Shutters up to 6000 mm high with slim sightlines", wood: "Limited by structural weight", upvc: "Limited; requires thick profiles for rigidity" },
   { parameter: "Aesthetic Profile", aluminium: "Ultra-slim sightlines (17–25 mm interlock)", wood: "Bulky frames reduce glass area", upvc: "Wider frames compromise views" },
 ];
@@ -634,13 +623,13 @@ export const windowDoorTypologies = [
 
 export const aluminiumAdvantages = [
   { advantage: "Affordability", description: "Competitive pricing with superior long-term value; minimal maintenance costs over decades" },
-  { advantage: "Durability", description: "Resistant to corrosion, warping, and UV degradation; maintains structural integrity for 40+ years" },
-  { advantage: "Easy Maintenance", description: "Powder-coated finishes require only periodic wiping; no painting, staining, or sealing needed" },
-  { advantage: "Design Versatility", description: "Available in unlimited RAL colours, wood-grain finishes, and anodised options to match any aesthetic" },
-  { advantage: "Thermal Efficiency", description: "Advanced thermal break technology minimises heat transfer; reduces energy costs year-round" },
-  { advantage: "Eco-Friendly", description: "100% recyclable with no loss of quality; significantly lower carbon footprint than alternatives" },
+  { advantage: "Durability", description: "Resists rust and corrosion, and does not fade, warp or peel, so frames keep their look and strength" },
+  { advantage: "Easy Maintenance", description: "Wipe-clean surfaces; no painting, staining or sealing needed" },
+  { advantage: "Design Versatility", description: "A wide range of profiles, sizes, finishes and colour options for contemporary and traditional interiors" },
+  { advantage: "Thermal Comfort", description: "Engineered for good insulation; with the right glass, interiors stay comfortable in every season" },
+  { advantage: "Fire Safety", description: "Aluminium is naturally non-combustible" },
   { advantage: "Security", description: "Inherent strength allows for multi-point locking systems; superior resistance to forced entry" },
-  { advantage: "Acoustic Insulation", description: "Combined with appropriate glazing, achieves sound reduction up to 38 dB" },
+  { advantage: "Acoustic Comfort", description: "With specially chosen glass and good sealing, outside noise is reduced for a quieter room" },
 ];
 
 // Process step 2 reworded from the PDF's "Precision Manufacturing" — Madio does
@@ -663,11 +652,11 @@ export const madioProcess = [
     title: "Precision Engineering",
     tagline: "Where engineering meets artistry.",
     bullets: [
-      "State-of-the-art CNC fabrication for micron-level accuracy",
-      "Premium-grade aluminium alloy (6063-T5) for optimal strength and finish",
-      "Multi-stage powder coating with QUALICOAT-standard finishes",
-      "Rigorous quality control at every stage of the process",
-      "Custom colour matching and special finish capabilities",
+      "Made by our production partner in a 1,00,000 sq ft facility with advanced, high-capacity machinery",
+      "In-house powder coating for a consistent finish",
+      "ISO 9001:2015 certified quality processes",
+      "Premium-grade hardware that undergoes strict testing",
+      "Every window and door made to the project's measured sizes",
     ],
   },
   {
@@ -691,22 +680,25 @@ export const madioProcess = [
       "Dedicated support helpline for service requests",
       "Annual maintenance guidance and care documentation",
       "Hardware replacement and adjustment services",
-      "Lifetime technical support for all Madio products",
+      "Ongoing technical support from the Madio team",
     ],
   },
 ];
 
-// Warranty corrected from the PDF's blanket "15 Years" — see correction note
-// at top of file. This table is general standards copy, not a per-product
-// claim, but is kept consistent with the confirmed 10-year figure.
+// Range-wide figures, all from the current catalogue (Dec 2026). Claims the
+// catalogue doesn't make (acoustic dB, thermal break, alloy temper, coating
+// certification, hardware origin) were taken out on the owner's instruction
+// that nothing inaccurate stays on the site.
 export const performanceStandards = [
-  { standard: "Acoustic Insulation", specification: "≤ 38 dB" },
-  { standard: "Wind Load Classification", specification: "Class A" },
-  { standard: "Hardware Origin", specification: "Imported European Hardware" },
-  { standard: "Aluminium Grade", specification: "6063-T5 Architectural Grade" },
-  { standard: "Powder Coating", specification: "QUALICOAT Certified" },
+  { standard: "Wind Load Capacity", specification: "0.8 – 3.8 kPa, by system" },
+  { standard: "Interlock Sightline", specification: "17 – 25 mm" },
+  { standard: "Glass Thickness", specification: "4 – 38 mm, by system" },
+  { standard: "Largest Shutter", specification: "6000 × 3500 mm (Imperial Slim)" },
+  { standard: "Roller Capacity", specification: "Up to 500 kg" },
+  { standard: "Locking", specification: "Single or multi-point; top & bottom multi locking on slim systems" },
+  { standard: "Weather Sealing", specification: "Sealing against water leakage; engineered for strong winds" },
+  { standard: "Production", specification: "ISO 9001:2015 certified; in-house powder coating" },
   { standard: "Warranty", specification: `${DW_WARRANTY} per system` },
-  { standard: "Glass Compatibility", specification: "Single, DGU, and Laminated" },
 ];
 
 // --------------- Brand brief content ---------------
@@ -718,17 +710,17 @@ export const dwPillars = [
   {
     title: "Precision Engineering",
     body:
-      "Every system is custom-engineered to Madio's specification in 6063-T5 architectural-grade aluminium, fitted with imported European hardware and multi-point locking.",
+      "Every system is made to the measured opening, with premium-grade hardware that undergoes strict testing, multi-point locking and sealing against water leakage.",
   },
   {
     title: "Minimalist Aesthetics",
     body:
-      "Ultra-slim profiles, with interlock sightlines as narrow as 19 mm, give the glass the room. Frames recede so that light, view and architecture lead.",
+      "Ultra-slim profiles, with interlock sightlines as narrow as 17 mm and frames that can be hidden in the walls, give the glass the room. Frames recede so that light, view and architecture lead.",
   },
   {
-    title: "Sustainable Luxury",
+    title: "Built to Last",
     body:
-      "Aluminium is 100% recyclable without loss of quality, and thermal-break technology limits heat transfer. Luxury that is built to last decades, not seasons.",
+      `Aluminium resists rust and corrosion and does not fade, warp or peel, and every system carries a ${DW_WARRANTY} warranty. Luxury that is built to last decades, not seasons.`,
   },
 ];
 
@@ -741,19 +733,19 @@ export const dwMaxHeight = `${Math.max(...mmValues((s) => s.specs.maxHeight))} m
 
 export const dwPerformanceHighlights = [
   {
-    title: "Acoustic",
-    figure: "Up to 38 dB",
-    body: "Sound reduction achieved when the system is paired with appropriate glazing, with acoustic seals on every sash.",
-  },
-  {
-    title: "Thermal",
-    figure: "Thermal break",
-    body: "Thermal-break technology minimises heat transfer through the frame, and every system accepts single, DGU or laminated glass.",
-  },
-  {
     title: "Wind Load",
-    figure: "Class A",
-    body: "Structurally engineered frames for wind-load resistance. Wind load ratings run from 0.8 kPa to 3.8 kPa, and the Imperial Slim carries shutters up to 6000 mm high.",
+    figure: "Up to 3.8 kPa",
+    body: "Each system carries its own wind load rating, from 0.8 kPa for compact windows to 3.8 kPa on the Imperial Slim, so taller and more exposed openings get a stronger system.",
+  },
+  {
+    title: "Sightline",
+    figure: `From ${dwMinInterlock}`,
+    body: "Interlock sightlines from 17 mm, and concealed-frame versions where the frame disappears into the walls.",
+  },
+  {
+    title: "Scale",
+    figure: `Up to ${dwMaxHeight}`,
+    body: "Shutters up to 6000 mm high and 3500 mm wide on rollers rated up to 500 kg, with 20 – 38 mm glass.",
   },
 ];
 
