@@ -37,6 +37,8 @@ const minGlass = (v?: string) => {
 };
 
 function specFor(s: DWSystem, tracks: number, finish: string): SceneSpec {
+  const maxH = mm(s.specs.maxHeight) || 2700;
+  const isWindow = maxH < 2500;
   const depth = mm(tracks === 3 ? s.specs.trackWidth?.threeTrack : s.specs.trackWidth?.twoTrack) || mm(s.specs.frameWidth) || 120;
   return {
     tracks,
@@ -44,8 +46,10 @@ function specFor(s: DWSystem, tracks: number, finish: string): SceneSpec {
     frameFaceMm: mm(s.specs.frameHeight) || 40,
     interlockMm: mm(s.specs.interlock) || 20,
     glassMm: minGlass(s.specs.glassThickness),
-    // A typical living-room opening, never bigger than the system allows.
-    openingHeightM: Math.min(2.7, (mm(s.specs.maxHeight) || 2700) / 1000),
+    // A typical living-room door, or a window at sill height for systems
+    // whose largest shutter is window-sized; never bigger than allowed.
+    openingHeightM: isWindow ? Math.min(1.5, maxH / 1000) : Math.min(2.7, maxH / 1000),
+    sillM: isWindow ? 0.9 : 0,
     panelWidthM: Math.min(tracks === 3 ? 1.15 : 1.5, (mm(s.specs.maxWidth) || 1500) / 1000),
     finish,
   };

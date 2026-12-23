@@ -17,6 +17,7 @@ export interface SceneSpec {
   glassMm: number; // glass thickness used for the drawing
   openingHeightM: number;
   panelWidthM: number;
+  sillM?: number; // height of the sill above the floor (0 for doors)
   finish: string; // hex colour of the aluminium
 }
 
@@ -155,7 +156,7 @@ export function createSlidingScene(container: HTMLElement, backdropUrl: string, 
     const H = spec.openingHeightM;
     const PW = spec.panelWidthM;
     const W = PW * T - IL * (T - 1); // clear opening
-    const sill = 0.0;
+    const sill = spec.sillM ?? 0;
 
     // Wall with the opening (wall plane at z = 0, frame sits in its reveal).
     const wallT = 0.23;
@@ -165,6 +166,7 @@ export function createSlidingScene(container: HTMLElement, backdropUrl: string, 
     box(sideW, wallH, wallT, wallMat, -(W / 2 + F + sideW / 2), wallH / 2, 0, built);
     box(sideW, wallH, wallT, wallMat, W / 2 + F + sideW / 2, wallH / 2, 0, built);
     const headH = wallH - (H + F * 2 + sill);
+    if (sill > 0) box(W + F * 2, sill, wallT, wallMat, 0, sill / 2, 0, built);
     if (headH > 0) box(W + F * 2, headH, wallT, wallMat, 0, H + F * 2 + sill + headH / 2, 0, built);
     // Side walls close the room at the widest viewing angles.
     const depth = 8;
@@ -229,9 +231,9 @@ export function createSlidingScene(container: HTMLElement, backdropUrl: string, 
     const bh = (H + 1.2) * 1.9;
     const aspect = 867 / 544;
     backdrop.scale.set(bh * aspect, bh, 1);
-    backdrop.position.set(0, H / 2 + 0.35, -dist);
+    backdrop.position.set(0, sill + H / 2 + 0.35, -dist);
 
-    controls.target.set(0, Math.min(1.35, H / 2 + 0.2), 0);
+    controls.target.set(0, Math.min(1.45, sill + H / 2 + 0.2), 0);
     render();
   }
 
@@ -287,7 +289,8 @@ export function createSlidingScene(container: HTMLElement, backdropUrl: string, 
         next.interlockMm !== spec.interlockMm ||
         next.openingHeightM !== spec.openingHeightM ||
         next.panelWidthM !== spec.panelWidthM ||
-        next.glassMm !== spec.glassMm;
+        next.glassMm !== spec.glassMm ||
+        next.sillM !== spec.sillM;
       spec = next;
       aluMat.color.set(next.finish);
       if (rebuild) {
