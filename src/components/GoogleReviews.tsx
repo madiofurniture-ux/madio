@@ -6,14 +6,14 @@ import { GOOGLE_RATING, GOOGLE_REVIEWS, GOOGLE_REVIEWS_URL } from "../data/revie
 // from MADIO's own listing (see src/data/reviews.ts), with a link to read all
 // of them on Google Maps.
 export const GoogleReviews: React.FC = () => (
-  <section className="bg-[#F4F1EA] border-t border-[#EBE8E2] py-20 md:py-24 px-6 md:px-12">
+  <section className="bg-[#F4F1EA] border-t border-black/10 py-20 lg:py-28 px-6 lg:px-10">
     <div className="max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
         <div>
-          <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium block mb-4 text-[#C5A059]">
+          <span className="text-[11px] tracking-[0.3em] uppercase font-sans font-medium block mb-4 text-[#C5A059]">
             What clients say
           </span>
-          <h2 className="text-3xl md:text-4xl font-serif font-light text-[#121212] leading-snug reveal-on-scroll">
+          <h2 className="text-4xl md:text-5xl font-serif font-light text-[#121212] leading-[1.1] reveal-on-scroll">
             Rated {GOOGLE_RATING} on <span className="italic text-[#C5A059]">Google.</span>
           </h2>
           <div className="mt-3 flex items-center gap-1" aria-label={`${GOOGLE_RATING} out of 5 stars`}>
@@ -36,7 +36,7 @@ export const GoogleReviews: React.FC = () => (
         {GOOGLE_REVIEWS.map((r, i) => (
           <li
             key={r.author + i}
-            className={`snap-start shrink-0 w-[85%] sm:w-[60%] md:w-auto bg-white border border-[#EBE8E2] p-7 flex flex-col reveal-on-scroll ${
+            className={`snap-start shrink-0 w-[85%] sm:w-[60%] md:w-auto bg-white border border-black/10 p-8 lg:p-10 flex flex-col reveal-on-scroll ${
               i >= 3 ? "md:hidden" : ""
             }`}
             style={{ animationDelay: `${i * 60}ms` }}

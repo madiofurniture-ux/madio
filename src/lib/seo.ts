@@ -148,11 +148,39 @@ export const organizationJsonLd = {
         name: "Book a visit to the MADIO Experience Center",
         target: absoluteUrl("/visit"),
       },
-      areaServed: "IN",
+      areaServed: [
+        { "@type": "City", name: "Hyderabad" },
+        { "@type": "Country", name: "India" },
+      ],
       department: [
-        { "@type": "Organization", name: "Madio Furniture", url: `${SITE_URL}/` },
-        { "@type": "Organization", name: "Madio Architectural Plasters", url: absoluteUrl("/map") },
-        { "@type": "Organization", name: "Madio Doors and Windows", url: absoluteUrl("/doors-windows") },
+        {
+          "@type": ["Organization", "FurnitureStore"],
+          "@id": `${SITE_URL}/#madio-furniture`,
+          name: "Madio Furniture",
+          url: absoluteUrl("/furniture"),
+          description:
+            "Design-led furniture for residential and hospitality interiors: beds, bedside tables, daybeds, office furniture and sofas, outdoor furniture, mirrors, wall art and clocks.",
+          parentOrganization: { "@id": `${SITE_URL}/#organization` },
+        },
+        {
+          "@type": ["Organization", "HomeAndConstructionBusiness"],
+          "@id": `${SITE_URL}/#map`,
+          name: "Madio Architectural Plasters",
+          alternateName: "MAP",
+          url: absoluteUrl("/map"),
+          description:
+            "Microcement, Venetian plaster, exterior stucco, metallics and decorative finishes for interiors and facades, formulated and applied in-house.",
+          parentOrganization: { "@id": `${SITE_URL}/#organization` },
+        },
+        {
+          "@type": ["Organization", "HomeAndConstructionBusiness"],
+          "@id": `${SITE_URL}/#madio-doors-windows`,
+          name: "Madio Doors and Windows",
+          url: absoluteUrl("/doors-windows"),
+          description:
+            "Architectural aluminium door and window systems: ultra-slim sliding, casement, large-format glazing, folding systems, glass partitions and motorised blinds, with a 10-year warranty per system.",
+          parentOrganization: { "@id": `${SITE_URL}/#organization` },
+        },
       ],
     },
     {
@@ -162,6 +190,7 @@ export const organizationJsonLd = {
       name: SITE_NAME,
       inLanguage: "en-IN",
       publisher: { "@id": `${SITE_URL}/#organization` },
+      about: { "@id": `${SITE_URL}/#organization` },
     },
   ],
 };
