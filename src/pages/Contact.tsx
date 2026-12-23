@@ -1,10 +1,11 @@
 import React from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Phone, Mail, MapPin, MessageCircle, Sparkles, ChevronDown, Clock, Globe, PenTool } from "lucide-react";
+import { Phone, Mail, MapPin, MessageCircle, Clock, Globe, PenTool, ArrowRight, Navigation } from "lucide-react";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { absoluteUrl, breadcrumbJsonLd } from "../lib/seo";
 import { LeadForm } from "../components/LeadForm";
-import { whatsappLink } from "../data/business";
+import { EMAIL, EXPERIENCE_CENTER, PHONES, mailtoLink, whatsappLink } from "../data/business";
+import { CONTAINER, Eyebrow, H1, BODY_DARK, SECTION } from "../components/core/ui";
 
 const INTERESTS = [
   "General enquiry",
@@ -62,197 +63,56 @@ export const Contact: React.FC = () => {
     initialMessage += ".\n\n";
   }
 
+  const channels = [
+    {
+      icon: MessageCircle,
+      label: "WhatsApp",
+      value: "+91 99486 01899",
+      href: whatsappLink("Hello MADIO, I have an enquiry."),
+      external: true,
+    },
+    { icon: Phone, label: "Call", value: PHONES[0].label, href: `tel:${PHONES[0].tel}` },
+    { icon: Mail, label: "Email", value: EMAIL, href: mailtoLink("Enquiry from madio.io") },
+    { icon: Navigation, label: "Directions", value: "Shilpa Hills, Kondapur", href: EXPERIENCE_CENTER.mapsUrl, external: true },
+  ];
+
   return (
-    <div className="bg-[#F4F1EA] min-h-screen">
-      {/* ── Dark Overlay Hero Section ── */}
-      <section className="relative h-[60vh] flex items-center justify-center bg-[#121212] overflow-hidden">
-        {/* Background/Texture Overlay */}
-        <div className="absolute inset-0 z-0">
-          <div
-            className="absolute inset-0 opacity-[0.12]"
-            style={{
-              backgroundImage:
-                "repeating-linear-gradient(45deg, #C5A059 0, #C5A059 1px, transparent 0, transparent 50%)",
-              backgroundSize: "24px 24px",
-            }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#121212]/80 via-transparent to-[#121212]/40" />
-        </div>
-
-        {/* Hero Content */}
-        <div className="relative z-10 max-w-4xl mx-auto px-6 md:px-12 text-center text-white flex flex-col items-center">
-          <div className="flex items-center space-x-2 border border-[#C5A059]/60 px-4 py-1.5 mb-6 animate-fade-in">
-            <Sparkles size={12} className="text-[#C5A059]" />
-            <span className="text-[10px] tracking-[0.3em] uppercase font-sans text-[#EBE8E2]">
-              Contact HQ
-            </span>
+    <div className="bg-warm-white min-h-screen">
+      {/* Hero with the four fastest ways to reach us */}
+      <section className="bg-charcoal text-white pt-32 lg:pt-40 pb-16 lg:pb-20">
+        <div className={CONTAINER}>
+          <div className="max-w-3xl animate-fade-in-up">
+            <Eyebrow>Contact MADIO</Eyebrow>
+            <h1 className={`${H1} mt-6 text-white`}>
+              Let's talk about <span className="italic text-brand-gold">your space.</span>
+            </h1>
+            <p className={`${BODY_DARK} mt-7 max-w-xl`}>
+              Furniture, architectural plaster finishes or door and window systems: send an enquiry, message us on
+              WhatsApp, or come to the Experience Center in Kondapur.
+            </p>
           </div>
-
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-light tracking-wide leading-tight mb-6 animate-fade-in-up">
-            Get in <span className="italic font-normal text-[#C5A059]">touch</span>
-          </h1>
-
-          <p className="text-sm md:text-base tracking-wider font-light text-[#F4F1EA]/90 max-w-2xl mb-10 leading-relaxed animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
-            Have questions about furniture customisations, architectural finishes, window systems, or specifications? Complete our contact form or reach out directly to our Hyderabad showroom unit.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center gap-5 animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
-            <a
-              href="#form-section"
-              className="w-full sm:w-auto px-10 py-3.5 text-xs uppercase tracking-[0.25em] font-sans font-medium bg-[#C5A059] text-white hover:bg-white hover:text-[#121212] transition-all duration-300 shadow-md text-center"
-            >
-              Enquire Now
-            </a>
-            <a
-              href="https://wa.me/919948601899"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto px-10 py-3.5 text-xs uppercase tracking-[0.25em] font-sans font-medium border border-white text-white hover:bg-white hover:text-[#121212] transition-all duration-300 text-center"
-            >
-              Chat on WhatsApp
-            </a>
-          </div>
-        </div>
-
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center text-white/50 animate-bounce">
-          <span className="text-[9px] uppercase tracking-[0.25em] mb-2 font-sans font-light">Scroll Down</span>
-          <ChevronDown size={14} />
+          <ul className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 border border-white/10">
+            {channels.map((c) => (
+              <li key={c.label}>
+                <a
+                  href={c.href}
+                  {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="group flex h-full flex-col bg-charcoal p-7 hover:bg-white/[0.04] transition-colors"
+                >
+                  <c.icon size={18} className="text-brand-gold" aria-hidden="true" />
+                  <span className="mt-5 text-[10px] uppercase tracking-[0.25em] text-white/50">{c.label}</span>
+                  <span className="mt-2 text-base text-white font-light tabular group-hover:text-brand-gold transition-colors">{c.value}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* ── Form Section ── */}
-      <section id="form-section" className="max-w-7xl mx-auto px-6 md:px-12 py-24 scroll-mt-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-          {/* Details Column (Left) */}
-          <div className="lg:col-span-5 space-y-12 reveal-on-scroll">
-            
-            {/* Direct Details */}
-            <div className="space-y-8">
-              <h2 className="text-2xl font-serif font-light text-[#121212] border-b border-[#EBE8E2] pb-4">
-                Office Information
-              </h2>
-              
-              <div className="space-y-6 text-sm font-light">
-                {/* Location */}
-                <div className="flex items-start space-x-4">
-                  <MapPin size={20} className="text-[#C5A059] shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-[10px] uppercase text-[#6B6B6B] tracking-wider block font-sans font-semibold mb-1">
-                      HQ Address
-                    </span>
-                    <p className="text-[#121212] leading-relaxed">
-                      1st Floor, Road No.1, Plot No.25, Shilpa Hills, Kondapur, Hyderabad, Telangana 500084
-                    </p>
-                  </div>
-                </div>
-
-                {/* Phone */}
-                <div className="flex items-start space-x-4">
-                  <Phone size={18} className="text-[#C5A059] shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-[10px] uppercase text-[#6B6B6B] tracking-wider block font-sans font-semibold mb-1">
-                      Contact Numbers
-                    </span>
-                    <div className="flex flex-col text-[#121212] font-medium">
-                      <a href="tel:+919948601899" className="hover:text-[#C5A059] transition-colors">
-                        +91 99486 01899
-                      </a>
-                      <a href="tel:+919948601799" className="hover:text-[#C5A059] transition-colors mt-0.5">
-                        +91 99486 01799
-                      </a>
-                      <a href="tel:+914035209199" className="hover:text-[#C5A059] transition-colors mt-0.5">
-                        040 3520 9199
-                      </a>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Email & Web */}
-                <div className="flex items-start space-x-4">
-                  <Mail size={18} className="text-[#C5A059] shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-[10px] uppercase text-[#6B6B6B] tracking-wider block font-sans font-semibold mb-1">
-                      Online Channels
-                    </span>
-                    <div className="flex flex-col text-[#121212]">
-                      <a href="mailto:info@madio.in" className="hover:text-[#C5A059] transition-colors font-medium">
-                        info@madio.in
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* WhatsApp CTA */}
-            <div className="bg-[#F4F1EA]/60 p-8 border border-[#EBE8E2] space-y-4">
-              <span className="text-[9px] uppercase tracking-[0.2em] text-[#C5A059] font-sans font-bold block">
-                Instant Chat
-              </span>
-              <h3 className="text-xl font-serif font-light text-[#121212]">
-                Connect via WhatsApp
-              </h3>
-              <p className="text-xs text-[#6B6B6B] font-light leading-relaxed">
-                Need quick product specifications, catalogue PDFs, or shade pricing sent straight to your device? 
-              </p>
-              <a
-                href="https://wa.me/919948601899"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center space-x-2 bg-[#25D366] text-white px-6 py-3 text-xs uppercase tracking-widest font-sans font-semibold hover:bg-[#128C7E] transition-colors shadow-sm"
-              >
-                <MessageCircle size={16} />
-                <span>Chat with Advisor</span>
-              </a>
-            </div>
-
-            {/* Other ways in */}
-            <div className="grid gap-4">
-              <Link
-                to="/visit"
-                className="group flex items-start gap-4 border border-[#EBE8E2] bg-white p-6 hover:border-[#C5A059] transition-colors"
-              >
-                <Clock size={18} className="text-[#C5A059] mt-1 shrink-0" />
-                <span>
-                  <span className="block text-sm font-serif text-[#121212]">Book a visit to the Experience Center</span>
-                  <span className="block text-xs text-[#6B6B6B] font-light mt-1">
-                    Pick a day and time and we'll have the right specialist ready for you.
-                  </span>
-                </span>
-              </Link>
-              <Link
-                to="/architects"
-                className="group flex items-start gap-4 border border-[#EBE8E2] bg-white p-6 hover:border-[#C5A059] transition-colors"
-              >
-                <PenTool size={18} className="text-[#C5A059] mt-1 shrink-0" />
-                <span>
-                  <span className="block text-sm font-serif text-[#121212]">Architects and interior designers</span>
-                  <span className="block text-xs text-[#6B6B6B] font-light mt-1">
-                    Register as a trade partner, request samples and specification files.
-                  </span>
-                </span>
-              </Link>
-              <a
-                href={whatsappLink("Hello MADIO, I'm enquiring from outside India. Country: ")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-start gap-4 border border-[#EBE8E2] bg-white p-6 hover:border-[#C5A059] transition-colors"
-              >
-                <Globe size={18} className="text-[#C5A059] mt-1 shrink-0" />
-                <span>
-                  <span className="block text-sm font-serif text-[#121212]">Enquiring from outside India?</span>
-                  <span className="block text-xs text-[#6B6B6B] font-light mt-1">
-                    Message us on WhatsApp or use the form with your country, and we'll reply by email.
-                  </span>
-                </span>
-              </a>
-            </div>
-
-          </div>
-
-          {/* Form Column (Right) */}
-          <div className="lg:col-span-7 reveal-on-scroll" style={{ transitionDelay: "0.15s" }}>
+      {/* Form + details */}
+      <section id="form-section" className={`${SECTION} scroll-mt-20`}>
+        <div className={`${CONTAINER} grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start`}>
+          <div className="lg:col-span-7 lg:order-2">
             <LeadForm
               title="Enquiry form"
               subject="Website enquiry"
@@ -297,6 +157,79 @@ export const Contact: React.FC = () => {
               successText="A member of the MADIO team will call or email you. For a faster reply, message us on WhatsApp."
             />
           </div>
+
+          <aside className="lg:col-span-5 lg:order-1 space-y-10">
+            <div>
+              <h2 className="font-serif font-light text-3xl text-brand-black">{EXPERIENCE_CENTER.name}</h2>
+              <ul className="mt-6 space-y-5 text-sm font-light text-brand-black">
+                <li className="flex gap-4">
+                  <MapPin size={18} className="text-brand-gold shrink-0 mt-0.5" aria-hidden="true" />
+                  <address className="not-italic leading-relaxed">{EXPERIENCE_CENTER.fullAddress}</address>
+                </li>
+                <li className="flex gap-4">
+                  <Clock size={18} className="text-brand-gold shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{EXPERIENCE_CENTER.hours}</span>
+                </li>
+                <li className="flex gap-4">
+                  <Phone size={18} className="text-brand-gold shrink-0 mt-0.5" aria-hidden="true" />
+                  <span className="flex flex-col gap-1 tabular">
+                    {PHONES.map((p) => (
+                      <a key={p.tel} href={`tel:${p.tel}`} className="hover:text-brand-gold">
+                        {p.label}
+                      </a>
+                    ))}
+                  </span>
+                </li>
+                <li className="flex gap-4">
+                  <Mail size={18} className="text-brand-gold shrink-0 mt-0.5" aria-hidden="true" />
+                  <a href={`mailto:${EMAIL}`} className="hover:text-brand-gold">
+                    {EMAIL}
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="border-t border-black/10">
+              {[
+                {
+                  to: "/visit",
+                  icon: Clock,
+                  title: "Book a visit to the Experience Center",
+                  text: "Pick a day and time and we'll have the right specialist ready for you.",
+                },
+                {
+                  to: "/architects",
+                  icon: PenTool,
+                  title: "Architects and interior designers",
+                  text: "Register as a trade partner, request samples and specification files.",
+                },
+              ].map((l) => (
+                <Link key={l.to} to={l.to} className="group flex items-start gap-4 py-6 border-b border-black/10">
+                  <l.icon size={18} className="text-brand-gold mt-1 shrink-0" aria-hidden="true" />
+                  <span className="flex-grow">
+                    <span className="block font-serif text-xl font-light text-brand-black group-hover:text-brand-gold transition-colors">{l.title}</span>
+                    <span className="block text-sm text-brand-grey font-light mt-1">{l.text}</span>
+                  </span>
+                  <ArrowRight size={14} className="mt-2 text-black/30 group-hover:text-brand-gold transition-colors" aria-hidden="true" />
+                </Link>
+              ))}
+              <a
+                href={whatsappLink("Hello MADIO, I'm enquiring from outside India. Country: ")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-start gap-4 py-6 border-b border-black/10"
+              >
+                <Globe size={18} className="text-brand-gold mt-1 shrink-0" aria-hidden="true" />
+                <span className="flex-grow">
+                  <span className="block font-serif text-xl font-light text-brand-black group-hover:text-brand-gold transition-colors">Enquiring from outside India?</span>
+                  <span className="block text-sm text-brand-grey font-light mt-1">
+                    Message us on WhatsApp or use the form with your country, and we'll reply by email.
+                  </span>
+                </span>
+                <ArrowRight size={14} className="mt-2 text-black/30 group-hover:text-brand-gold transition-colors" aria-hidden="true" />
+              </a>
+            </div>
+          </aside>
         </div>
       </section>
     </div>
