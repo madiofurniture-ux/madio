@@ -19,7 +19,6 @@ import { usePageMeta } from "../hooks/usePageMeta";
 import { breadcrumbJsonLd, faqJsonLd } from "../lib/seo";
 import { dwFaqs } from "../data/faqs";
 import { FaqSection } from "../components/FaqSection";
-import { SystemDrawingExplorer } from "../components/dw/SystemDrawingExplorer";
 import { ScrollCue } from "../components/ScrollCue";
 import {
   DW_BASE,
@@ -225,7 +224,8 @@ export const DoorsWindows: React.FC = () => {
       </div>
     </section>
 
-    <SystemDrawingExplorer />
+    {/* "Try a sliding system" configurator taken off the page on the owner's request
+        (Dec 23): to come back only as a professional, drawing-led version. */}
 
     {/* ================================================================
         ABOUT — reworded to remove the "premium manufacturer" claim.
