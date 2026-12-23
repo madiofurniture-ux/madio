@@ -6,11 +6,12 @@ import { DW_BASE, dwResources } from "../data/dwArchitect";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { breadcrumbJsonLd } from "../lib/seo";
 import { ConsultBand, DWPageHero, SectionHeading } from "../components/dw/DWUI";
+import { DWTechnicalGuide } from "../components/dw/DWTechnicalGuide";
 
 export const DWResources: React.FC = () => {
   usePageMeta(
     "Technical Resources | Catalogue, Drawings & Specifications | Madio Doors & Windows",
-    "Catalogue, profile and section drawings, glass, hardware and finish information, installation and maintenance guidance for Madio aluminium door and window systems.",
+    "An expert guide to aluminium door and window specifications, wind load in Hyderabad and the standards to ask for, plus catalogue, drawings and data sheets for Madio systems.",
     {
       jsonLd: [
         breadcrumbJsonLd([
@@ -83,7 +84,9 @@ export const DWResources: React.FC = () => {
         </div>
       </section>
 
-      <section className="border-t border-[#EBE8E2] bg-white py-20 px-6 md:px-12">
+      <DWTechnicalGuide />
+
+      <section className="border-t border-[#EBE8E2] bg-[#F4F1EA] py-20 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <SectionHeading
             eyebrow="System data sheets"
@@ -95,7 +98,7 @@ export const DWResources: React.FC = () => {
               <Link
                 key={s.id}
                 to={`${DW_BASE}/${s.id}`}
-                className="group bg-[#F4F1EA] border border-[#EBE8E2] p-6 hover:border-[#C5A059]/40 transition-colors"
+                className="group bg-white border border-[#EBE8E2] p-6 hover:border-[#C5A059]/40 transition-colors"
               >
                 <h3 className="text-base font-serif font-light text-[#121212] group-hover:text-[#C5A059] transition-colors mb-2">
                   {s.name}

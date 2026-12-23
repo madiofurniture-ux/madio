@@ -464,6 +464,9 @@ export const DoorsWindows: React.FC = () => {
             <Link to={`${DW_BASE}/resources`} className="text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-[#121212] hover:text-[#C5A059] inline-flex items-center gap-1.5">
               Technical resources <ArrowRight size={11} />
             </Link>
+            <Link to={`${DW_BASE}/resources#guide`} className="text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-[#121212] hover:text-[#C5A059] inline-flex items-center gap-1.5">
+              Expert specification guide <ArrowRight size={11} />
+            </Link>
           </div>
         </div>
         <ol className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#EBE8E2] border border-[#EBE8E2]">
