@@ -224,7 +224,7 @@ export const slidingFaqs: Faq[] = [
   },
   {
     q: "How big can an aluminium sliding door be?",
-    a: "It depends on the system. Madio Imperial Slim shutters reach 6000 mm high and 3500 mm wide, and Madio Vista Slim shutters 4500 mm high and 3000 mm wide. Lift & slide and stacking doors cover the widest spans. We confirm sizes after measuring your openings.",
+    a: "It depends on the system. Madio Imperial Slim shutters reach 6000 mm high and 3500 mm wide, and Madio Vista Slim shutters 4500 mm high and 3000 mm wide. Three-track and bi-fold doors cover the widest openings. We confirm sizes after measuring your openings.",
   },
   {
     q: "Can I get a sliding window with a mosquito mesh?",

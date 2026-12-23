@@ -258,7 +258,7 @@ export const DoorsWindows: React.FC = () => {
         <Link to={`${DW_BASE}/sliding-windows-doors`} className="group block border border-[#EBE8E2] p-8 hover:border-[#C5A059] transition-colors">
           <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium text-[#C5A059]">Sliding</span>
           <h2 className="text-xl font-serif font-light text-[#121212] mt-3 mb-3">Aluminium sliding windows &amp; doors</h2>
-          <p className="text-sm text-[#6B6B6B] font-light leading-relaxed mb-4">2-track, 3-track, centre-opening, lift &amp; slide and slim-line sliding, with the system that suits each opening.</p>
+          <p className="text-sm text-[#6B6B6B] font-light leading-relaxed mb-4">2-track, 3-track, centre-opening, concealed-frame and slim-line sliding, with the system that suits each opening.</p>
           <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-[#121212] group-hover:text-[#C5A059]">See sliding types <ArrowRight size={11} /></span>
         </Link>
         <Link to={`${DW_BASE}/mosquito-mesh`} className="group block border border-[#EBE8E2] p-8 hover:border-[#C5A059] transition-colors">
