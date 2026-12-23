@@ -41,7 +41,7 @@ export const mapFaqs: Faq[] = [
   },
   {
     q: "Which plaster and microcement finishes does MAP offer?",
-    a: "MAP collections include Cimento microcement, Marbre Venetian plaster, Aar Coat, Exterior Stucco, 2D Metallics, Oyster, Texture Bubbles, Matt Decor and Pearl Burst, plus decorative wall stencils.",
+    a: "MAP collections include Cimento microcement, Marbre Venetian plaster, Aar Coat, Exterior Stucco, 2D Metallics, Oyster, Texture Bubbles, Matt Decor, Pearl Burst, Limewash, Marmarino, Urban Plast, Silcol and EarthCrete: 14 finishes in all, plus decorative wall stencils.",
   },
   {
     q: "Does MAP supply outside Hyderabad?",
