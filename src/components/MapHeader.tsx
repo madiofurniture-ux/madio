@@ -31,6 +31,9 @@ export const MapHeader: React.FC = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Only the MAP landing has a dark full-bleed hero under the bar.
+  const overHero = location.pathname.replace(/\/$/, "") === "/map";
+
   useEffect(() => setOpen(false), [location]);
 
   useEffect(() => {
@@ -44,7 +47,7 @@ export const MapHeader: React.FC = () => {
     <>
       <header
         className={`fixed top-0 inset-x-0 z-50 h-16 transition-colors duration-500 ${
-          scrolled || open ? "bg-charcoal/95 backdrop-blur-md border-b border-white/10" : "bg-gradient-to-b from-charcoal/80 to-charcoal/0"
+          scrolled || open || !overHero ? "bg-charcoal/95 backdrop-blur-md border-b border-white/10" : "bg-gradient-to-b from-charcoal/80 to-charcoal/0"
         }`}
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-10 h-full flex items-center justify-between gap-6">
