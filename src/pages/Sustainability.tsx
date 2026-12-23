@@ -7,8 +7,9 @@ import { sustainabilityFaqs } from "../data/faqs";
 import { FaqSection } from "../components/FaqSection";
 import { SUSTAINABILITY_PILLARS } from "../data/story";
 import { whatsappLink } from "../data/business";
-import heroImg from "../assets/dw2026/project-luxury-residence-sliding.webp";
-import limeImg from "../assets/products/marbre/3.jpg";
+import heroImg from "../assets/products/marbre/5.jpg";
+import limeImg from "../assets/products/cimento/7.jpg";
+import { CONTAINER, PageHero, btn } from "../components/core/ui";
 
 // Our sustainability vision. "Where we stand today" repeats published product
 // facts only (see SUSTAINABILITY_PILLARS in src/data/story.ts).
@@ -42,44 +43,41 @@ export const Sustainability: React.FC = () => {
   );
 
   return (
-    <div className="bg-[#F4F1EA]">
-      {/* Hero */}
-      <section className="relative bg-[#1E2420] text-white pt-40 pb-24 md:pt-48 md:pb-32 px-6 md:px-12 overflow-hidden">
-        <img
-          src={heroImg}
-          alt=""
-          aria-hidden="true"
-          fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover opacity-30"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1E2420] via-[#1E2420]/60 to-[#1E2420]/30" />
-        <div className="relative max-w-5xl mx-auto">
-          <span className="text-[10px] tracking-[0.3em] uppercase font-sans text-[#C5A059] block mb-6">
-            Our sustainability vision
-          </span>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-light leading-[1.08]">
-            Built to last is where <span className="italic text-[#C5A059]">responsible building begins.</span>
-          </h1>
-          <p className="mt-8 max-w-2xl text-sm md:text-lg font-light text-[#F4F1EA]/90 leading-relaxed">
-            The most sustainable product is the one nobody has to replace. So our first commitment is longevity:
-            systems, finishes and furniture chosen to stay in service for decades, and a team that keeps them working.
-            Here is where we stand today.
+    <div className="bg-warm-white">
+      <PageHero
+        eyebrow="Our sustainability vision"
+        title={
+          <>
+            Made to last, <span className="italic text-brand-gold">chosen with care.</span>
+          </>
+        }
+        intro={
+          <p>
+            Longevity comes first: door and window systems built for decades of service, wall finishes with published VOC
+            ratings, and furniture worth keeping. Below is what is already true of what we make, product by product.
           </p>
-        </div>
-      </section>
+        }
+        image={heroImg}
+        imageAlt="A bright hallway with smooth, light-coloured plaster walls and timber trim"
+        actions={
+          <a href="#today" className={btn.primaryOnDark}>
+            Where we stand today <ArrowRight size={13} aria-hidden="true" />
+          </a>
+        }
+      />
 
       {/* Where we stand today */}
-      <section className="py-20 md:py-28 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
-          <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium block mb-4 text-[#C5A059]">
+      <section id="today" className="py-20 lg:py-28">
+        <div className={CONTAINER}>
+          <span className="text-[11px] tracking-[0.3em] uppercase font-sans font-medium block mb-5 text-brand-gold">
             Where we stand today
           </span>
-          <h2 className="text-3xl md:text-4xl font-serif font-light text-[#121212] leading-snug max-w-2xl">
+          <h2 className="text-4xl md:text-5xl font-serif font-light text-[#121212] leading-[1.1] max-w-2xl">
             What is already true of <span className="italic text-[#C5A059]">what we make.</span>
           </h2>
-          <ul className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#EBE8E2] border border-[#EBE8E2]">
+          <ul className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-black/10 border border-black/10">
             {SUSTAINABILITY_PILLARS.map((p, i) => (
-              <li key={p.title} className="bg-white p-8 flex flex-col">
+              <li key={p.title} className="bg-white p-8 lg:p-10 flex flex-col reveal-on-scroll">
                 <span className="text-[10px] font-mono text-[#C5A059] block mb-3">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="font-serif text-2xl font-light text-[#121212]">{p.title}</h3>
                 <p className="mt-3 text-sm text-[#6B6B6B] font-light leading-relaxed flex-grow">{p.text}</p>
@@ -98,22 +96,22 @@ export const Sustainability: React.FC = () => {
       </section>
 
       {/* Specifying with intent: for architects and consultants */}
-      <section className="bg-white border-y border-[#EBE8E2] py-20 md:py-28 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <section className="bg-white border-y border-[#EBE8E2] py-20 lg:py-28">
+        <div className={`${CONTAINER} grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center`}>
           <div className="relative aspect-[4/3] bg-[#EBE8E2] overflow-hidden">
             <img
               src={limeImg}
-              alt="Marbre Venetian plaster finish by Madio Architectural Plasters"
+              alt="A Cimento microcement wall by Madio Architectural Plasters, with a framed mirror"
               loading="lazy"
               decoding="async"
               className="absolute inset-0 w-full h-full object-cover"
             />
           </div>
           <div>
-            <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium block mb-4 text-[#C5A059]">
+            <span className="text-[11px] tracking-[0.3em] uppercase font-sans font-medium block mb-5 text-brand-gold">
               For architects and consultants
             </span>
-            <h2 className="text-3xl md:text-4xl font-serif font-light text-[#121212] leading-snug">
+            <h2 className="text-4xl md:text-5xl font-serif font-light text-[#121212] leading-[1.1]">
               Specifying for a project <span className="italic text-[#C5A059]">with sustainability goals?</span>
             </h2>
             <p className="mt-6 text-sm md:text-base text-[#6B6B6B] font-light leading-relaxed">
@@ -124,7 +122,7 @@ export const Sustainability: React.FC = () => {
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <Link
                 to="/architects#register"
-                className="inline-flex items-center justify-center gap-2 bg-[#C5A059] text-white px-8 py-4 text-xs uppercase tracking-[0.25em] font-sans font-medium hover:bg-[#121212] transition-colors"
+                className={btn.primary}
               >
                 Ask the trade desk <ArrowRight size={12} />
               </Link>
@@ -132,7 +130,7 @@ export const Sustainability: React.FC = () => {
                 href={whatsappLink("Hello MADIO, I'm specifying a project with sustainability goals and would like product data.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 border border-[#121212] text-[#121212] px-8 py-4 text-xs uppercase tracking-[0.25em] font-sans font-medium hover:border-[#C5A059] hover:text-[#C5A059] transition-colors"
+                className={btn.secondary}
               >
                 <MessageCircle size={13} /> WhatsApp
               </a>
@@ -143,15 +141,15 @@ export const Sustainability: React.FC = () => {
 
       {/* Our plan: shown only once commitments are confirmed */}
       {COMMITMENTS.length > 0 && (
-        <section className="py-20 md:py-28 px-6 md:px-12">
-          <div className="max-w-7xl mx-auto">
-            <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium block mb-4 text-[#C5A059]">
+        <section className="py-20 lg:py-28">
+          <div className={CONTAINER}>
+            <span className="text-[11px] tracking-[0.3em] uppercase font-sans font-medium block mb-5 text-brand-gold">
               Our plan
             </span>
-            <h2 className="text-3xl md:text-4xl font-serif font-light text-[#121212] leading-snug">
+            <h2 className="text-4xl md:text-5xl font-serif font-light text-[#121212] leading-[1.1]">
               What we are <span className="italic text-[#C5A059]">working towards.</span>
             </h2>
-            <ul className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-px bg-[#EBE8E2] border border-[#EBE8E2]">
+            <ul className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-px bg-black/10 border border-black/10">
               {COMMITMENTS.map((c) => (
                 <li key={c.goal} className="bg-white p-8">
                   {c.by && <span className="text-[10px] uppercase tracking-[0.25em] font-sans text-[#6B6B6B]">By {c.by}</span>}

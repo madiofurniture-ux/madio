@@ -156,7 +156,7 @@ export const Architects: React.FC = () => {
       />
 
       {/* Three brands to specify */}
-      <section className="py-20 lg:py-28 px-6 lg:px-10">
+      <section className="py-20 lg:py-28">
         <div className={CONTAINER}>
           <span className="text-[11px] tracking-[0.3em] uppercase font-sans font-medium block mb-5 text-brand-gold">
             What you can specify
@@ -190,7 +190,7 @@ export const Architects: React.FC = () => {
       </section>
 
       {/* How the trade programme works */}
-      <section className="bg-white border-y border-[#EBE8E2] py-20 lg:py-28 px-6 lg:px-10">
+      <section className="bg-white border-y border-[#EBE8E2] py-20 lg:py-28">
         <div className={`${CONTAINER} grid grid-cols-1 lg:grid-cols-12 gap-12`}>
           <div className="lg:col-span-4">
             <span className="text-[11px] tracking-[0.3em] uppercase font-sans font-medium block mb-5 text-brand-gold">
@@ -221,7 +221,7 @@ export const Architects: React.FC = () => {
       </section>
 
       {/* Builders and developers */}
-      <section className="py-16 lg:py-20 px-6 lg:px-10 bg-charcoal text-white">
+      <section className="py-16 lg:py-20 bg-charcoal text-white">
         <div className={`${CONTAINER} flex flex-col md:flex-row md:items-center justify-between gap-8`}>
           <div className="max-w-2xl">
             <span className="text-[11px] tracking-[0.3em] uppercase font-sans font-medium block mb-3 text-brand-gold">
@@ -242,7 +242,7 @@ export const Architects: React.FC = () => {
       </section>
 
       {/* Resources */}
-      <section className="py-20 lg:py-28 px-6 lg:px-10">
+      <section className="py-20 lg:py-28">
         <div className={CONTAINER}>
           <span className="text-[11px] tracking-[0.3em] uppercase font-sans font-medium block mb-5 text-brand-gold">
             Specification resources
@@ -299,7 +299,7 @@ export const Architects: React.FC = () => {
       </section>
 
       {/* Registration / sample / visit form */}
-      <section id="register" className="bg-white border-t border-[#EBE8E2] py-20 lg:py-28 px-6 lg:px-10 scroll-mt-24">
+      <section id="register" className="bg-white border-t border-[#EBE8E2] py-20 lg:py-28 scroll-mt-24">
         <div className={`${CONTAINER} grid grid-cols-1 lg:grid-cols-12 gap-12 items-start`}>
           <aside className="lg:col-span-4 space-y-6">
             <span className="text-[11px] tracking-[0.3em] uppercase font-sans font-medium block text-brand-gold">
