@@ -1,0 +1,125 @@
+// Shared data helpers for the Madio Architectural Plasters (MAP) pages.
+// Everything here is derived from src/data/collections.ts, the material
+// families and the 2026 brochure; nothing is invented.
+import { collectionsData, type Collection } from "../../data/collections";
+import { familyByCollection, materialFamilies, type MaterialFamily } from "../../data/materialFamilies";
+
+export const MAP_BASE = "/map";
+export const MAP_NAME = "Madio Architectural Plasters (MAP)";
+export const MAP_QUOTE = "/contact?source=map";
+export const collectionPath = (id: string) => `${MAP_BASE}/products/${id}`;
+export const quotePath = (id?: string) => (id ? `${MAP_QUOTE}&collection=${id}` : MAP_QUOTE);
+
+// Placeholder values ("TODO" or empty) in the data stay off the page.
+export const hasValue = (v: string | undefined) =>
+  !!v && v.trim() !== "" && v.trim().toLowerCase() !== "todo";
+
+// Hand-picked editorial photos, one per page/section. They are kept out of the
+// per-finish photo slots below so no photo appears twice across the MAP pages.
+const editorialModules = import.meta.glob<string>(
+  [
+    "../../assets/products/cimento/8.jpg",
+    "../../assets/products/cimento/7.jpg",
+    "../../assets/products/exterior-stucco/9.jpeg",
+    "../../assets/products/exterior-stucco/4.jpeg",
+    "../../assets/products/exterior-stucco/7.jpeg",
+    "../../assets/products/oyster/8.jpg",
+    "../../assets/products/marbre/11.jpg",
+    "../../assets/products/2d-metallics/9.jpg",
+    "../../assets/products/matt-decor/8.jpg",
+  ],
+  { eager: true, import: "default" }
+);
+const ed = (path: string) => editorialModules[`../../assets/products/${path}`];
+
+export const editorial = {
+  landingHero: ed("cimento/8.jpg"),
+  landingStory: ed("exterior-stucco/9.jpeg"),
+  aboutHero: ed("exterior-stucco/4.jpeg"),
+  aboutDetail: ed("oyster/8.jpg"),
+  family: {
+    lime: ed("marbre/11.jpg"),
+    microcement: ed("cimento/7.jpg"),
+    mineral: undefined as string | undefined, // Silcol: no licensed photo yet
+    metallic: ed("2d-metallics/9.jpg"),
+    decorative: ed("matt-decor/8.jpg"),
+    facade: ed("exterior-stucco/7.jpeg"),
+  } satisfies Record<MaterialFamily, string | undefined>,
+};
+
+// Every licensed product photo, grouped by finish. Folder names match the
+// collection ids except 2D Metallics.
+const photoModules = import.meta.glob<string>("../../assets/products/*/*.{jpg,jpeg,JPG}", {
+  eager: true,
+  import: "default",
+});
+const folderToId: Record<string, string> = { "2d-metallics": "metallics-2d" };
+const reserved = new Set(Object.values(editorialModules));
+
+const byFinish: Record<string, string[]> = {};
+for (const [path, url] of Object.entries(photoModules).sort(([a], [b]) =>
+  a.localeCompare(b, undefined, { numeric: true })
+)) {
+  if (reserved.has(url)) continue;
+  const folder = path.split("/").slice(-2)[0];
+  const id = folderToId[folder] ?? folder;
+  (byFinish[id] ??= []).push(url);
+}
+
+/** Photos of one finish: [main, texture close-up, ...the rest]. Empty when photos are pending. */
+export function finishPhotos(c: Collection): string[] {
+  if (c.photoPending) return [];
+  const rest = (byFinish[c.id] ?? []).filter((u) => u !== c.image && u !== c.textureImage);
+  return [c.image, c.textureImage, ...rest];
+}
+
+/**
+ * Which photo a page uses for a finish, so each page shows a different view:
+ * 0 products index + finish page, 1 texture close-up, 2 MAP landing,
+ * 3 colour library, 4+ texture gallery wall.
+ */
+export function finishPhoto(c: Collection, slot: number): string | undefined {
+  const photos = finishPhotos(c);
+  if (photos.length === 0) return undefined;
+  return photos[slot] ?? photos[slot % photos.length];
+}
+
+/** Gallery wall: photos beyond the ones used on other pages. */
+export const galleryPhotos = (c: Collection) => finishPhotos(c).slice(4);
+
+// Where each finish is meant to go, only as stated in collections.ts or the
+// brochure ("Use" column and descriptions). No entry means nothing published.
+export type Placement = "Interior walls" | "Exterior & facade" | "Floors" | "Wet areas" | "Ceilings" | "Furniture" | "Accent walls";
+export const placements: Record<string, Placement[]> = {
+  cimento: ["Interior walls", "Floors", "Wet areas"],
+  earthcrete: ["Interior walls", "Floors", "Wet areas", "Ceilings", "Furniture", "Exterior & facade"],
+  "aar-coat": ["Interior walls", "Exterior & facade"],
+  "exterior-stucco": ["Exterior & facade"],
+  "metallics-2d": ["Accent walls"],
+  oyster: ["Interior walls"],
+  marbre: ["Interior walls", "Ceilings"],
+  "texture-bubbles": ["Interior walls"],
+  "matt-decor": ["Interior walls", "Exterior & facade"],
+  "pearl-burst": ["Accent walls"],
+  limewash: ["Interior walls"],
+  silcol: ["Interior walls", "Exterior & facade"],
+};
+
+export const familyOf = (c: Collection) =>
+  materialFamilies.find((f) => f.id === familyByCollection[c.id]);
+
+export const finishesInFamily = (family: MaterialFamily) =>
+  collectionsData.filter((c) => familyByCollection[c.id] === family);
+
+/** Same-family finishes first, then neighbours in the range. */
+export function relatedFinishes(c: Collection, count = 3): Collection[] {
+  const same = collectionsData.filter((x) => x.id !== c.id && familyByCollection[x.id] === familyByCollection[c.id]);
+  const i = collectionsData.findIndex((x) => x.id === c.id);
+  const others = collectionsData
+    .map((_, k) => collectionsData[(i + k + 1) % collectionsData.length])
+    .filter((x) => x.id !== c.id && !same.includes(x));
+  return [...same, ...others].slice(0, count);
+}
+
+export { collectionsData, materialFamilies };
+export type { Collection, MaterialFamily };
