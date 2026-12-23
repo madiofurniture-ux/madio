@@ -12,7 +12,7 @@ import { dwSystems } from "../../data/doorsWindows";
 import type { DWSystem } from "../../data/doorsWindows";
 import { DW_BASE, dwWhatsAppLink } from "../../data/dwArchitect";
 import backdropUrl from "../../assets/doors-windows/terrace-view.jpg";
-import posterUrl from "../../assets/dw2026/project-luxury-residence-sliding.webp";
+import posterUrl from "../../assets/dw2026/project-luxury-residence-sliding-2.webp";
 import type { SceneSpec, SlidingScene } from "./slidingScene";
 
 const GOLD = "#C5A059";

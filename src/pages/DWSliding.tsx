@@ -116,7 +116,7 @@ export const DWSliding: React.FC = () => {
           <SectionHeading
             eyebrow="Sliding Doors"
             title="Aluminium sliding doors for balconies, terraces and gardens."
-            intro="From a two-panel balcony door to a lift & slide door that opens a living room to the garden. Larger doors use thicker toughened glass or double-glazed units, on heavy-duty rollers with proper locks."
+            intro="From a two-panel balcony door to a lift & slide door that opens a living room to the garden. Larger doors take thicker glass, up to 38 mm on the Imperial Slim, on rollers rated up to 500 kg with multi-point locks."
           />
           <OpeningTypeGrid items={slidingDoorTypes} />
           <p className="mt-8 text-sm text-[#6B6B6B] font-light leading-relaxed max-w-2xl">
@@ -138,7 +138,7 @@ export const DWSliding: React.FC = () => {
           <SectionHeading
             eyebrow="Sliding Systems"
             title="Eight sliding systems, from concealed-frame glass walls to everyday windows."
-            intro={`Each opening type above is built on one of these aluminium systems, in 6063 alloy, with a ${warrantyText} warranty per system written down at handover. Open a system to see its full specification.`}
+            intro={`Each opening type above is built on one of these aluminium systems, with a ${warrantyText} warranty per system written down at handover. Open a system to see its full specification.`}
           />
           <SystemPicks
             ids={slidingSystemIds}

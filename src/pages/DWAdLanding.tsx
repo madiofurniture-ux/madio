@@ -23,7 +23,6 @@ import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle, ChevronDown, Download, Mail, MessageCircle, Phone, Send } from "lucide-react";
 import {
   DW_WARRANTY,
-  dwHardwarePro,
   dwMaxHeight,
   dwMinInterlock,
   dwPillars,
@@ -91,21 +90,19 @@ const maxGlass = Math.max(...dwSystems.map((s) => parseFloat((s.specs.glassThick
 
 const proofPoints = [
   { figure: dwMinInterlock, label: "Ultra-slim interlock" },
-  { figure: "Imported", label: "European hardware" },
+  { figure: "3.8 kPa", label: "Wind load rating" },
   { figure: dwMaxHeight, label: "Max window height" },
   { figure: DW_WARRANTY, label: "Warranty per system" },
 ];
 
-const standard = (name: string) => performanceStandards.find((s) => s.standard === name)?.specification ?? "";
-
 const keyFeatures = [
   { figure: dwMinInterlock, title: "Ultra-slim sightlines", body: `Interlock sightlines from ${dwMinInterlock}, so the frame recedes and the glass leads.` },
   { figure: dwMaxHeight, title: "Full-height glazing", body: `The ${titan?.name ?? "Imperial Slim"} carries windows up to ${dwMaxHeight} high${titan?.specs.loadCapacity ? ` on ${titan.specs.loadCapacity} rollers` : ""}.` },
-  { figure: "Imported", title: "European hardware", body: "Imported European hardware on every system, with single or multi-point locking." },
-  { figure: "Up to 38 dB", title: "Acoustic comfort", body: "Sound reduction when paired with appropriate glazing, with acoustic seals on every sash." },
-  { figure: standard("Wind Load Classification") || "Class A", title: "Wind load", body: "Wind load ratings from 0.8 kPa up to 3.8 kPa on the Imperial Slim." },
-  { figure: "6063-T5", title: "Architectural-grade aluminium", body: "Premium-grade alloy for strength and finish, 100% recyclable without loss of quality." },
-  { figure: `Up to ${maxGlass} mm`, title: "Glass of your choice", body: "Single glazing, double-glazed units (DGU) or laminated glass, by system and opening." },
+  { figure: "Tested", title: "Premium-grade hardware", body: "Premium-grade hardware that undergoes strict testing, with single or multi-point locking and top-and-bottom multi locking on the slim systems." },
+  { figure: "Quieter", title: "Noise reduction", body: "Specially designed glass options help reduce outside noise, chosen for each opening within the system's glass range." },
+  { figure: "Up to 3.8 kPa", title: "Wind load", body: "Engineered for strong winds, with wind load ratings from 0.8 kPa up to 3.8 kPa on the Imperial Slim, and advanced sealing against water leakage." },
+  { figure: "Aluminium", title: "Durable, low-maintenance profiles", body: "Non-combustible, resists rust and corrosion, easy to clean, and does not fade, warp or peel. Aluminium is also recyclable." },
+  { figure: `Up to ${maxGlass} mm`, title: "Glass for each opening", body: `Glass from 4 mm up to ${maxGlass} mm, depending on the system. The glass type is chosen for each opening within that range.` },
   { figure: DW_WARRANTY, title: "Warranty per system", body: "Confirmed and documented per system at handover, with care and maintenance guidance." },
 ];
 
@@ -137,17 +134,17 @@ const rangeGroups = rangeGroupIds
 const requirementOptions = [...dwApplicationGroups.filter((g) => g.id !== "also").map((g) => g.title), "Not sure yet"];
 
 const finishes = [
-  { title: "Powder coat, any RAL colour", body: "Multi-stage powder coating with QUALICOAT-standard finishes, and custom colour matching." },
-  { title: "Wood-grain finishes", body: "The warmth of timber on an aluminium profile, without sanding, sealing or painting." },
-  { title: "Anodised, bright or matte", body: "A timeless architectural finish for minimal and contemporary elevations." },
+  { title: "Powder-coated finish", body: "A durable powder-coated finish on every profile, applied in-house by our production partner." },
+  { title: "A wide range of colours", body: "A wide range of colour options to suit the elevation, for example matte black, bronze, champagne, silver or white." },
+  { title: "A finish that lasts", body: "Aluminium does not fade, warp or peel, and it wipes clean without sanding, sealing or painting." },
 ];
 
 const comparisonRows = materialComparison.filter((r) =>
   ["Durability", "Maintenance", "Strength-to-Weight", "Design Flexibility", "Fire Resistance", "Sustainability", "Aesthetic Profile"].includes(r.parameter),
 );
 
-// Hardware origin is already a hero proof point; warranty is appended per system.
-const standards = performanceStandards.filter((s) => s.standard !== "Warranty" && s.standard !== "Hardware Origin");
+// Warranty is appended per system, so it is left out of this list.
+const standards = performanceStandards.filter((s) => s.standard !== "Warranty");
 const installed = dwProjects.filter((p) => !p.isInspiration && p.photos.length > 0);
 const heroPhoto = installed[0]?.photos[0];
 
@@ -162,11 +159,11 @@ const faqs = [
   },
   {
     q: "What hardware do you use?",
-    a: `Imported European hardware on every system, with single or multi-point locking. The ${dwHardwarePro.name} collection adds multi-point locks, heavy-duty rollers and premium handles in powder-coated or chrome finish.`,
+    a: "Premium-grade hardware that undergoes strict testing, on every system. Locking is single or multi-point, with top-and-bottom multi locking on the slim sliding systems, and rollers are rated up to 500 kg on the Imperial Slim. The locking type of each system is listed in the range above.",
   },
   {
     q: "Which glass can the systems take?",
-    a: "Single glazing, double-glazed units (DGU) and laminated glass. The glass thickness each system accepts is listed against it in the range above.",
+    a: `Each system takes a stated glass thickness, from 4 mm up to ${maxGlass} mm on the Imperial Slim, listed against it in the range above. The glass type is chosen for each opening within that range, including specially designed glass options that help reduce outside noise.`,
   },
   {
     q: "Can you work with my architect?",
@@ -394,7 +391,7 @@ const QuoteButton: React.FC<{ onClick: () => void; children?: React.ReactNode; l
 export const DWAdLanding: React.FC = () => {
   usePageMeta(
     "Ultra-Slim Aluminium Windows & Doors in Hyderabad | Madio",
-    `Ultra-slim aluminium sliding, casement and folding windows and doors: interlocks from ${dwMinInterlock}, heights up to ${dwMaxHeight}, imported European hardware and a ${warrantyLabel} warranty per system. Get a project quote from Madio.`,
+    `Ultra-slim aluminium sliding, casement and folding windows and doors: interlocks from ${dwMinInterlock}, heights up to ${dwMaxHeight}, premium-grade tested hardware and a ${warrantyLabel} warranty per system. Get a project quote from Madio.`,
     { noindex: true },
   );
 
@@ -459,7 +456,7 @@ export const DWAdLanding: React.FC = () => {
               Ultra-slim aluminium <span className="italic text-[#C5A059]">windows & doors</span> for modern homes
             </h1>
             <p className="text-sm md:text-base text-[#C4B9A8] font-light leading-relaxed max-w-xl mb-8">
-              Sliding, casement and slide-and-fold systems in 6063-T5 architectural-grade aluminium, with interlocks from {dwMinInterlock}, windows up to {dwMaxHeight} high and imported European hardware with multi-point locking. Designed, measured and installed by Madio in Hyderabad.
+              Sliding, casement and slide-and-fold aluminium systems with interlocks from {dwMinInterlock}, windows up to {dwMaxHeight} high, wind load ratings up to 3.8 kPa and premium-grade, tested hardware with multi-point locking. Designed, measured and installed by Madio in Hyderabad.
             </p>
             <dl className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-white/10 border border-white/10 max-w-2xl">
               {proofPoints.map((p) => (
@@ -638,21 +635,20 @@ export const DWAdLanding: React.FC = () => {
           <div className="bg-white border border-[#EBE8E2] p-7">
             <h3 className="text-lg font-serif font-light text-[#121212] mb-3">Glass</h3>
             <ul className="flex flex-wrap gap-2 mb-3">
-              {["Single glazing", "Double-glazed units (DGU)", "Laminated"].map((t) => (
+              {[`4 – ${maxGlass} mm by system`, "Chosen for each opening", "Noise-reducing options"].map((t) => (
                 <li key={t} className="text-xs font-sans text-[#121212] bg-[#F4F1EA] px-3 py-1.5">{t}</li>
               ))}
             </ul>
-            <p className="text-xs text-[#6B6B6B] font-light leading-relaxed">Glass thickness from 5 mm up to {maxGlass} mm, depending on the system. Glass partitions use toughened glass.</p>
+            <p className="text-xs text-[#6B6B6B] font-light leading-relaxed">Glass thickness from 4 mm up to {maxGlass} mm, depending on the system (20 – 38 mm on the Imperial Slim). The glass type is chosen for each opening within that range, and specially designed glass options help reduce outside noise. Glass partitions use toughened glass.</p>
           </div>
           <div className="bg-white border border-[#EBE8E2] p-7">
-            <h3 className="text-lg font-serif font-light text-[#121212] mb-1">{dwHardwarePro.name}</h3>
-            <p className="text-xs italic text-[#6B6B6B] mb-3">{dwHardwarePro.tagline}</p>
+            <h3 className="text-lg font-serif font-light text-[#121212] mb-3">Hardware</h3>
             <ul className="flex flex-wrap gap-2 mb-3">
-              {dwHardwarePro.highlights.map((t) => (
+              {["Strictly tested", "Multi-point locking", "Top & bottom multi locking", "Rollers up to 500 kg"].map((t) => (
                 <li key={t} className="text-xs font-sans text-[#121212] bg-[#F4F1EA] px-3 py-1.5">{t}</li>
               ))}
             </ul>
-            <p className="text-xs text-[#6B6B6B] font-light leading-relaxed">Imported European hardware in powder-coated or chrome finish.</p>
+            <p className="text-xs text-[#6B6B6B] font-light leading-relaxed">Premium-grade hardware that undergoes strict testing, on robust materials, for smooth, silent sliding. The locking type of each system is listed in the range above.</p>
           </div>
         </div>
       </Section>
