@@ -100,7 +100,7 @@ function Section({ s, tracks }: { s: DWSystem; tracks: number }) {
   const y0 = 14;
   const ch = w / tracks;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Section through the ${tracks}-track frame: ${fw} mm wide, ${fh} mm high`} className="w-full h-auto">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Section through the track frame: ${fw} mm wide, ${fh} mm high`} className="w-full h-auto">
       <defs>
         <marker id="dwx-arrow-s" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M 0 2 L 10 5 L 0 8 z" fill={GOLD} />
@@ -114,8 +114,8 @@ function Section({ s, tracks }: { s: DWSystem; tracks: number }) {
         </g>
       ))}
       <line x1={x0} x2={x0 + w} y1={y0 + h + 16} y2={y0 + h + 16} stroke={GOLD} markerStart="url(#dwx-arrow-s)" markerEnd="url(#dwx-arrow-s)" />
-      <text x={W / 2} y={y0 + h + 32} fill={GOLD} fontSize="10" fontFamily="sans-serif" textAnchor="middle">
-        {tracks}-track frame {fw} mm × {fh} mm high
+      <text x={W / 2} y={y0 + h + 32} fill={GOLD} fontSize="9" fontFamily="sans-serif" textAnchor="middle">
+        {s.specs.trackWidth ? `${tracks}-track frame` : "Track frame"} {fw} mm × {fh} mm high
       </text>
     </svg>
   );
