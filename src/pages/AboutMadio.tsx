@@ -8,7 +8,7 @@ import { FaqSection } from "../components/FaqSection";
 import { BRANDS, EMAIL, EXPERIENCE_CENTER, PHONES } from "../data/business";
 import { ProjectJourney, SustainabilityTeaser, WelcomeSection, WhoWeWorkWith } from "../components/StorySections";
 import { BODY, CONTAINER, Eyebrow, H2, PageHero, PhotoPlaceholder, SECTION, btn } from "../components/core/ui";
-import heroImg from "../assets/products/exterior-stucco/7.jpeg";
+import heroImg from "../assets/core/about-stucco.webp";
 import furnitureLogo from "../assets/brand/madio-furniture-logo-cream.webp";
 import mapLogo from "../assets/brand/map-logo-white.webp";
 import dwLogo from "../assets/brand/madio-doors-windows-logo-gold.webp";

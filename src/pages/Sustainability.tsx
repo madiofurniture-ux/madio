@@ -7,8 +7,8 @@ import { sustainabilityFaqs } from "../data/faqs";
 import { FaqSection } from "../components/FaqSection";
 import { SUSTAINABILITY_PILLARS } from "../data/story";
 import { whatsappLink } from "../data/business";
-import heroImg from "../assets/products/marbre/5.jpg";
-import limeImg from "../assets/products/cimento/7.jpg";
+import heroImg from "../assets/core/sustainability-hallway.webp";
+import limeImg from "../assets/core/sustainability-cimento.webp";
 import { CONTAINER, PageHero, btn } from "../components/core/ui";
 
 // Our sustainability vision. "Where we stand today" repeats published product

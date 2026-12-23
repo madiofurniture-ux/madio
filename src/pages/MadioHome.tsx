@@ -17,13 +17,13 @@ import mapLogo from "../assets/brand/map-logo-white.webp";
 import dwLogo from "../assets/brand/madio-doors-windows-logo-gold.webp";
 
 // Photos: one per slot, none of them the division landings' own hero photos.
-import heroFurniture from "../assets/furniture/daybeds/MFDB-002.png";
-import heroMap from "../assets/products/marbre/11.jpg";
+import heroFurniture from "../assets/core/home-furniture-daybed.webp";
+import heroMap from "../assets/core/home-map-wall.webp";
 import heroDw from "../assets/dw2026/project-luxury-residence-sliding-2.webp";
-import rowFurniture from "../assets/furniture/outdoor/MFOUT-002.jpeg";
-import rowMap from "../assets/products/marbre/10.jpg";
+import rowFurniture from "../assets/core/home-furniture-terrace.webp";
+import rowMap from "../assets/core/home-map-bath.webp";
 import rowDw from "../assets/doors-windows/glass-partitions.jpeg";
-import architectsImg from "../assets/products/cimento/10.jpg";
+import architectsImg from "../assets/core/home-architects-corridor.webp";
 
 const TITLE = "Madio Gruppo | Furniture, Architectural Plasters & Doors and Windows in Hyderabad";
 const DESCRIPTION =
