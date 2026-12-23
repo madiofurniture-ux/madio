@@ -7,13 +7,25 @@ import { groupFaqs } from "../data/faqs";
 import { FaqSection } from "../components/FaqSection";
 import { BRANDS, EMAIL, EXPERIENCE_CENTER, PHONES } from "../data/business";
 import { ProjectJourney, SustainabilityTeaser, WelcomeSection, WhoWeWorkWith } from "../components/StorySections";
-import heroImg from "../assets/products/marbre/3.jpg";
+import { BODY, CONTAINER, Eyebrow, H2, PageHero, PhotoPlaceholder, SECTION, btn } from "../components/core/ui";
+import heroImg from "../assets/products/exterior-stucco/7.jpeg";
+import furnitureLogo from "../assets/brand/madio-furniture-logo-cream.webp";
+import mapLogo from "../assets/brand/map-logo-white.webp";
+import dwLogo from "../assets/brand/madio-doors-windows-logo-gold.webp";
 
 // Group "About" page: who MADIO is, the three brands, who it works with, how
 // a project runs and where to see it all. Every statement repeats a fact
 // already published on the site. Still to come from the owner (see the gap
 // list in src/data/story.ts): the founding story in his own words, a team
-// photo with names, project references and any certifications.
+// photo with names, project references and any certifications — shown as
+// clean placeholders below, never invented.
+
+const LOGOS: Record<string, { src: string; h: string }> = {
+  furniture: { src: furnitureLogo, h: "h-7" },
+  map: { src: mapLogo, h: "h-9" },
+  "doors-windows": { src: dwLogo, h: "h-9" },
+};
+
 export const AboutMadio: React.FC = () => {
   usePageMeta(
     "About MADIO | Furniture, Architectural Plasters, Doors & Windows, Hyderabad",
@@ -38,44 +50,57 @@ export const AboutMadio: React.FC = () => {
   );
 
   return (
-    <div className="bg-[#F4F1EA]">
-      <section className="relative bg-[#121212] text-white pt-40 pb-24 md:pt-48 md:pb-32 px-6 md:px-12 overflow-hidden">
-        <img src={heroImg} alt="" aria-hidden="true" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover opacity-30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/60 to-[#121212]/40" />
-        <div className="relative max-w-5xl mx-auto">
-          <span className="text-[10px] tracking-[0.3em] uppercase font-sans text-[#C5A059] block mb-6">About MADIO</span>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-light leading-[1.08]">
-            Spaces shaped by craft, <span className="italic text-[#C5A059]">chosen together.</span>
-          </h1>
-          <p className="mt-8 max-w-2xl text-sm md:text-lg font-light text-[#F4F1EA]/90 leading-relaxed">
-            MADIO, also known as Madio Gruppo, is a Hyderabad design house of three brands: furniture, architectural
-            plaster finishes, and aluminium door and window systems. Architects, builders, homeowners and hospitality
-            teams come to one Experience Center in Kondapur to see them side by side, and work with one team from the
-            first conversation to handover.
+    <div className="bg-warm-white">
+      <PageHero
+        eyebrow="About MADIO"
+        title={
+          <>
+            A Hyderabad house of <span className="italic text-brand-gold">three brands.</span>
+          </>
+        }
+        intro={
+          <p>
+            MADIO, also known as Madio Gruppo, brings together furniture, architectural plaster finishes, and aluminium
+            door and window systems. Architects, builders, homeowners and hospitality teams come to one Experience Center
+            in Kondapur to see them side by side, and work with one team from the first conversation to handover.
           </p>
-        </div>
-      </section>
+        }
+        image={heroImg}
+        imageAlt="A textured exterior stucco wall in warm light"
+        actions={
+          <>
+            <Link to="/visit" className={btn.primaryOnDark}>
+              Visit the Experience Center <ArrowRight size={13} aria-hidden="true" />
+            </Link>
+            <a href="#brands" className={btn.secondaryOnDark}>
+              Meet the brands
+            </a>
+          </>
+        }
+      />
 
       <WelcomeSection aboutLink={false} />
 
-      {/* Brands */}
-      <section className="py-20 md:py-28 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-serif font-light text-[#121212] leading-snug">
-            Three brands, <span className="italic text-[#C5A059]">one team.</span>
-          </h2>
-          <p className="mt-4 max-w-2xl text-sm md:text-base text-[#6B6B6B] font-light leading-relaxed">
-            Each brand has its own specialists, and they work as one when a project needs all three. Madio
-            Architectural Plasters also supplies projects across India and couriers mock-up boards to architecture
-            offices nationwide.
-          </p>
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-px bg-[#EBE8E2] border border-[#EBE8E2]">
+      {/* Brands, with their official logos */}
+      <section id="brands" className={`${SECTION} bg-warm-white`}>
+        <div className={CONTAINER}>
+          <div className="max-w-3xl">
+            <Eyebrow>The brands</Eyebrow>
+            <h2 className={`${H2} mt-6 text-brand-black`}>
+              Three specialists, <span className="italic text-brand-gold">working as one.</span>
+            </h2>
+            <p className={`${BODY} mt-6`}>
+              Each brand has its own experts. When a project needs all three, they plan it together. Madio Architectural
+              Plasters also supplies projects across India and couriers mock-up boards to architecture offices nationwide.
+            </p>
+          </div>
+          <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-3">
             {BRANDS.map((b) => (
-              <Link key={b.key} to={b.href} className="group bg-white p-8 md:p-10 flex flex-col hover:bg-[#F4F1EA] transition-colors">
-                <h3 className="font-serif text-2xl font-light text-[#121212] group-hover:text-[#C5A059] transition-colors">{b.name}</h3>
-                <p className="mt-4 text-sm text-[#6B6B6B] font-light leading-relaxed flex-grow">{b.summary}</p>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-[#C5A059]">
-                  Explore <ArrowUpRight size={12} />
+              <Link key={b.key} to={b.href} className="group bg-charcoal text-white p-8 lg:p-10 flex flex-col min-h-[320px] reveal-on-scroll">
+                <img src={LOGOS[b.key].src} alt={b.name} className={`${LOGOS[b.key].h} w-auto self-start`} loading="lazy" decoding="async" />
+                <p className="mt-8 text-sm text-white/65 font-light leading-relaxed flex-grow">{b.summary}</p>
+                <span className="mt-8 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-brand-gold group-hover:text-white transition-colors">
+                  Explore {b.name.replace(" (MAP)", "")} <ArrowUpRight size={13} aria-hidden="true" />
                 </span>
               </Link>
             ))}
@@ -83,56 +108,70 @@ export const AboutMadio: React.FC = () => {
         </div>
       </section>
 
-      <WhoWeWorkWith />
+      <WhoWeWorkWith className="bg-white border-y border-black/5" />
 
-      <ProjectJourney />
+      <ProjectJourney className="bg-warm-white" />
+
+      {/* What the owner still needs to supply: shown honestly, not invented */}
+      <section className={`${SECTION} bg-white border-y border-black/5`}>
+        <div className={`${CONTAINER} grid grid-cols-1 lg:grid-cols-12 gap-12`}>
+          <div className="lg:col-span-5">
+            <Eyebrow>The people behind MADIO</Eyebrow>
+            <h2 className={`${H2} mt-6 text-brand-black`}>A small team you get to know.</h2>
+            <p className={`${BODY} mt-6`}>
+              Design consultants at the Experience Center, MAP's own applicators and specialist-trained installation teams
+              for door and window systems. Our team story and portraits are being prepared.
+            </p>
+          </div>
+          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <PhotoPlaceholder label="Team photo coming soon" className="aspect-[3/4] col-span-2 sm:col-span-1" />
+            <PhotoPlaceholder label="Studio photo coming soon" className="aspect-[3/4]" />
+            <PhotoPlaceholder label="Project photo coming soon" className="aspect-[3/4]" />
+          </div>
+        </div>
+      </section>
 
       <SustainabilityTeaser />
 
       {/* Where to find us */}
-      <section className="bg-white border-b border-[#EBE8E2] py-20 md:py-28 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
+      <section className={`${SECTION} bg-warm-white`}>
+        <div className={`${CONTAINER} grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20`}>
           <div>
-            <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium block mb-4 text-[#C5A059]">
-              Visit us
-            </span>
-            <h2 className="text-3xl md:text-4xl font-serif font-light text-[#121212] leading-snug">
-              See, touch and compare <span className="italic text-[#C5A059]">at the Experience Center.</span>
+            <Eyebrow>Visit us</Eyebrow>
+            <h2 className={`${H2} mt-6 text-brand-black`}>
+              See, touch and compare <span className="italic text-brand-gold">in one place.</span>
             </h2>
-            <p className="mt-6 text-sm text-[#6B6B6B] font-light leading-relaxed max-w-md">
-              Furniture, MAP finishes and door and window systems from all three brands are on display under one roof.
+            <p className={`${BODY} mt-6 max-w-md`}>
               Walk in, or book a private design consultation for you and your client.{" "}
-              <Link to="/architects" className="text-[#121212] underline hover:text-[#C5A059]">
+              <Link to="/architects" className="text-brand-black underline underline-offset-4 hover:text-brand-gold">
                 Architects and designers
               </Link>{" "}
               can also register with our trade desk.
             </p>
           </div>
-          <div>
-            <h2 className="text-3xl font-serif font-light text-[#121212] leading-snug">
-              Where to <span className="italic text-[#C5A059]">find us.</span>
-            </h2>
-            <div className="mt-8 text-sm text-[#121212] font-light leading-relaxed space-y-2">
-              <p className="font-medium">{EXPERIENCE_CENTER.name}</p>
-              <p>{EXPERIENCE_CENTER.fullAddress}</p>
-              <p className="text-[#6B6B6B]">{EXPERIENCE_CENTER.hours}</p>
-              <p className="text-[#6B6B6B] pt-2">
-                {PHONES.map((p) => p.label).join(" · ")}
-                <br />
+          <div className="border-t border-black/10 pt-8 md:border-t-0 md:pt-0 md:border-l md:pl-12">
+            <p className="font-serif text-2xl font-light text-brand-black">{EXPERIENCE_CENTER.name}</p>
+            <address className="not-italic mt-4 text-base text-brand-grey font-light leading-relaxed">{EXPERIENCE_CENTER.fullAddress}</address>
+            <p className="mt-3 text-sm text-brand-grey font-light">{EXPERIENCE_CENTER.hours}</p>
+            <p className="mt-4 text-sm text-brand-black font-light tabular">
+              {PHONES.map((p, i) => (
+                <React.Fragment key={p.tel}>
+                  {i > 0 && " · "}
+                  <a href={`tel:${p.tel}`} className="hover:text-brand-gold">
+                    {p.label}
+                  </a>
+                </React.Fragment>
+              ))}
+              <br />
+              <a href={`mailto:${EMAIL}`} className="hover:text-brand-gold">
                 {EMAIL}
-              </p>
-            </div>
+              </a>
+            </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <Link
-                to="/visit"
-                className="inline-flex items-center justify-center gap-2 bg-[#C5A059] text-white px-8 py-4 text-xs uppercase tracking-[0.25em] font-sans font-medium hover:bg-[#121212] transition-colors"
-              >
-                Book a visit <ArrowRight size={12} />
+              <Link to="/visit" className={btn.primary}>
+                Book a visit <ArrowRight size={13} aria-hidden="true" />
               </Link>
-              <Link
-                to="/contact?source=general"
-                className="inline-flex items-center justify-center border border-[#121212] text-[#121212] px-8 py-4 text-xs uppercase tracking-[0.25em] font-sans font-medium hover:border-[#C5A059] hover:text-[#C5A059] transition-colors"
-              >
+              <Link to="/contact" className={btn.secondary}>
                 Contact
               </Link>
             </div>
@@ -145,7 +184,7 @@ export const AboutMadio: React.FC = () => {
         eyebrow="Good to know"
         title={
           <>
-            Questions about <span className="italic text-[#C5A059]">MADIO.</span>
+            Questions about <span className="italic text-brand-gold">MADIO.</span>
           </>
         }
       />

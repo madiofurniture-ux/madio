@@ -8,27 +8,27 @@ import { FaqSection } from "../components/FaqSection";
 import { LeadForm } from "../components/LeadForm";
 import { BRANDS, EXPERIENCE_CENTER, whatsappLink } from "../data/business";
 import { collectionsData } from "../data/collections";
-import furnitureImg from "../assets/furniture/home-hero.jpeg";
-import mapImg from "../assets/products/cimento/3.jpg";
-import dwImg from "../assets/dw2026/project-luxury-residence-sliding.webp";
+import furnitureImg from "../assets/furniture/daybeds/MFDB-006.jpeg";
+import mapImg from "../assets/products/2d-metallics/3.jpg";
+import heroImg from "../assets/products/matt-decor/7.jpg";
+import dwImg from "../assets/dw2026/slidefold.webp";
 import { BROCHURE_NOTE, BROCHURE_URL } from "../lib/brochure";
-
-const ACCENT = "#C5A059";
+import { CONTAINER, PageHero, btn } from "../components/core/ui";
 
 const BRAND_IMAGES: Record<string, { src: string; alt: string; next: { label: string; to: string } }> = {
   furniture: {
     src: furnitureImg,
-    alt: "Living room furnished by Madio Furniture",
-    next: { label: "Browse furniture", to: "/#categories" },
+    alt: "A Madio Furniture cane-and-timber daybed with linen cushions",
+    next: { label: "Browse furniture", to: "/furniture" },
   },
   map: {
     src: mapImg,
-    alt: "Cimento microcement surface by Madio Architectural Plasters",
+    alt: "A bedroom wall finished in 2D Metallics by Madio Architectural Plasters",
     next: { label: "Specs for every finish", to: "/map/products" },
   },
   "doors-windows": {
     src: dwImg,
-    alt: "Madio slim sliding system across a full-width living room opening",
+    alt: "A Madio aluminium slide-and-fold door system",
     next: { label: "Doors & Windows for architects", to: "/doors-windows/architects" },
   },
 };
@@ -126,62 +126,51 @@ export const Architects: React.FC = () => {
   );
 
   return (
-    <div className="bg-[#F4F1EA]">
-      {/* Hero */}
-      <section className="relative bg-[#121212] text-white pt-40 pb-24 md:pt-48 md:pb-32 px-6 md:px-12 overflow-hidden">
-        <img
-          src={mapImg}
-          alt=""
-          aria-hidden="true"
-          fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover opacity-30"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/60 to-[#121212]/40" />
-        <div className="relative max-w-5xl mx-auto">
-          <span className="text-[10px] tracking-[0.3em] uppercase font-sans text-[#C5A059] block mb-6">
-            Architects · Interior designers · Builders & developers
-          </span>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-light leading-[1.08]">
-            Your design, <span className="italic text-[#C5A059]">carried through.</span>
-          </h1>
-          <p className="mt-8 max-w-2xl text-sm md:text-lg font-light text-[#F4F1EA]/90 leading-relaxed">
+    <div className="bg-warm-white">
+      <PageHero
+        eyebrow="Architects · Interior designers · Builders"
+        title={
+          <>
+            Your design, <span className="italic text-brand-gold">carried through.</span>
+          </>
+        }
+        intro={
+          <p>
             You bring the vision. We help it arrive on site intact: furniture, wall and floor finishes, and door and
             window systems specified with one team, shown to your client side by side at our Experience Center in
             Hyderabad, and backed by samples and specifications for your drawings.
           </p>
-          <div className="mt-10 flex flex-col sm:flex-row gap-4">
-            <a
-              href="#register"
-              className="inline-flex items-center justify-center gap-2 px-10 py-4 text-xs uppercase tracking-[0.25em] font-sans font-medium bg-[#C5A059] text-white hover:bg-white hover:text-[#121212] transition-all duration-300"
-            >
-              Register your practice <ArrowRight size={12} />
+        }
+        image={heroImg}
+        imageAlt="A copper-toned Matt Decor wall behind a stone basin and mirror"
+        actions={
+          <>
+            <a href="#register" className={btn.primaryOnDark}>
+              Register your practice <ArrowRight size={13} aria-hidden="true" />
             </a>
-            <Link
-              to="/visit?role=Architect"
-              className="inline-flex items-center justify-center px-10 py-4 text-xs uppercase tracking-[0.25em] font-sans font-medium border border-white/70 text-white hover:bg-white hover:text-[#121212] transition-all duration-300"
-            >
+            <Link to="/visit?role=Architect" className={btn.secondaryOnDark}>
               Book a client visit
             </Link>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+      />
 
       {/* Three brands to specify */}
-      <section className="py-20 md:py-28 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
-          <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium block mb-4" style={{ color: ACCENT }}>
+      <section className="py-20 lg:py-28 px-6 lg:px-10">
+        <div className={CONTAINER}>
+          <span className="text-[11px] tracking-[0.3em] uppercase font-sans font-medium block mb-5 text-brand-gold">
             What you can specify
           </span>
-          <h2 className="text-3xl md:text-4xl font-serif font-light text-[#121212] leading-snug max-w-2xl">
+          <h2 className="text-4xl md:text-5xl font-serif font-light text-[#121212] leading-[1.1] max-w-2xl">
             Three brands, <span className="italic text-[#C5A059]">one specification partner.</span>
           </h2>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
             {BRANDS.map((b) => {
               const img = BRAND_IMAGES[b.key];
               return (
-                <article key={b.key} className="bg-white border border-[#EBE8E2] flex flex-col">
+                <article key={b.key} className="group bg-white border border-black/10 flex flex-col reveal-on-scroll">
                   <div className="aspect-[4/3] overflow-hidden bg-[#EBE8E2]">
-                    <img src={img.src} alt={img.alt} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                    <img src={img.src} alt={img.alt} loading="lazy" decoding="async" className="media-zoom w-full h-full object-cover" />
                   </div>
                   <div className="p-7 flex flex-col flex-grow">
                     <h3 className="font-serif text-2xl font-light text-[#121212]">{b.name}</h3>
@@ -201,13 +190,13 @@ export const Architects: React.FC = () => {
       </section>
 
       {/* How the trade programme works */}
-      <section className="bg-white border-y border-[#EBE8E2] py-20 md:py-28 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <section className="bg-white border-y border-[#EBE8E2] py-20 lg:py-28 px-6 lg:px-10">
+        <div className={`${CONTAINER} grid grid-cols-1 lg:grid-cols-12 gap-12`}>
           <div className="lg:col-span-4">
-            <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium block mb-4" style={{ color: ACCENT }}>
+            <span className="text-[11px] tracking-[0.3em] uppercase font-sans font-medium block mb-5 text-brand-gold">
               How it works
             </span>
-            <h2 className="text-3xl md:text-4xl font-serif font-light text-[#121212] leading-snug">
+            <h2 className="text-4xl md:text-5xl font-serif font-light text-[#121212] leading-[1.1]">
               From first brief <span className="italic text-[#C5A059]">to handover.</span>
             </h2>
             <p className="mt-6 text-sm text-[#6B6B6B] font-light leading-relaxed">
@@ -232,20 +221,20 @@ export const Architects: React.FC = () => {
       </section>
 
       {/* Builders and developers */}
-      <section className="py-16 md:py-20 px-6 md:px-12 bg-[#C4B9A8]">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-8">
+      <section className="py-16 lg:py-20 px-6 lg:px-10 bg-charcoal text-white">
+        <div className={`${CONTAINER} flex flex-col md:flex-row md:items-center justify-between gap-8`}>
           <div className="max-w-2xl">
-            <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium block mb-3 text-[#121212]/70">
+            <span className="text-[11px] tracking-[0.3em] uppercase font-sans font-medium block mb-3 text-brand-gold">
               Builders and developers
             </span>
-            <p className="text-2xl md:text-3xl font-serif font-light text-[#121212] leading-snug">
+            <p className="text-2xl md:text-3xl font-serif font-light text-white leading-snug">
               Furnishing, finishing and glazing a residential project? Ask about furniture packages planned per flat,
               alongside finishes and openings for the whole building.
             </p>
           </div>
           <a
             href="#register"
-            className="shrink-0 inline-flex items-center gap-2 bg-[#121212] text-white px-8 py-4 text-xs uppercase tracking-[0.25em] font-sans font-medium hover:bg-[#C5A059] transition-colors duration-300"
+            className={`shrink-0 ${btn.primaryOnDark}`}
           >
             Discuss a project <ArrowRight size={12} />
           </a>
@@ -253,12 +242,12 @@ export const Architects: React.FC = () => {
       </section>
 
       {/* Resources */}
-      <section className="py-20 md:py-28 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
-          <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium block mb-4" style={{ color: ACCENT }}>
+      <section className="py-20 lg:py-28 px-6 lg:px-10">
+        <div className={CONTAINER}>
+          <span className="text-[11px] tracking-[0.3em] uppercase font-sans font-medium block mb-5 text-brand-gold">
             Specification resources
           </span>
-          <h2 className="text-3xl md:text-4xl font-serif font-light text-[#121212] leading-snug">
+          <h2 className="text-4xl md:text-5xl font-serif font-light text-[#121212] leading-[1.1]">
             Downloads and <span className="italic text-[#C5A059]">references.</span>
           </h2>
           <ul className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#EBE8E2] border border-[#EBE8E2]">
@@ -310,13 +299,13 @@ export const Architects: React.FC = () => {
       </section>
 
       {/* Registration / sample / visit form */}
-      <section id="register" className="bg-white border-t border-[#EBE8E2] py-20 md:py-28 px-6 md:px-12 scroll-mt-24">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <section id="register" className="bg-white border-t border-[#EBE8E2] py-20 lg:py-28 px-6 lg:px-10 scroll-mt-24">
+        <div className={`${CONTAINER} grid grid-cols-1 lg:grid-cols-12 gap-12 items-start`}>
           <aside className="lg:col-span-4 space-y-6">
-            <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium block" style={{ color: ACCENT }}>
+            <span className="text-[11px] tracking-[0.3em] uppercase font-sans font-medium block text-brand-gold">
               Trade desk
             </span>
-            <h2 className="text-3xl md:text-4xl font-serif font-light text-[#121212] leading-snug">
+            <h2 className="text-4xl md:text-5xl font-serif font-light text-[#121212] leading-[1.1]">
               Register, request samples <span className="italic text-[#C5A059]">or book a visit.</span>
             </h2>
             <p className="text-sm text-[#6B6B6B] font-light leading-relaxed">
