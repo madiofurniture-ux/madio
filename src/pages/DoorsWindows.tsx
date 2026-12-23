@@ -30,7 +30,6 @@ import {
 } from "../data/dwArchitect";
 import { ConsultBand, DataTable } from "../components/dw/DWUI";
 import { Elevation, elevationFor } from "../components/dw/Elevation";
-import { SlidingDoorStudio } from "../components/dw/SlidingDoorStudio";
 import { WhoWeWorkWith, ProjectSteps } from "../components/PeopleAndProcess";
 import { responsiveImg } from "../lib/image";
 import dwLogoOfficial from "../assets/brand/madio-doors-windows-logo-gold.webp";
@@ -225,7 +224,8 @@ export const DoorsWindows: React.FC = () => {
       </div>
     </section>
 
-    <SlidingDoorStudio />
+    {/* "Try a sliding system" configurator taken off the page on the owner's request
+        (Dec 23): to come back only as a professional, drawing-led version. */}
 
     {/* ================================================================
         ABOUT — reworded to remove the "premium manufacturer" claim.
