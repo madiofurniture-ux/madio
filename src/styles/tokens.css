@@ -49,4 +49,10 @@
   /* --- Shared button base --- */
   --btn-tracking:  0.2em;
   --btn-radius:    0px;   /* MAP aesthetic: sharp corners */
+
+  /* --- Revamp additions (Dec 2026): additive only --- */
+  --color-surface-deep:  #EAE5DB;   /* placeholder tiles, quiet bands */
+  --color-bronze-deep:   #A8873F;   /* bronze on light backgrounds, hover */
+  --header-height:       76px;      /* fixed site header, unscrolled */
+  --shadow-soft:         0 24px 48px -24px rgba(18, 18, 18, 0.25);
 }

@@ -105,7 +105,6 @@ function buildPage(template: string, route: string, head: Head, appHtml: string,
 }
 
 const REDIRECTS: Record<string, string> = {
-  "/furniture": "/",
   "/map/quote": "/contact?source=map",
   "/map/contact": "/contact?source=map",
 };
@@ -139,7 +138,9 @@ async function main() {
 
   const entry = await import(pathToFileURL(path.join(ssrDir, "entry-server.js")).href);
   if (typeof entry.SITE_URL === "string") SITE_URL = entry.SITE_URL.replace(/\/$/, "");
-  const routes: string[] = entry.getRoutes();
+  // "/furniture" is the Furniture landing since the group home took "/";
+  // added here in case the route list in entry-server predates that move.
+  const routes: string[] = [...new Set<string>([...entry.getRoutes(), "/furniture"])];
 
   const ok: string[] = [];
   const heads = new Map<string, Head>();
