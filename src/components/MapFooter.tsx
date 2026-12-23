@@ -1,97 +1,94 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Globe, ArrowRight } from "lucide-react";
-import mapLogo from "../assets/map-logo.png";
+import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
+// Official MAP logo (Drive "MADIO Brand Logos (Official)").
+import mapLogo from "../assets/brand/map-logo-white.webp";
+import { EMAIL, EXPERIENCE_CENTER, PHONES, whatsappLink } from "../data/business";
+import { finishesInFamily, materialFamilies } from "./map/mapData";
 
 export const MapFooter: React.FC = () => {
-  const currentYear = new Date().getFullYear();
-
+  const year = new Date().getFullYear();
   return (
-    <footer className="bg-[#121212] text-[#F4F1EA] pt-20 pb-8 border-t border-[#2A2A2A]">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
-        {/* Brand Column */}
-        <div className="flex flex-col space-y-6">
-          <div>
-            <Link to="/map">
-              <img src={mapLogo} alt="MAP" className="h-[30px] w-auto brightness-0 invert" />
+    <footer className="bg-charcoal text-white/70 pt-20 pb-10 border-t border-white/10">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-white/10">
+          <div className="lg:col-span-4">
+            <Link to="/map" aria-label="Madio Architectural Plasters (MAP) home">
+              <img src={mapLogo} alt="Madio Architectural Plasters (MAP)" width={1400} height={416} loading="lazy" className="h-10 w-auto" />
             </Link>
+            <p className="text-sm leading-relaxed mt-6 max-w-sm">
+              Microcement, Venetian and lime plasters, mineral and facade finishes, formulated and applied in-house. A
+              MADIO brand, Hyderabad.
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row gap-3">
+              <Link
+                to="/contact?source=map"
+                className="inline-flex items-center justify-center px-6 py-3.5 text-[11px] uppercase tracking-[0.2em] bg-brand-gold text-charcoal hover:bg-white transition-colors"
+              >
+                Request a quote
+              </Link>
+              <a
+                href={whatsappLink("Hello Madio Architectural Plasters, I have a question about your finishes.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[11px] uppercase tracking-[0.2em] border border-white/30 text-white hover:border-brand-gold hover:text-brand-gold transition-colors"
+              >
+                <MessageCircle size={14} /> WhatsApp
+              </a>
+            </div>
           </div>
-          <p className="text-xs text-[#C4B9A8] font-light leading-relaxed max-w-sm">
-            A luxury decorative surfaces and architectural finishes brand. Formulating elite mineral plasters, microcements, and textured paints designed to elevate architectural spaces.
-          </p>
-        </div>
 
-        {/* Collections Quick Links */}
-        <div>
-          <h4 className="text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#C5A059] mb-6">
-            Key Collections
-          </h4>
-          <ul className="space-y-3 text-xs text-[#C4B9A8] font-light">
-            <li><Link to="/map/products/cimento" className="hover:text-white transition-colors duration-300">Cimento (Microcement)</Link></li>
-            <li><Link to="/map/products/marbre" className="hover:text-white transition-colors duration-300">Marbre (Venetian Plaster)</Link></li>
-            <li><Link to="/map/products/matt-decor" className="hover:text-white transition-colors duration-300">Matt Decor (Colour Wash)</Link></li>
-            <li><Link to="/map/products/pearl-burst" className="hover:text-white transition-colors duration-300">Pearl Burst (Metallic Pearl)</Link></li>
-            <li><Link to="/map/products/metallics-2d" className="hover:text-white transition-colors duration-300">2D Metallics (Pearl Gloss)</Link></li>
-          </ul>
-        </div>
-
-        {/* Contact Information */}
-        <div className="space-y-4">
-          <h4 className="text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#C5A059] mb-6">
-            Hyderabad HQ
-          </h4>
-          <ul className="space-y-3.5 text-xs text-[#C4B9A8] font-light">
-            <li className="flex items-start space-x-3">
-              <MapPin size={16} className="text-[#C5A059] shrink-0 mt-0.5" />
-              <span className="leading-relaxed">1st Floor, Road No.1, Plot No.25, Shilpa Hills, Kondapur, Hyderabad, Telangana 500084</span>
-            </li>
-            <li className="flex items-center space-x-3">
-              <Phone size={14} className="text-[#C5A059] shrink-0" />
-              <div className="flex flex-col">
-                <a href="tel:+919948601899" className="hover:text-white transition-colors">+91 99486 01899</a>
-                <a href="tel:+919948601799" className="hover:text-white transition-colors">+91 99486 01799</a>
+          <nav aria-label="MAP finishes" className="lg:col-span-5 grid grid-cols-2 gap-x-8 gap-y-8">
+            {materialFamilies.map((f) => (
+              <div key={f.id}>
+                <h2 className="text-[10px] uppercase tracking-[0.25em] text-brand-gold mb-3">{f.label}</h2>
+                <ul className="space-y-2 text-sm">
+                  {finishesInFamily(f.id).map((c) => (
+                    <li key={c.id}>
+                      <Link to={`/map/products/${c.id}`} className="hover:text-white transition-colors">
+                        {c.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </li>
-            <li className="flex items-center space-x-3">
-              <Mail size={14} className="text-[#C5A059] shrink-0" />
-              <a href="mailto:info@madio.in" className="hover:text-white transition-colors">info@madio.in</a>
-            </li>
-            <li className="flex items-center space-x-3">
-              <Globe size={14} className="text-[#C5A059] shrink-0" />
-              <a href="http://www.madio.in" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">www.madio.in</a>
-            </li>
-          </ul>
+            ))}
+          </nav>
+
+          <div className="lg:col-span-3 space-y-5 text-sm">
+            <h2 className="text-[10px] uppercase tracking-[0.25em] text-brand-gold">{EXPERIENCE_CENTER.name}</h2>
+            <p className="flex items-start gap-3">
+              <MapPin size={15} className="text-brand-gold shrink-0 mt-0.5" aria-hidden="true" />
+              <a href={EXPERIENCE_CENTER.mapsUrl} target="_blank" rel="noopener noreferrer" className="leading-relaxed hover:text-white">
+                {EXPERIENCE_CENTER.fullAddress}
+              </a>
+            </p>
+            <p className="text-white/50">{EXPERIENCE_CENTER.hours}</p>
+            <p className="flex items-start gap-3">
+              <Phone size={14} className="text-brand-gold shrink-0 mt-1" aria-hidden="true" />
+              <span className="flex flex-col">
+                {PHONES.map((p) => (
+                  <a key={p.tel} href={`tel:${p.tel}`} className="hover:text-white">{p.label}</a>
+                ))}
+              </span>
+            </p>
+            <p className="flex items-center gap-3">
+              <Mail size={14} className="text-brand-gold shrink-0" aria-hidden="true" />
+              <a href={`mailto:${EMAIL}`} className="hover:text-white">{EMAIL}</a>
+            </p>
+          </div>
         </div>
 
-        {/* Newsletter */}
-        <div className="space-y-6">
-          <h4 className="text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#C5A059]">
-            Architectural Updates
-          </h4>
-          <p className="text-xs text-[#C4B9A8] font-light leading-relaxed">
-            Subscribe for catalog updates, texture releases, and technical documentation updates for architects & designers.
-          </p>
-          <form
-            onSubmit={(e) => { e.preventDefault(); alert("Thank you for subscribing. We will send updates to your inbox."); }}
-            className="flex border-b border-[#2A2A2A] focus-within:border-[#C5A059] transition-colors duration-300 pb-2"
-          >
-            <input type="email" placeholder="Email address" required className="bg-transparent border-none text-xs text-white placeholder-[#6B6B6B] focus:ring-0 w-full focus:outline-none pr-3" />
-            <button type="submit" className="text-[#C5A059] hover:text-white transition-colors" aria-label="Subscribe">
-              <ArrowRight size={16} />
-            </button>
-          </form>
-        </div>
-      </div>
-
-      {/* Footer Bottom */}
-      <div className="max-w-7xl mx-auto px-6 md:px-12 pt-8 border-t border-[#2A2A2A] flex flex-col md:flex-row items-center justify-between text-[11px] text-[#6B6B6B] font-light">
-        <div className="mb-4 md:mb-0">
-          &copy; {currentYear} Madio Architectural Plasters (MAP). All rights reserved.
-        </div>
-        <div className="flex space-x-6">
-          <span>Pan-India Supply</span>
-          <span>HQ: Hyderabad</span>
-          <a href="https://wa.me/919948601899" target="_blank" rel="noopener noreferrer" className="text-[#C5A059] hover:underline">WhatsApp Support</a>
+        <div className="pt-8 flex flex-col md:flex-row gap-4 md:items-center md:justify-between text-xs text-white/40">
+          <p>&copy; {year} Madio Architectural Plasters (MAP), a MADIO brand.</p>
+          <nav aria-label="MAP pages" className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link to="/map/gallery" className="hover:text-white">Gallery</Link>
+            <Link to="/map/colors" className="hover:text-white">Colour library</Link>
+            <Link to="/map/stencils" className="hover:text-white">Stencils</Link>
+            <Link to="/architects" className="hover:text-white">For architects</Link>
+            <Link to="/" className="hover:text-white">Madio Furniture</Link>
+            <Link to="/doors-windows" className="hover:text-white">Madio Doors &amp; Windows</Link>
+          </nav>
         </div>
       </div>
     </footer>
