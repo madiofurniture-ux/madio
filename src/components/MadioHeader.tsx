@@ -159,7 +159,7 @@ export const MadioHeader: React.FC = () => {
             />
           </Link>
 
-          <nav aria-label="Main" className="hidden xl:flex items-center gap-8 flex-1 justify-center">
+          <nav aria-label="Main" className="hidden xl:flex items-center gap-5 2xl:gap-8 flex-1 justify-center min-w-0">
             {DIVISIONS.map((d) => (
               <div key={d.key} className="relative" onMouseEnter={() => setOpenPanel(d.key)}>
                 <Link
@@ -204,7 +204,7 @@ export const MadioHeader: React.FC = () => {
             </a>
             <Link
               to="/visit"
-              className="hidden md:inline-flex items-center gap-2 h-10 px-5 text-[10px] uppercase tracking-[0.22em] font-sans font-medium bg-brand-gold text-charcoal hover:bg-white transition-colors"
+              className="hidden md:inline-flex shrink-0 whitespace-nowrap items-center gap-2 h-10 px-5 text-[10px] uppercase tracking-[0.22em] font-sans font-medium bg-brand-gold text-charcoal hover:bg-white transition-colors"
             >
               Book a visit
             </Link>
