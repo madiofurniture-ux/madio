@@ -105,18 +105,18 @@ export const DWDesignMaterials: React.FC = () => {
           />
           <DataTable
             caption="Profile dimensions by system (mm)"
-            headers={["System", "2-Track", "3-Track", "Frame / Visible Height", "Interlock", "Joints (Track / Sash)"]}
+            headers={["System", "2-track frame", "3-track frame", "Single frame", "Frame height", "Interlock"]}
             rows={dwOpeningSystems.map((s) => [
-              s.name,
-              rowValue(s.id, /^2-Track|^Track Depth/),
-              rowValue(s.id, /^3-Track/),
-              rowValue(s.id, /^Frame Height/) !== DASH ? rowValue(s.id, /^Frame Height/) : s.family === "casement" ? "50 mm visible" : DASH,
+              s.name.replace(/^Madio /, ""),
+              s.specs.trackWidth?.twoTrack ?? DASH,
+              s.specs.trackWidth?.threeTrack ?? DASH,
+              s.specs.frameWidth ?? DASH,
+              s.specs.frameHeight ?? DASH,
               s.specs.interlock ?? DASH,
-              [rowValue(s.id, /^Track Joint/), rowValue(s.id, /^Sash Joint/)].filter((v) => v !== DASH).join(" / ") || DASH,
             ])}
           />
-          <p className="mt-3 text-[11px] text-[#6B6B6B] font-light">
-            2-track and 3-track values are frame width, or depth / height where the catalogue gives both.
+          <p className="mt-3 text-sm text-[#6B6B6B]">
+            Frame width is the depth to allow in the wall. A dash means the size does not apply to that system.
           </p>
         </div>
       </section>
@@ -151,12 +151,13 @@ export const DWDesignMaterials: React.FC = () => {
           />
           <DataTable
             caption="Glass partition systems"
-            headers={["System", "Glass", "Profile / Board", "Finish", "Special Feature"]}
+            headers={["System", "Depth or profile", "Glazing", "Glass", "Solid board", "Option"]}
             rows={systemsInFamily("glass-partitions").map((s) => [
-              s.name,
+              s.name.replace(/^Madio /, ""),
+              rowValue(s.id, /^System depth|^Profile/),
+              rowValue(s.id, /^Glazing/),
               rowValue(s.id, /^Glass Type/),
-              [rowValue(s.id, /^Profile/), rowValue(s.id, /^Partition Board/), rowValue(s.id, /^Configuration/)].filter((v) => v !== DASH).join(" · "),
-              rowValue(s.id, /^Finish/),
+              rowValue(s.id, /^Partition Board/),
               rowValue(s.id, /^Special/),
             ])}
           />

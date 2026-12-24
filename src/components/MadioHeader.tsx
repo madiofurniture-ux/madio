@@ -97,7 +97,7 @@ const GROUP_LINKS: SubLink[] = [
 const VISIT_MESSAGE = "Hello MADIO, I'd like to visit the Experience Center in Kondapur.";
 
 const topLinkBase =
-  "relative inline-flex items-center gap-1 py-2 text-[11px] uppercase tracking-[0.16em] font-sans font-normal whitespace-nowrap transition-colors duration-300 " +
+  "relative inline-flex items-center gap-1 py-2 text-[13.5px] font-sans font-normal whitespace-nowrap transition-colors duration-300 " +
   "after:absolute after:left-0 after:-bottom-0.5 after:h-px after:bg-brand-gold after:transition-all after:duration-300";
 const topLink = (active: boolean) =>
   `${topLinkBase} ${active ? "text-brand-gold after:w-full" : "text-white/75 hover:text-white after:w-0 hover:after:w-full"}`;
@@ -148,7 +148,7 @@ export const MadioHeader: React.FC = () => {
         }`}
         onMouseLeave={() => setOpenPanel(null)}
       >
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 flex items-center justify-between gap-6">
+        <div className="mx-auto max-w-[1440px] px-6 lg:px-10 flex items-center justify-between gap-6">
           <Link to="/" className="shrink-0 select-none" aria-label="MADIO home">
             <img
               src={madioLogo}
@@ -160,7 +160,7 @@ export const MadioHeader: React.FC = () => {
             />
           </Link>
 
-          <nav aria-label="Main" className="hidden xl:flex items-center gap-5 2xl:gap-8 flex-1 justify-center min-w-0">
+          <nav aria-label="Main" className="hidden xl:flex items-center gap-6 2xl:gap-8 flex-1 justify-center min-w-0">
             {DIVISIONS.map((d) => (
               <div key={d.key} className="relative" onMouseEnter={() => setOpenPanel(d.key)}>
                 <Link
@@ -180,7 +180,7 @@ export const MadioHeader: React.FC = () => {
               </div>
             ))}
             <span aria-hidden="true" className="w-px h-4 bg-white/15" />
-            {GROUP_LINKS.map((l) => (
+            {GROUP_LINKS.filter((l) => l.path !== "/visit").map((l) => (
               <NavLink
                 key={l.path}
                 to={l.path}
@@ -231,7 +231,7 @@ export const MadioHeader: React.FC = () => {
             }`}
             onMouseEnter={() => setOpenPanel(d.key)}
           >
-            <div className="mx-auto max-w-7xl px-10 py-10 grid grid-cols-12 gap-10">
+            <div className="mx-auto max-w-[1440px] px-10 py-10 grid grid-cols-12 gap-10">
               <div className="col-span-4 border-r border-white/10 pr-10">
                 <img src={d.logo} alt={d.fullName} className={`${d.logoClass} w-auto`} loading="lazy" decoding="async" />
                 <p className="mt-6 text-sm text-white/60 font-light leading-relaxed">{d.blurb}</p>
