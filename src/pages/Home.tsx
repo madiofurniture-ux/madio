@@ -67,7 +67,7 @@ export const Home: React.FC = () => {
           alt="Sculpted portals finished in hand-trowelled plaster at the MADIO showroom, Kondapur"
           fetchPriority="high"
           decoding="async"
-          className="absolute inset-0 w-full h-full object-cover opacity-80"
+          className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/45 to-charcoal/25" />
         <div className={`${container} relative z-10 w-full pt-40 pb-24 lg:pb-28 text-white`}>
