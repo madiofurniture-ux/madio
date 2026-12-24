@@ -268,7 +268,7 @@ export const WeightCheck: React.FC<{ system: DWSystem }> = ({ system }) => {
       </div>
       <div className="mt-7 border-t border-black/10 pt-6" aria-live="polite">
         <p className="flex items-baseline justify-between gap-4">
-          <span className="text-3xl font-serif font-light text-[#121212] tabular-nums">{Math.round(kg)} kg</span>
+          <span className="text-3xl font-serif font-light text-[#121212] lining-nums tabular-nums">{Math.round(kg)} kg</span>
           <span className="text-sm text-[#6B6B6B]">of {cap} kg roller rating</span>
         </p>
         <div className="mt-3 h-1.5 bg-black/10">
