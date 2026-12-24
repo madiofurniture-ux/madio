@@ -90,12 +90,12 @@ const RESOURCES: { title: string; note: string; file?: string; to?: string }[] =
   },
   {
     title: `MAP finishes: ${collectionsData.length} specification pages`,
-    note: "Build-up, coverage, shades, care and a specification clause for each.",
+    note: "Coverage, shades, build-up and a specification clause, plus care notes.",
     to: "/map/products",
   },
   {
     title: "MAP technical data",
-    note: "Build-up, consumption, shades and packs for every finish. 4 pages.",
+    note: "Build-ups for 20 finishes, with coverage, shades and packs. 4 pages.",
     file: "/resources/madio-map-technical-data.pdf",
   },
   {

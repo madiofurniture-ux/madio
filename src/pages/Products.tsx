@@ -164,7 +164,7 @@ const CollectionsIndex: React.FC = () => {
       <MapPageIntro
         eyebrow="The range"
         title={<>{collectionsData.length} finishes, <span className="italic text-brand-gold">by material</span></>}
-        lead="Choose by what the surface is made of, or filter by where it is going. Every finish opens as a data sheet with its coats in order, consumption, pack sizes and shade card."
+        lead="Choose by what the surface is made of, or filter by where it is going. Each finish opens as a data sheet, with coats in order, consumption, pack sizes and shades where they are published."
       />
       <div className="sticky top-[64px] z-30 bg-warm-white/95 backdrop-blur border-b border-black/10">
         <div className={`${container} flex items-center gap-2 overflow-x-auto py-4`} role="group" aria-label="Filter finishes by where they are used">

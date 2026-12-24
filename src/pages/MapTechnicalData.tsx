@@ -46,7 +46,7 @@ const SPEC_STEPS = [
 
 export const MapTechnicalData: React.FC = () => {
   usePageMeta(
-    "MAP Technical Data: Coat-by-Coat Build-Ups & Consumption for Every Finish | Madio Architectural Plasters",
+    "MAP Technical Data: Coat-by-Coat Build-Ups, Consumption & Shades | Madio Architectural Plasters",
     `Technical data for Madio Architectural Plasters: ${buildCount} build-ups across ${systems.length} finishes, with primer, base, finish and protective coats, consumption in kg per m², pack sizes, thickness and substrate preparation. For architects and specifiers.`,
     {
       jsonLd: [

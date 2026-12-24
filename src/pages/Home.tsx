@@ -198,7 +198,7 @@ export const Home: React.FC = () => {
             <ul className="mt-8 space-y-5 border-t border-black/10 pt-8">
               {[
                 ["Mock-up boards", "Custom boards in your shade and texture, couriered to architecture offices on request, so you judge the finish in your own light."],
-                ["Ready to specify", "Build-up, consumption, pack sizes and a clause to copy on each finish page."],
+                ["Ready to specify", "Build-up, consumption, pack sizes and a clause to copy on the finish pages."],
                 ["Applied in-house", "Our applicators lay the finish coat by coat and walk you through the result at handover."],
               ].map(([t, b]) => (
                 <li key={t} className="grid grid-cols-12 gap-4">
