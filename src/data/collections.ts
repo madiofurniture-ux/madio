@@ -10,18 +10,18 @@ import aarCoatHero from "../assets/products/aar-coat/1.jpeg";
 import aarCoatTexture from "../assets/products/aar-coat/2.jpeg";
 import exteriorStuccoHero from "../assets/products/exterior-stucco/1.jpeg";
 import exteriorStuccoTexture from "../assets/products/exterior-stucco/5.jpeg";
-import metallicsHero from "../assets/products/2d-metallics/1.jpg";
-import metallicsTexture from "../assets/products/2d-metallics/5.jpg";
-import oysterHero from "../assets/products/oyster/3.jpg";
-import oysterTexture from "../assets/products/oyster/6.jpg";
-import marbreHero from "../assets/products/marbre/1.jpg";
-import marbreTexture from "../assets/products/marbre/4.jpg";
-import textureBubblesHero from "../assets/products/texture-bubbles/1.jpg";
-import textureBubblesTexture from "../assets/products/texture-bubbles/5.jpg";
+import metallicsHero from "../assets/products/2d-metallics/5.jpg";
+import metallicsTexture from "../assets/products/2d-metallics/8.jpg";
+import oysterHero from "../assets/products/oyster/7.jpg";
+import oysterTexture from "../assets/products/oyster/8.jpg";
+import marbreHero from "../assets/products/marbre/10.jpg";
+import marbreTexture from "../assets/products/marbre/5.jpg";
+import textureBubblesHero from "../assets/products/texture-bubbles/8.jpg";
+import textureBubblesTexture from "../assets/products/texture-bubbles/9.jpg";
 import mattDecorHero from "../assets/products/matt-decor/1.jpg";
 import mattDecorTexture from "../assets/products/matt-decor/5.jpg";
-import pearlBurstHero from "../assets/products/pearl-burst/APB-01.jpg";
-import pearlBurstTexture from "../assets/products/pearl-burst/APB-03.jpg";
+import pearlBurstHero from "../assets/products/pearl-burst/APB-06.jpg";
+import pearlBurstTexture from "../assets/products/pearl-burst/APB-08.jpg";
 // Texture studies: original artwork that shows the character of a finish until
 // it is photographed. They are always captioned as studies on the page.
 import earthcreteStudy from "../assets/map-textures/earthcrete.webp";

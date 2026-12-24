@@ -249,7 +249,7 @@ export const ShadeCard: React.FC<{ groups: ShadeGroup[]; dense?: boolean }> = ({
       <div key={g.label || gi}>
         {g.label && <h3 className="text-sm text-brand-black mb-3">{g.label}</h3>}
         <ul
-          className={`grid gap-px bg-black/10 border border-black/10 ${
+          className={`grid gap-px ${
             dense ? "grid-cols-4 sm:grid-cols-6 lg:grid-cols-12" : "grid-cols-3 sm:grid-cols-5 lg:grid-cols-8"
           }`}
         >

@@ -53,11 +53,14 @@ const photoModules = import.meta.glob<string>("../../assets/products/*/*.{jpg,jp
 const folderToId: Record<string, string> = { "2d-metallics": "metallics-2d" };
 const reserved = new Set(Object.values(editorialModules));
 
+// Left out: too small to print sharp, or styled in a way that hides the finish.
+const SKIP = /\/(marbre\/(1|3|4)|2d-metallics\/(1|10)|oyster\/(3|5)|texture-bubbles\/(1|3|5|7)|pearl-burst\/APB-0(2|3)|matt-decor\/(2|7))\.jpe?g$/i;
+
 const byFinish: Record<string, string[]> = {};
 for (const [path, url] of Object.entries(photoModules).sort(([a], [b]) =>
   a.localeCompare(b, undefined, { numeric: true })
 )) {
-  if (reserved.has(url)) continue;
+  if (reserved.has(url) || SKIP.test(path)) continue;
   const folder = path.split("/").slice(-2)[0];
   const id = folderToId[folder] ?? folder;
   (byFinish[id] ??= []).push(url);

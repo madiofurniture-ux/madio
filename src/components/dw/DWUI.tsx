@@ -7,7 +7,8 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 import { DW_BASE, dwWhatsAppLink } from "../../data/dwArchitect";
 import { windowDoorTypologies, type DWSystem } from "../../data/doorsWindows";
 import { responsiveImg } from "../../lib/image";
-import { Elevation, elevationFor, typologyElevation } from "./Elevation";
+import { SystemElevation } from "./SystemElevation";
+import { Elevation, typologyElevation } from "./Elevation";
 
 export const DW_ACCENT = "#C5A059";
 
@@ -198,6 +199,6 @@ export const SystemThumb: React.FC<{ system: DWSystem }> = ({ system }) => {
       className="w-full h-full object-cover"
     />
   ) : (
-    <Elevation type={elevationFor(system.id, system.family)} title={`${system.name} elevation`} className="w-full h-full p-3 text-[#121212]/70" />
+    <SystemElevation system={system} thumb className="w-full h-full" />
   );
 };

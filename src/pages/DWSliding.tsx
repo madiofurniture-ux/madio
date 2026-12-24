@@ -122,7 +122,7 @@ export const DWSliding: React.FC = () => {
           <p className="mt-8 text-sm text-[#6B6B6B] font-light leading-relaxed max-w-2xl">
             Want to see what a sliding door would look like in your own opening?{" "}
             <Link to={DW_BASE} className="text-[#121212] underline underline-offset-4 hover:text-[#C5A059]">
-              Try the sliding door studio
+              Open the sliding window in 3D
             </Link>{" "}
             on our Doors &amp; Windows page, or{" "}
             <Link to={`${DW_BASE}/systems`} className="text-[#121212] underline underline-offset-4 hover:text-[#C5A059]">

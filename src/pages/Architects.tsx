@@ -85,12 +85,22 @@ const RESOURCES: { title: string; note: string; file?: string; to?: string }[] =
   },
   {
     title: `MAP finishes: ${collectionsData.length} specification pages`,
-    note: "Thickness, substrates, coverage and VOC where published, plus FAQs.",
+    note: "Build-up, coverage, shades, care and a specification clause for each.",
     to: "/map/products",
   },
   {
-    title: "MAP colour library",
-    note: "Shade references for each collection.",
+    title: "MAP technical data",
+    note: "Every finish in one table: use, substrate, coats, consumption and packs.",
+    to: "/map/technical-data",
+  },
+  {
+    title: "Door and window system finder",
+    note: "Enter the shutter size and see which systems reach it.",
+    to: "/doors-windows/systems",
+  },
+  {
+    title: "MAP shade library",
+    note: "Shade cards by code, on screen.",
     to: "/map/colors",
   },
   {

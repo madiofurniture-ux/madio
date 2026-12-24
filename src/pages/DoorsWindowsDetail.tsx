@@ -20,7 +20,7 @@ import { DW_BASE, dwApplicationGroups, resourcesForSystem, dwResources } from ".
 import { ConsultBand, SystemThumb } from "../components/dw/DWUI";
 import { CopyBlock } from "../components/CopyBlock";
 import { FrameEnvelope, PartitionPlan, ShutterDrawing, SystemRow, WeightCheck, dwSpecClause } from "../components/dw/DWTech";
-import { Elevation, elevationFor } from "../components/dw/Elevation";
+import { SystemElevation, elevationCaption } from "../components/dw/SystemElevation";
 import { responsiveImg } from "../lib/image";
 
 const DW_ACCENT = "#C5A059";
@@ -237,7 +237,7 @@ export const DoorsWindowsDetail: React.FC = () => {
               </div>
             </div>
             <figure className="lg:col-span-7">
-              <div className={`relative aspect-[4/3] overflow-hidden ${photo || illustration ? "bg-[#EBE8E2]" : "bg-white border border-black/10"}`}>
+              <div className={`relative aspect-[4/3] overflow-hidden ${photo || illustration ? "bg-[#EBE8E2]" : "bg-[#E6E0D4]"}`}>
                 {photo || illustration ? (
                   <img
                     {...responsiveImg(photo ?? illustration!.src, "(min-width: 1024px) 58vw, 100vw", 1200)}
@@ -246,13 +246,7 @@ export const DoorsWindowsDetail: React.FC = () => {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <Elevation
-                    type={elevationFor(system.id, system.family)}
-                    title={`${system.name} elevation`}
-                    heightLabel={system.specs.maxHeight && `up to ${system.specs.maxHeight}`}
-                    noteLabel={system.specs.interlock && `${system.specs.interlock} interlock`}
-                    className="w-full h-full p-10 text-[#121212]/80"
-                  />
+                  <SystemElevation system={system} className="w-full h-full" />
                 )}
               </div>
               <figcaption className="mt-2 text-xs text-[#6B6B6B]">
@@ -260,7 +254,7 @@ export const DoorsWindowsDetail: React.FC = () => {
                   ? `${system.name}.`
                   : illustration
                     ? "Illustration from the Madio Doors & Windows catalogue."
-                    : "Front elevation, drawn to show how the system opens. Not to scale."}
+                    : elevationCaption(system)}
               </figcaption>
             </figure>
           </div>

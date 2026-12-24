@@ -23,6 +23,7 @@ import heroDw from "../assets/dw2026/project-luxury-residence-sliding-2.webp";
 import rowFurniture from "../assets/core/home-furniture-terrace.webp";
 import rowMap from "../assets/core/home-map-bath.webp";
 import rowDw from "../assets/doors-windows/glass-partitions.jpeg";
+import showroomImg from "../assets/map-sites/showroom-portal.webp";
 import architectsImg from "../assets/core/home-architects-corridor.webp";
 
 const TITLE = "Madio Gruppo | Furniture, Architectural Plasters & Doors and Windows in Hyderabad";
@@ -61,12 +62,12 @@ const DIVISION_ROWS = [
     img: rowMap,
     alt: "A green Venetian plaster wall above a timber bathtub",
     links: [
-      { label: "Collections", to: "/map/products" },
+      { label: "All 23 finishes", to: "/map/products" },
       { label: "Cimento microcement", to: "/map/products/cimento" },
       { label: "Marbre Venetian plaster", to: "/map/products/marbre" },
       { label: "Exterior Stucco", to: "/map/products/exterior-stucco" },
-      { label: "Texture Gallery", to: "/map/gallery" },
-      { label: "Stencils", to: "/map/stencils" },
+      { label: "Technical data", to: "/map/technical-data" },
+      { label: "Gallery", to: "/map/gallery" },
     ],
     cta: { label: "Explore MAP", to: "/map" },
   },
@@ -279,6 +280,7 @@ export const MadioHome: React.FC = () => {
 
       {/* ============================ EXPERIENCE CENTER ============================ */}
       <section className="bg-charcoal text-white">
+        <img src={showroomImg} width={1600} height={891} alt="Sculpted plaster portals and a coral leather sofa at the Madio Experience Center, Kondapur" loading="lazy" decoding="async" className="w-full h-[46vh] lg:h-[64vh] object-cover" />
         <div className={`${CONTAINER} ${SECTION} grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16`}>
           <div className="lg:col-span-6 reveal-on-scroll">
             <Eyebrow>The Experience Center</Eyebrow>

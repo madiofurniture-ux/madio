@@ -12,13 +12,13 @@ export const h1Cls = "font-serif font-light text-5xl md:text-6xl lg:text-7xl lea
 export const h2Cls = "font-serif font-light text-4xl md:text-5xl leading-[1.1]";
 export const bodyCls = "text-base md:text-lg leading-relaxed text-brand-grey";
 export const btnPrimary =
-  "inline-flex items-center justify-center gap-2 px-7 py-4 text-[11px] uppercase tracking-[0.2em] bg-charcoal text-white hover:bg-brand-gold hover:text-charcoal transition-colors duration-300";
+  "inline-flex items-center justify-center gap-2 px-6 py-4 text-[11px] uppercase tracking-[0.16em] whitespace-nowrap bg-charcoal text-white hover:bg-brand-gold hover:text-charcoal transition-colors duration-300";
 export const btnPrimaryDark =
-  "inline-flex items-center justify-center gap-2 px-7 py-4 text-[11px] uppercase tracking-[0.2em] bg-brand-gold text-charcoal hover:bg-white transition-colors duration-300";
+  "inline-flex items-center justify-center gap-2 px-6 py-4 text-[11px] uppercase tracking-[0.16em] whitespace-nowrap bg-brand-gold text-charcoal hover:bg-white transition-colors duration-300";
 export const btnSecondary =
-  "inline-flex items-center justify-center gap-2 px-7 py-4 text-[11px] uppercase tracking-[0.2em] border border-charcoal/80 text-brand-black hover:bg-charcoal hover:text-white transition-colors duration-300";
+  "inline-flex items-center justify-center gap-2 px-6 py-4 text-[11px] uppercase tracking-[0.16em] whitespace-nowrap border border-charcoal/80 text-brand-black hover:bg-charcoal hover:text-white transition-colors duration-300";
 export const btnSecondaryDark =
-  "inline-flex items-center justify-center gap-2 px-7 py-4 text-[11px] uppercase tracking-[0.2em] border border-white/40 text-white hover:border-brand-gold hover:text-brand-gold transition-colors duration-300";
+  "inline-flex items-center justify-center gap-2 px-6 py-4 text-[11px] uppercase tracking-[0.16em] whitespace-nowrap border border-white/40 text-white hover:border-brand-gold hover:text-brand-gold transition-colors duration-300";
 
 /** Page intro for the inner MAP pages (one H1 each). */
 export const MapPageIntro: React.FC<{
