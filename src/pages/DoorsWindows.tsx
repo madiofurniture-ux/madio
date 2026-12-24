@@ -56,7 +56,7 @@ export const DoorsWindows: React.FC = () => {
   const families = dwApplicationGroups
     .map((g) => ({ ...g, systems: g.systemIds.map(getSystemById).filter((s) => !!s) }))
     .filter((g) => g.systems.length > 0);
-  const installed = dwProjects.filter((p) => !p.isInspiration && p.photos.length > 0).slice(0, 2);
+  const installed = dwProjects.filter((p) => !p.isInspiration).flatMap((p) => p.photos.map((ph) => ({ p, ph }))).slice(0, 2);
 
   return (
     <div className="bg-[#F4F1EA]">
@@ -214,16 +214,15 @@ export const DoorsWindows: React.FC = () => {
               </Link>
             </div>
             <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-              {installed.map((p) => (
-                <Link key={p.slug} to={`${DW_BASE}/projects#${p.slug}`} className="group block">
+              {installed.map(({ p, ph }) => (
+                <Link key={ph.src} to={`${DW_BASE}/projects#${p.slug}`} className="group block">
                   <div className="relative aspect-[4/3] overflow-hidden bg-[#2A2A2A]">
-                    <img {...responsiveImg(p.photos[0].src, "(min-width: 768px) 50vw, 100vw", 1000)} alt={p.photos[0].alt} loading="lazy" className="w-full h-full object-cover" />
+                    <img {...responsiveImg(ph.src, "(min-width: 768px) 50vw, 100vw", 1000)} alt={ph.alt} loading="lazy" className="w-full h-full object-cover" />
                   </div>
-                  <p className="mt-4 text-xl font-serif font-light text-white group-hover:text-[#C5A059] transition-colors">{p.name}</p>
-                  <p className="mt-1 text-sm text-[#C4B9A8]">{p.configurations?.join(", ")}</p>
                 </Link>
               ))}
             </div>
+            <p className="mt-4 text-sm text-[#C4B9A8]">Slim sliding systems in a residence, three panels across a terrace opening. Photographed before interior finishing.</p>
           </div>
         </section>
       )}

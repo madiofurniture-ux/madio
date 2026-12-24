@@ -114,7 +114,7 @@ export const DWSystems: React.FC = () => {
       </section>
 
       <section className="border-t border-[#EBE8E2] py-14 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto text-sm text-[#6B6B6B] font-light leading-relaxed max-w-3xl">
+        <div className="max-w-7xl mx-auto text-[15px] text-[#6B6B6B] leading-relaxed max-w-3xl">
           Motorised integrated blinds, metal ceilings, balcony railings and modular partition facades are made to order:{" "}
           <Link to={`${DW_BASE}/consultation`} className="text-[#121212] underline underline-offset-4 hover:text-[#C5A059]">
             tell us what you need

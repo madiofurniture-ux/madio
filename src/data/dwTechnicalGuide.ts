@@ -68,17 +68,6 @@ export const modernIdeas: GuideItem[] = [
   { term: "Thermally broken profiles and motorised sliding", text: "Growing choices for very hot, glass-heavy or fully air-conditioned spaces. Tell us if your project needs them and we will advise on the options." },
 ];
 
-export const strengths: GuideItem[] = [
-  { term: "Up to 3.8 kPa", text: "Wind load rating on the Imperial Slim, the highest in the range." },
-  { term: "17 mm", text: "Narrowest interlock, on the Imperial Slim and Vista Slim." },
-  { term: "6000 × 3500 mm", text: "Largest shutter, on the Imperial Slim family." },
-  { term: "500 kg", text: "Roller capacity per shutter on the Imperial Slim family." },
-  { term: "Up to 38 mm", text: "Glass thickness, leaving room for safety and acoustic glass builds." },
-  { term: "Multi-point", text: "Top and bottom multi locking on the larger systems." },
-  { term: "ISO 9001:2015", text: "Certified production, with powder coating done in-house." },
-  { term: "10 years", text: "Warranty on every window and door system." },
-];
-
 export const expertFaqs: { q: string; a: string }[] = [
   {
     q: "Sliding or casement: which keeps out rain and noise better?",

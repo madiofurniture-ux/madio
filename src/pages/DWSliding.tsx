@@ -119,7 +119,7 @@ export const DWSliding: React.FC = () => {
             intro="From a two-panel balcony door to a floor-to-ceiling sliding door that opens a living room to the garden. Larger doors take thicker glass, up to 38 mm on the Imperial Slim, on rollers rated up to 500 kg with multi-point locks."
           />
           <OpeningTypeGrid items={slidingDoorTypes} />
-          <p className="mt-8 text-sm text-[#6B6B6B] font-light leading-relaxed max-w-2xl">
+          <p className="mt-8 text-[15px] text-[#6B6B6B] leading-relaxed max-w-2xl">
             Want to see what a sliding door would look like in your own opening?{" "}
             <Link to={DW_BASE} className="text-[#121212] underline underline-offset-4 hover:text-[#C5A059]">
               Open the sliding window in 3D

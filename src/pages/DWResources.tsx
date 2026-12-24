@@ -1,12 +1,34 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Download, FileText } from "lucide-react";
-import { dwOpeningSystems, dwSystems, getCategoryMeta } from "../data/doorsWindows";
+import { ArrowRight, Download } from "lucide-react";
 import { DW_BASE, dwResources } from "../data/dwArchitect";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { breadcrumbJsonLd } from "../lib/seo";
 import { ConsultBand, DWPageHero, SectionHeading } from "../components/dw/DWUI";
 import { DWTechnicalGuide } from "../components/dw/DWTechnicalGuide";
+
+const ready: { title: string; note: string; file?: string; to?: string }[] = [
+  {
+    title: "System data sheets",
+    note: "The catalogue figures for all 19 systems, two pages. PDF.",
+    file: "/resources/madio-doors-windows-technical-data.pdf",
+  },
+  {
+    title: "Opening types catalogue",
+    note: "49 window and door types drawn as elevations, with example sizes. PDF, 49 pages.",
+    file: "/resources/madio-opening-types-49-options.pdf",
+  },
+  {
+    title: "Specification text",
+    note: "Each system page has a clause to copy, a scale drawing and a glass weight check.",
+    to: `${DW_BASE}/systems`,
+  },
+  {
+    title: "Profiles, glass and hardware",
+    note: "Frame sizes, glazing range, locking, mesh and partitions, side by side.",
+    to: `${DW_BASE}/design-materials`,
+  },
+];
 
 export const DWResources: React.FC = () => {
   usePageMeta(
@@ -32,85 +54,62 @@ export const DWResources: React.FC = () => {
             The information behind <span className="italic text-[#C5A059]">the specification.</span>
           </>
         }
-        intro="Catalogues, drawings and product information for design and documentation. Documents not yet listed for download are sent on request, matched to the systems on your project."
+        intro="Data sheets, drawings and specification text for design and documentation, and a plain guide to reading a window specification."
       />
 
       <section className="py-20 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
-          <SectionHeading eyebrow="Library" title="Documents and drawings" />
-          <ul className="border-t border-[#EBE8E2]">
-            {dwResources.map((r) => {
-              const systems = (r.systemIds ?? []).map((id) => getCategoryMeta(id)?.name).filter(Boolean);
-              return (
-                <li
-                  key={r.id}
-                  id={r.id}
-                  className="scroll-mt-24 border-b border-[#EBE8E2] py-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-start"
-                >
-                  <span className="md:col-span-2 text-[10px] uppercase tracking-[0.2em] font-sans text-[#C5A059] flex items-center gap-2">
-                    <FileText size={13} /> {r.kind}
+          <SectionHeading title="Ready to use" />
+          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {ready.map((r) => {
+              const body = (
+                <>
+                  <span className="flex items-start justify-between gap-4">
+                    <span className="font-serif font-light text-2xl leading-snug text-[#121212]">{r.title}</span>
+                    {r.file ? <Download size={17} className="mt-1.5 shrink-0 text-[#C5A059]" /> : <ArrowRight size={17} className="mt-1.5 shrink-0 text-[#C5A059]" />}
                   </span>
-                  <div className="md:col-span-7">
-                    <h3 className="text-lg font-serif font-light text-[#121212] mb-1">{r.title}</h3>
-                    <p className="text-xs text-[#6B6B6B] font-light leading-relaxed">{r.description}</p>
-                    {systems.length > 0 && (
-                      <p className="mt-2 text-[10px] uppercase tracking-[0.12em] font-sans text-[#121212]/60">
-                        {systems.length === dwOpeningSystems.length ? "All window and door systems" : systems.join(" · ")}
-                      </p>
-                    )}
-                  </div>
-                  <div className="md:col-span-3 md:text-right">
-                    {r.file ? (
-                      <a
-                        href={r.file}
-                        download
-                        className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] font-sans font-medium bg-[#121212] text-white px-5 py-3 hover:bg-[#C5A059] transition-colors"
-                      >
-                        <Download size={12} /> Download{r.fileFormat ? ` ${r.fileFormat}` : ""}
-                      </a>
-                    ) : (
-                      <Link
-                        to={`${DW_BASE}/consultation?resource=${encodeURIComponent(r.title)}`}
-                        className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] font-sans font-medium border border-[#121212] text-[#121212] px-5 py-3 hover:bg-[#121212] hover:text-white transition-colors"
-                      >
-                        Request <ArrowRight size={12} />
-                      </Link>
-                    )}
-                  </div>
+                  <span className="mt-3 block text-sm text-[#6B6B6B] leading-relaxed">{r.note}</span>
+                </>
+              );
+              const cls = "block h-full bg-white border border-black/10 p-7 hover:border-[#C5A059] transition-colors";
+              return (
+                <li key={r.title}>
+                  {r.file ? (
+                    <a href={r.file} download className={cls}>{body}</a>
+                  ) : (
+                    <Link to={r.to!} className={cls}>{body}</Link>
+                  )}
                 </li>
               );
             })}
+          </ul>
+
+          <h2 className="mt-16 text-2xl md:text-3xl font-serif font-light text-[#121212]">Sent for your project</h2>
+          <p className="mt-3 text-[15px] text-[#6B6B6B] leading-relaxed max-w-2xl">
+            Tell us the systems you are considering and we send the documents that match them.
+          </p>
+          <ul className="mt-6 border-t border-black/15 grid grid-cols-1 lg:grid-cols-2 lg:gap-x-12">
+            {dwResources
+              .filter((r) => !r.file)
+              .map((r) => (
+                <li key={r.id} id={r.id} className="scroll-mt-24 border-b border-black/10">
+                  <Link
+                    to={`${DW_BASE}/consultation?resource=${encodeURIComponent(r.title)}`}
+                    className="group flex items-start justify-between gap-6 py-5"
+                  >
+                    <span>
+                      <span className="block text-[17px] text-[#121212] group-hover:text-[#C5A059] transition-colors">{r.title}</span>
+                      <span className="block mt-1 text-sm text-[#6B6B6B] leading-relaxed">{r.description}</span>
+                    </span>
+                    <span className="shrink-0 mt-1 text-sm text-[#C5A059]">Ask for it</span>
+                  </Link>
+                </li>
+              ))}
           </ul>
         </div>
       </section>
 
       <DWTechnicalGuide />
-
-      <section className="border-t border-[#EBE8E2] bg-[#F4F1EA] py-20 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
-          <SectionHeading
-            eyebrow="System data sheets"
-            title="Specification online, per system."
-            intro="Each system page carries its catalogue specification: frame and track dimensions, interlock, glass range, maximum sizes, roller capacity, wind load, mosquito net and locking, or glass, profile and finish for partitions."
-          />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {dwSystems.map((s) => (
-              <Link
-                key={s.id}
-                to={`${DW_BASE}/${s.id}`}
-                className="group bg-white border border-[#EBE8E2] p-6 hover:border-[#C5A059]/40 transition-colors"
-              >
-                <h3 className="text-base font-serif font-light text-[#121212] group-hover:text-[#C5A059] transition-colors mb-2">
-                  {s.name}
-                </h3>
-                <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-[#C5A059] inline-flex items-center gap-1.5">
-                  Specification <ArrowRight size={11} />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <ConsultBand
         title="Need something specific?"

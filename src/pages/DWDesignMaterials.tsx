@@ -185,7 +185,7 @@ export const DWDesignMaterials: React.FC = () => {
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-xs text-[#6B6B6B] font-light leading-relaxed">
+              <p className="mt-4 text-sm text-[#6B6B6B] leading-relaxed">
                 Smooth, silent sliding on rollers rated up to 500 kg on the Imperial Slim; the roller rating of each system is in the glass table above.
               </p>
             </div>
@@ -208,7 +208,7 @@ export const DWDesignMaterials: React.FC = () => {
             {finishes.map((f) => (
               <div key={f.title} className="bg-[#121212] p-7">
                 <h3 className="text-lg font-serif font-light text-white mb-3">{f.title}</h3>
-                <p className="text-sm text-[#C4B9A8] font-light leading-relaxed">{f.body}</p>
+                <p className="text-[15px] text-[#C4B9A8] leading-relaxed">{f.body}</p>
               </div>
             ))}
           </div>

@@ -39,7 +39,7 @@ const ProjectCase: React.FC<{ p: DWProject }> = ({ p }) => {
         )}
         <span className="text-[10px] uppercase tracking-[0.25em] font-sans text-[#C5A059] block mb-2">{p.type}</span>
         <h3 className="text-2xl font-serif font-light text-[#121212] mb-1">{p.name}</h3>
-        {p.location ? <p className="text-xs text-[#6B6B6B] font-light mb-5">{p.location}</p> : <div className="mb-5" />}
+        {p.location ? <p className="text-sm text-[#6B6B6B] mb-5">{p.location}</p> : <div className="mb-5" />}
         <dl className="mb-5">
           <Fact label="Architect / designer" value={p.architect} />
           <Fact label="Systems" value={systems.map((s) => s!.name).join(", ") || undefined} />
@@ -47,7 +47,7 @@ const ProjectCase: React.FC<{ p: DWProject }> = ({ p }) => {
           <Fact label="Glass and finish" value={p.glassAndFinish} />
           <Fact label="Installation" value={p.installationNotes} />
         </dl>
-        {p.challengeAndSolution && <p className="text-sm text-[#6B6B6B] font-light leading-relaxed">{p.challengeAndSolution}</p>}
+        {p.challengeAndSolution && <p className="text-[15px] text-[#6B6B6B] leading-relaxed">{p.challengeAndSolution}</p>}
         <div className="mt-5 flex flex-wrap gap-4">
           {systems.map((s) => (
             <Link key={s!.id} to={`${DW_BASE}/${s!.id}`} className="text-[10px] uppercase tracking-[0.2em] font-sans text-[#C5A059] inline-flex items-center gap-1.5">

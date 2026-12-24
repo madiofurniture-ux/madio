@@ -62,18 +62,18 @@ export const DWPageHero: React.FC<{
 );
 
 export const SectionHeading: React.FC<{
-  eyebrow: string;
+  eyebrow?: string;
   title: React.ReactNode;
   intro?: string;
   dark?: boolean;
 }> = ({ eyebrow, title, intro, dark }) => (
   <div className="mb-10 md:mb-12">
-    <Eyebrow>{eyebrow}</Eyebrow>
+    {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
     <h2 className={`text-2xl md:text-4xl font-serif font-light leading-tight ${dark ? "text-white" : "text-[#121212]"}`}>
       {title}
     </h2>
     {intro && (
-      <p className={`text-sm font-light leading-relaxed max-w-2xl mt-4 ${dark ? "text-[#C4B9A8]" : "text-[#6B6B6B]"}`}>
+      <p className={`text-[15px] md:text-base leading-relaxed max-w-2xl mt-4 ${dark ? "text-[#C4B9A8]" : "text-[#6B6B6B]"}`}>
         {intro}
       </p>
     )}
@@ -82,7 +82,7 @@ export const SectionHeading: React.FC<{
 
 export const DataTable: React.FC<{ headers: string[]; rows: string[][]; caption?: string }> = ({ headers, rows, caption }) => (
   <div className="overflow-x-auto border border-[#EBE8E2]">
-    <table className="w-full text-xs">
+    <table className="w-full text-[13px]">
       {caption && <caption className="sr-only">{caption}</caption>}
       <thead>
         <tr className="bg-[#121212]">
@@ -104,7 +104,7 @@ export const DataTable: React.FC<{ headers: string[]; rows: string[][]; caption?
               <td
                 key={j}
                 className={`px-4 py-3 align-top ${
-                  j === 0 ? "font-medium text-[#121212] whitespace-nowrap" : "text-[#6B6B6B] font-light"
+                  j === 0 ? "font-medium text-[#121212] whitespace-nowrap" : "text-[#4A4640]"
                 }`}
               >
                 {cell}
@@ -143,7 +143,7 @@ export const ConsultBand: React.FC<{ title?: React.ReactNode; body?: string; sys
   <section className="bg-[#121212] py-20 px-6 md:px-12 text-center">
     <div className="max-w-3xl mx-auto">
       <h2 className="text-3xl md:text-4xl font-serif font-light text-white leading-snug mb-6">{title}</h2>
-      <p className="text-sm text-[#C4B9A8] font-light leading-relaxed mb-10">{body}</p>
+      <p className="text-[15px] text-[#C4B9A8] leading-relaxed mb-10">{body}</p>
       <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
         <PrimaryButton to={`${DW_BASE}/consultation${system ? `?system=${system}` : ""}`} className="w-full sm:w-auto">
           Discuss Your Project <ArrowRight size={12} />
@@ -181,7 +181,7 @@ export const OpeningTypes: React.FC<{ dark?: boolean }> = ({ dark }) => {
             className={`w-full h-auto mb-4 ${dark ? "text-[#C5A059]" : "text-[#121212]"}`}
           />
           <h3 className={`text-base font-serif font-light mb-1 ${dark ? "text-white" : "text-[#121212]"}`}>{t.configuration}</h3>
-          <p className={`text-[11px] font-light leading-snug ${dark ? "text-[#C4B9A8]" : "text-[#6B6B6B]"}`}>{t.application}</p>
+          <p className={`text-[13px] leading-snug ${dark ? "text-[#C4B9A8]" : "text-[#6B6B6B]"}`}>{t.application}</p>
         </li>
       ))}
     </ul>

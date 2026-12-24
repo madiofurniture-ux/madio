@@ -133,7 +133,7 @@ export const SlidingWindow3D: React.FC = () => {
           <h2 id="dw3d-title" className="text-3xl md:text-4xl font-serif font-light text-white leading-tight">
             A real sliding window, <span className="italic" style={{ color: GOLD }}>built to each system's profile.</span>
           </h2>
-          <p className="mt-4 text-sm text-[#C4B9A8] font-light leading-relaxed">
+          <p className="mt-4 text-[15px] text-[#C4B9A8] leading-relaxed">
             Drag to look around, slide it open and switch systems. The frame depth, frame face and interlock change with each system's catalogue sizes. The view outside is a MADIO installation in Hyderabad.
           </p>
         </div>
