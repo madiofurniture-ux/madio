@@ -20,9 +20,9 @@ export const hasValue = (v: string | undefined) =>
 const editorialModules = import.meta.glob<string>(
   [
     "../../assets/products/cimento/8.jpg",
-    "../../assets/products/cimento/7.jpg",
+    "../../assets/products/cimento/10.jpg",
     "../../assets/products/exterior-stucco/4.jpeg",
-    "../../assets/products/exterior-stucco/7.jpeg",
+    "../../assets/products/exterior-stucco/3.jpeg",
     "../../assets/products/marbre/11.jpg",
     "../../assets/products/2d-metallics/9.jpg",
     "../../assets/products/matt-decor/8.jpg",
@@ -36,11 +36,11 @@ export const editorial = {
   aboutHero: ed("exterior-stucco/4.jpeg"),
   family: {
     lime: ed("marbre/11.jpg"),
-    microcement: ed("cimento/7.jpg"),
+    microcement: ed("cimento/10.jpg"),
     mineral: mineralStudy, // texture study until Silcol is photographed
     metallic: ed("2d-metallics/9.jpg"),
     decorative: ed("matt-decor/8.jpg"),
-    facade: ed("exterior-stucco/7.jpeg"),
+    facade: ed("exterior-stucco/3.jpeg"),
   } satisfies Record<MaterialFamily, string | undefined>,
 };
 

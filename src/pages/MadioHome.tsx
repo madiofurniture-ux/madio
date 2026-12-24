@@ -23,7 +23,7 @@ import heroDw from "../assets/dw2026/project-luxury-residence-sliding-2.webp";
 import rowFurniture from "../assets/core/home-furniture-terrace.webp";
 import rowMap from "../assets/core/home-map-bath.webp";
 import rowDw from "../assets/doors-windows/glass-partitions.jpeg";
-import showroomImg from "../assets/map-sites/showroom-portal.webp";
+import showroomImg from "../assets/map-sites/showroom-sofa.webp";
 import architectsImg from "../assets/core/home-architects-corridor.webp";
 
 const TITLE = "Madio Gruppo | Furniture, Architectural Plasters & Doors and Windows in Hyderabad";
@@ -280,7 +280,7 @@ export const MadioHome: React.FC = () => {
 
       {/* ============================ EXPERIENCE CENTER ============================ */}
       <section className="bg-charcoal text-white">
-        <img src={showroomImg} width={1600} height={891} alt="Sculpted plaster portals and a coral leather sofa at the Madio Experience Center, Kondapur" loading="lazy" decoding="async" className="w-full h-[46vh] lg:h-[64vh] object-cover" />
+        <img src={showroomImg} width={2000} height={1256} alt="Wall art above a leather sofa on a trowelled plaster wall at the Madio Experience Center, Kondapur" loading="lazy" decoding="async" className="w-full h-[46vh] lg:h-[64vh] object-cover" />
         <div className={`${CONTAINER} ${SECTION} grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16`}>
           <div className="lg:col-span-6 reveal-on-scroll">
             <Eyebrow>The Experience Center</Eyebrow>

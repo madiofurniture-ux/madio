@@ -37,7 +37,7 @@ export const SiteWork: React.FC = () => (
           </h2>
         </div>
         <p className="lg:col-span-5 lg:self-end text-base text-white/70 leading-relaxed">
-          Photographs from our own jobs, taken on site by the team that did the work.
+          Photographs taken on site, some before the furniture arrived.
         </p>
       </div>
       <div className="grid grid-cols-2 md:grid-cols-12 gap-3 md:gap-4">

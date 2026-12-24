@@ -38,7 +38,7 @@ export const Home: React.FC = () => {
     "Madio Architectural Plasters (MAP) | Microcement, Lime & Venetian Plaster, Hyderabad",
     `Madio Architectural Plasters (MAP), Hyderabad: ${collectionsData.length} finishes across microcement, lime plaster, stone, facade, metallic and decorative finishes, each with its coat-by-coat build-up and consumption. Supplied and applied by our own team.`,
     {
-      image: editorial.landingHero,
+      image: showroomPhotos.portal,
       jsonLd: [
         breadcrumbJsonLd([{ name: "Madio Architectural Plasters", path: "/map" }]),
         {
@@ -63,13 +63,13 @@ export const Home: React.FC = () => {
       {/* HERO */}
       <section className="relative min-h-[92vh] flex items-end overflow-hidden bg-charcoal">
         <img
-          src={editorial.landingHero}
-          alt="Cimento microcement surface by Madio Architectural Plasters"
+          src={showroomPhotos.portal}
+          alt="Sculpted portals finished in hand-trowelled plaster at the MADIO showroom, Kondapur"
           fetchPriority="high"
           decoding="async"
           className="absolute inset-0 w-full h-full object-cover opacity-80"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-charcoal/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/45 to-charcoal/25" />
         <div className={`${container} relative z-10 w-full pt-40 pb-24 lg:pb-28 text-white`}>
           <img src={mapLogo} alt="Madio Architectural Plasters (MAP)" width={1400} height={416} className="w-44 md:w-56 h-auto mb-10" />
           <h1 className="font-serif font-light text-5xl md:text-6xl lg:text-7xl leading-[1.05] max-w-4xl">
