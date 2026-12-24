@@ -19,7 +19,6 @@ export const hasValue = (v: string | undefined) =>
 // per-finish photo slots below so no photo appears twice across the MAP pages.
 const editorialModules = import.meta.glob<string>(
   [
-    "../../assets/products/cimento/8.jpg",
     "../../assets/products/cimento/10.jpg",
     "../../assets/products/exterior-stucco/4.jpeg",
     "../../assets/products/exterior-stucco/3.jpeg",
@@ -32,7 +31,6 @@ const editorialModules = import.meta.glob<string>(
 const ed = (path: string) => editorialModules[`../../assets/products/${path}`];
 
 export const editorial = {
-  landingHero: ed("cimento/8.jpg"),
   aboutHero: ed("exterior-stucco/4.jpeg"),
   family: {
     lime: ed("marbre/11.jpg"),

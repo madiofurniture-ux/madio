@@ -95,13 +95,13 @@ export const RangeToScale: React.FC<{ dark?: boolean }> = ({ dark }) => {
   const list = dwOpeningSystems.filter((s) => num(s.specs.maxHeight) && num(s.specs.maxWidth));
   const unique = list.filter((s) => !/concealed/.test(s.id));
   const k = 0.05;
-  const gap = 34;
+  const gap = 26;
   const base = 6000 * k + 24;
   let x = 96;
   const items = unique.map((s) => {
     const w = num(s.specs.maxWidth)! * k;
     const at = x;
-    x += Math.max(w, 62) + gap;
+    x += Math.max(w, 24 + shortName(s).length * 6.4) + gap;
     return { s, w, h: num(s.specs.maxHeight)! * k, x: at };
   });
   const VW = x;

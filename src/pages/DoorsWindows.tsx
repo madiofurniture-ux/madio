@@ -32,7 +32,7 @@ const heroFigures = [
   { figure: "6.0 × 3.5 m", label: "largest single shutter" },
   { figure: dwMinInterlock, label: "slimmest interlock" },
   { figure: "3.8 kPa", label: "highest wind load rating" },
-  { figure: "38 mm", label: "deepest glass we frame" },
+  { figure: "38 mm", label: "thickest glass the profiles take" },
 ];
 
 const linkCls = "inline-flex items-center gap-2 text-sm text-[#121212] hover:text-[#C5A059] transition-colors";
