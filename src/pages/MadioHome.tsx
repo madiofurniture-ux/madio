@@ -18,7 +18,7 @@ import dwLogo from "../assets/brand/madio-doors-windows-logo-gold.webp";
 
 // Photos: one per slot, none of them the division landings' own hero photos.
 import heroFurniture from "../assets/core/home-furniture-daybed.webp";
-import heroMap from "../assets/core/home-map-wall.webp";
+import heroMap from "../assets/map-sites/showroom-portal.webp";
 import heroDw from "../assets/dw2026/project-luxury-residence-sliding-2.webp";
 import rowFurniture from "../assets/core/home-furniture-terrace.webp";
 import rowMap from "../assets/core/home-map-bath.webp";
@@ -34,7 +34,7 @@ const brand = (key: string) => BRANDS.find((b) => b.key === key)!;
 
 const HERO_PANELS = [
   { key: "furniture", to: "/furniture", logo: furnitureLogo, logoH: "h-6", img: heroFurniture, alt: "A Madio Furniture daybed with cushions in a softly lit living room", label: "Furniture" },
-  { key: "map", to: "/map", logo: mapLogo, logoH: "h-8", img: heroMap, alt: "A charcoal Madio Architectural Plasters wall finish in a hallway", label: "Architectural Plasters" },
+  { key: "map", to: "/map", logo: mapLogo, logoH: "h-8", img: heroMap, alt: "Sculpted plaster portals behind a coral sofa at the Madio Experience Center", label: "Architectural Plasters" },
   { key: "doors-windows", to: "/doors-windows", logo: dwLogo, logoH: "h-8", img: heroDw, alt: "Floor-to-ceiling aluminium sliding doors opening a living room to the outside", label: "Doors & Windows" },
 ];
 

@@ -7,11 +7,11 @@ import { groupFaqs } from "../data/faqs";
 import { FaqSection } from "../components/FaqSection";
 import { BRANDS, EMAIL, EXPERIENCE_CENTER, PHONES } from "../data/business";
 import { ProjectJourney, SustainabilityTeaser, WelcomeSection, WhoWeWorkWith } from "../components/StorySections";
-import treeImg from "../assets/map-sites/showroom-tree.webp";
+import portalImg from "../assets/map-sites/showroom-portal.webp";
 import rakingImg from "../assets/map-sites/showroom-raking-light.webp";
 import terraceImg from "../assets/map-sites/site-terrace.webp";
 import { BODY, CONTAINER, Eyebrow, H2, PageHero, SECTION, btn } from "../components/core/ui";
-import heroImg from "../assets/core/about-stucco.webp";
+import heroImg from "../assets/map-sites/showroom-tree.webp";
 import furnitureLogo from "../assets/brand/madio-furniture-logo-cream.webp";
 import mapLogo from "../assets/brand/map-logo-white.webp";
 import dwLogo from "../assets/brand/madio-doors-windows-logo-gold.webp";
@@ -69,7 +69,7 @@ export const AboutMadio: React.FC = () => {
           </p>
         }
         image={heroImg}
-        imageAlt="A textured exterior stucco wall in warm light"
+        imageAlt="A daybed under the skylight tree at the Madio Experience Center in Kondapur"
         actions={
           <>
             <Link to="/visit" className={btn.primaryOnDark}>
@@ -126,8 +126,8 @@ export const AboutMadio: React.FC = () => {
             </p>
           </div>
           <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <img src={treeImg} width={1200} height={1674} alt="A daybed under the skylight tree at the Madio Experience Center in Kondapur" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" />
-            <img src={rakingImg} width={1200} height={1512} alt="Wall art on a plaster wall finished by MAP applicators" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" />
+            <img src={portalImg} width={2200} height={1224} alt="Sculpted plaster portals behind a coral sofa at the Madio Experience Center" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" />
+            <img src={rakingImg} width={1200} height={1512} alt="Wall art on a plaster wall at the Madio Experience Center" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" />
             <img src={terraceImg} alt="A terrace wall finished in MAP plaster on site" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover hidden sm:block" />
           </div>
         </div>

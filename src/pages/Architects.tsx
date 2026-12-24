@@ -9,8 +9,8 @@ import { LeadForm } from "../components/LeadForm";
 import { BRANDS, EXPERIENCE_CENTER, whatsappLink } from "../data/business";
 import { collectionsData } from "../data/collections";
 import furnitureImg from "../assets/core/architects-daybed.webp";
-import mapImg from "../assets/core/architects-metallics.webp";
-import heroImg from "../assets/core/architects-matt-decor.webp";
+import mapImg from "../assets/map-sites/showroom-mirrors.webp";
+import heroImg from "../assets/map-sites/showroom-raking-light.webp";
 import dwImg from "../assets/dw2026/slidefold.webp";
 import { BROCHURE_NOTE, BROCHURE_URL } from "../lib/brochure";
 import { CONTAINER, PageHero, btn } from "../components/core/ui";
@@ -23,7 +23,7 @@ const BRAND_IMAGES: Record<string, { src: string; alt: string; next: { label: st
   },
   map: {
     src: mapImg,
-    alt: "A bedroom wall finished in 2D Metallics by Madio Architectural Plasters",
+    alt: "Three mirrors on a plaster wall at the Madio Experience Center",
     next: { label: "Specs for every finish", to: "/map/products" },
   },
   "doors-windows": {
@@ -157,7 +157,7 @@ export const Architects: React.FC = () => {
           </p>
         }
         image={heroImg}
-        imageAlt="A copper-toned Matt Decor wall behind a stone basin and mirror"
+        imageAlt="Wall art on a warm plaster wall under raking light at the Madio Experience Center"
         actions={
           <>
             <a href="#register" className={btn.primaryOnDark}>
