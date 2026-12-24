@@ -3,6 +3,7 @@
 // already published elsewhere on the site (address, hours, phone numbers,
 // product ranges, warranty) — nothing new is claimed here.
 
+import { withArticle } from "../lib/withArticle";
 import { buildUpText, type FinishSystem } from "./mapSystems";
 
 export interface Faq {
@@ -96,20 +97,20 @@ export function collectionFaqs(c: CollectionFaqSource, system?: FinishSystem): F
   const out: Faq[] = [];
   out.push({
     q: `What is ${c.name}?`,
-    a: `${c.name} is a ${c.tagline.toLowerCase()} from Madio Architectural Plasters (MAP), the decorative plaster brand of MADIO, Hyderabad.`,
+    a: `${c.name} is ${withArticle(c.tagline.toLowerCase())} from Madio Architectural Plasters (MAP), the decorative plaster brand of MADIO, Hyderabad.`,
   });
   if (filled(s.substrate)) {
     out.push({ q: `Which surfaces can ${c.name} be applied on?`, a: `${c.name} can be applied on: ${s.substrate}.` });
   }
   if (filled(s.thickness)) {
-    out.push({ q: `How thick is a ${c.name} finish?`, a: `${c.name} is applied at ${s.thickness}.` });
+    out.push({ q: `How thick is ${withArticle(c.name)} finish?`, a: `${c.name} is applied at ${s.thickness}.` });
   }
   if (filled(s.coverage)) {
     out.push({ q: `How much ${c.name} is needed per square metre?`, a: `Average coverage for ${c.name} is ${s.coverage}.` });
   }
   if (system) {
     out.push({
-      q: `What are the layers of a ${c.name} system?`,
+      q: `What are the layers of ${withArticle(c.name)} system?`,
       a:
         system.buildUps
           .map((b) => `${system.buildUps.length > 1 ? `${b.label}: ` : ""}${buildUpText(b)}.`)

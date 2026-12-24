@@ -4,6 +4,7 @@
 // already published on the site. A spec that isn't in the catalogue produces
 // no question here, so nothing new is claimed.
 
+import { withArticle } from "../lib/withArticle";
 import type { DWSystem } from "./doorsWindows";
 import type { Faq } from "./faqs";
 import { dwApplicationGroups } from "./dwArchitect";
@@ -18,7 +19,7 @@ export function systemFaqs(s: DWSystem): Faq[] {
   const out: Faq[] = [];
   out.push({
     q: `What is the ${s.name}?`,
-    a: `The ${s.name} is a ${s.tagline.toLowerCase()} from Madio Doors & Windows, the architectural aluminium systems brand of MADIO, Hyderabad. ${s.description}`,
+    a: `The ${s.name} is ${withArticle(s.tagline.toLowerCase())} from Madio Doors & Windows, the architectural aluminium systems brand of MADIO, Hyderabad. ${s.description}`,
   });
 
   const groups = dwApplicationGroups.filter((g) => g.systemIds.includes(s.id));
@@ -40,7 +41,7 @@ export function systemFaqs(s: DWSystem): Faq[] {
   const width = rowValue(s, /max(imum)? .*width/i);
   if (height || width) {
     out.push({
-      q: `How large can a ${s.name} opening be?`,
+      q: `How large can ${withArticle(s.name)} opening be?`,
       a: `The catalogue gives ${[height && `a maximum height of ${height.value}`, width && `a maximum shutter width of ${width.value}`].filter(Boolean).join(" and ")} for the ${s.name}. Final sizes are confirmed by Madio's site measurement before production.`,
     });
   }
