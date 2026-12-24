@@ -30,6 +30,7 @@ const About = page(() => import("./pages/About"), "About");
 const Products = page(() => import("./pages/Products"), "Products");
 const TextureGallery = page(() => import("./pages/TextureGallery"), "TextureGallery");
 const ColorCollections = page(() => import("./pages/ColorCollections"), "ColorCollections");
+const MapTechnicalData = page(() => import("./pages/MapTechnicalData"), "MapTechnicalData");
 const Contact = page(() => import("./pages/Contact"), "Contact");
 const Stencils = page(() => import("./pages/Stencils"), "Stencils");
 const AboutMadio = page(() => import("./pages/AboutMadio"), "AboutMadio");
@@ -96,6 +97,7 @@ export const AppRoutes: React.FC = () => (
           <Route path="colors" element={<ColorCollections />} />
           <Route path="quote" element={<Navigate to="/contact?source=map" replace />} />
           <Route path="contact" element={<Navigate to="/contact?source=map" replace />} />
+          <Route path="technical-data" element={<MapTechnicalData />} />
           <Route path="stencils" element={<Stencils />} />
         </Route>
 

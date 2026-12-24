@@ -169,7 +169,7 @@ export const organizationJsonLd = {
           alternateName: "MAP",
           url: absoluteUrl("/map"),
           description:
-            "Microcement, Venetian plaster, exterior stucco, metallics and decorative finishes for interiors and facades, formulated and applied in-house.",
+            "Microcement, Venetian plaster, exterior stucco, stone, metallic and facade finishes for interiors and exteriors, supplied and applied by our own team.",
           parentOrganization: { "@id": `${SITE_URL}/#organization` },
         },
         {

@@ -40,9 +40,10 @@ const furnitureLinks: SubLink[] = [
 
 const mapLinks: SubLink[] = [
   { path: "/map", label: "Overview" },
-  { path: "/map/products", label: "Collections" },
-  { path: "/map/gallery", label: "Texture Gallery" },
-  { path: "/map/colors", label: "Color Library" },
+  { path: "/map/products", label: "All Finishes" },
+  { path: "/map/technical-data", label: "Technical Data" },
+  { path: "/map/colors", label: "Shade Library" },
+  { path: "/map/gallery", label: "Gallery" },
   { path: "/map/stencils", label: "Stencils" },
   { path: "/map/about", label: "About MAP" },
 ];
@@ -71,7 +72,7 @@ const DIVISIONS: Division[] = [
     path: "/map",
     logo: mapLogo,
     logoClass: "h-8",
-    blurb: "Microcement, Venetian plaster, exterior stucco, metallics and decorative finishes, applied by our own team.",
+    blurb: "Microcement, Venetian plaster, stone, metallic and facade finishes, supplied and applied by our own team.",
     links: mapLinks,
   },
   {

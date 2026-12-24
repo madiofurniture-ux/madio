@@ -7,12 +7,12 @@ import { familyByCollection, type MaterialFamily } from "../data/materialFamilie
 import {
   collectionPath,
   collectionsData,
-  finishesInFamily,
   galleryPhotos,
   materialFamilies,
   type Collection,
 } from "../components/map/mapData";
-import { FinishCard, MapEnquiryBand, MapPageIntro, container, eyebrowCls, h2Cls } from "../components/map/MapUI";
+import { MapEnquiryBand, MapPageIntro, container, eyebrowCls } from "../components/map/MapUI";
+import { SiteWork } from "../components/map/SiteWork";
 
 interface Shot {
   key: string;
@@ -22,10 +22,13 @@ interface Shot {
 }
 
 // The photo wall uses each finish's remaining photos, the ones not shown on
-// the landing, index, finish or colour pages.
-const shots: Shot[] = collectionsData.flatMap((c) =>
-  galleryPhotos(c).map((src, i) => ({ key: `${c.id}-${i}`, src, finish: c, family: familyByCollection[c.id] }))
-);
+// the index or finish pages. Finishes still waiting for photos show their
+// texture study, labelled as one.
+const shots: Shot[] = collectionsData.flatMap((c) => {
+  const photos = c.photoPending ? [c.image] : galleryPhotos(c);
+  return photos.map((src, i) => ({ key: `${c.id}-${i}`, src, finish: c, family: familyByCollection[c.id] }));
+});
+const photos = shots.filter((s) => !s.finish.photoPending);
 
 const isFamily = (v: string | null): v is MaterialFamily => !!v && materialFamilies.some((f) => f.id === v);
 
@@ -44,7 +47,7 @@ export const TextureGallery: React.FC = () => {
           "@type": "ImageGallery",
           name: "Madio Architectural Plasters texture gallery",
           url: absoluteUrl("/map/gallery"),
-          image: shots.slice(0, 12).map((s) => ({
+          image: photos.slice(0, 12).map((s) => ({
             "@type": "ImageObject",
             contentUrl: absoluteUrl(s.src),
             name: `${s.finish.name}, ${s.finish.tagline}`,
@@ -74,7 +77,6 @@ export const TextureGallery: React.FC = () => {
   }, [open]);
 
   const visible = useMemo(() => (active === "all" ? shots : shots.filter((s) => s.family === active)), [active]);
-  const families = active === "all" ? materialFamilies : materialFamilies.filter((f) => f.id === active);
   const activeInfo = materialFamilies.find((f) => f.id === active);
 
   return (
@@ -82,7 +84,7 @@ export const TextureGallery: React.FC = () => {
       <MapPageIntro
         eyebrow="Texture gallery"
         title={<>Surfaces, <span className="italic text-brand-gold">up close</span></>}
-        lead="Photographs of MAP finishes, browsable by what they are made of. Tap a photo to see it large and jump to that finish's specification."
+        lead="Photographs of MAP finishes, browsable by what they are made of. Tap one to see it large and open its data sheet. Finishes we have not photographed yet appear as drawn texture studies."
       />
 
       {/* Filter bar */}
@@ -107,7 +109,6 @@ export const TextureGallery: React.FC = () => {
       {/* Photo wall */}
       <section className={`${container} py-16 lg:py-20`} aria-label="Photo wall">
         {activeInfo && <p className="text-base md:text-lg text-brand-grey leading-relaxed max-w-2xl mb-10">{activeInfo.blurb}</p>}
-        {visible.length > 0 ? (
           <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 [&>*]:mb-6">
             {visible.map((s) => (
               <button
@@ -119,11 +120,18 @@ export const TextureGallery: React.FC = () => {
               >
                 <img
                   src={s.src}
-                  alt={`${s.finish.name}, ${s.finish.tagline.toLowerCase()} by Madio Architectural Plasters`}
+                  alt={
+                    s.finish.photoPending
+                      ? `Texture study of ${s.finish.name}, ${s.finish.tagline.toLowerCase()}`
+                      : `${s.finish.name}, ${s.finish.tagline.toLowerCase()} by Madio Architectural Plasters`
+                  }
                   loading="lazy"
                   decoding="async"
                   className="w-full h-auto transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
                 />
+                {s.finish.photoPending && (
+                  <span className="absolute top-0 right-0 bg-charcoal/75 text-white text-[10px] px-2.5 py-1">Texture study</span>
+                )}
                 <span className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-charcoal/80 to-transparent text-white opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500">
                   <span className="block text-[10px] uppercase tracking-[0.25em] text-brand-gold">{s.finish.tagline}</span>
                   <span className="block font-serif font-light text-xl mt-1">{s.finish.name}</span>
@@ -131,43 +139,9 @@ export const TextureGallery: React.FC = () => {
               </button>
             ))}
           </div>
-        ) : (
-          <div className="border border-dashed border-black/20 p-12 text-center">
-            <p className="font-serif font-light text-2xl text-brand-black">Photos coming soon</p>
-            <p className="text-sm text-brand-grey mt-3">
-              Licensed photos for this material are on their way. The finishes are below, and the real boards are at the
-              Experience Center.
-            </p>
-          </div>
-        )}
       </section>
 
-      {/* Every finish by material */}
-      <section className="py-20 lg:py-28 bg-white border-t border-black/10" aria-labelledby="by-material">
-        <div className={container}>
-          <div className="max-w-2xl mb-14 reveal-on-scroll">
-            <span className={eyebrowCls}>The full range</span>
-            <h2 id="by-material" className={`${h2Cls} text-brand-black mt-5`}>
-              Every finish, <span className="italic text-brand-gold">by material</span>
-            </h2>
-          </div>
-          <div className="space-y-16">
-            {families.map((f) => (
-              <div key={f.id}>
-                <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-2 border-b border-black/10 pb-4 mb-8">
-                  <h3 className="font-serif font-light text-3xl text-brand-black">{f.label}</h3>
-                  <p className="text-sm text-brand-grey leading-relaxed md:max-w-md md:text-right">{f.blurb}</p>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                  {finishesInFamily(f.id).map((c) => (
-                    <FinishCard key={c.id} c={c} slot={1} showSummary={false} />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <SiteWork />
 
       <MapEnquiryBand
         eyebrow="Seen one you like?"

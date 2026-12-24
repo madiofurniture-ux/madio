@@ -101,7 +101,7 @@ const REASONS = [
   {
     n: "03",
     title: "Finishes by our own hands",
-    text: "Madio Architectural Plasters are formulated and applied in-house, so the wall you approved on a mock-up board is the wall you get.",
+    text: "Madio Architectural Plasters are supplied and laid by our own applicators, so the wall you approved on a mock-up board is the wall you get.",
   },
   {
     n: "04",
