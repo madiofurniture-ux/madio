@@ -5,8 +5,9 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { DW_BASE, dwWhatsAppLink } from "../../data/dwArchitect";
-import { windowDoorTypologies } from "../../data/doorsWindows";
-import { Elevation, typologyElevation } from "./Elevation";
+import { windowDoorTypologies, type DWSystem } from "../../data/doorsWindows";
+import { responsiveImg } from "../../lib/image";
+import { Elevation, elevationFor, typologyElevation } from "./Elevation";
 
 export const DW_ACCENT = "#C5A059";
 
@@ -53,7 +54,7 @@ export const DWPageHero: React.FC<{
       </nav>
       <Eyebrow>{eyebrow}</Eyebrow>
       <h1 className="text-4xl md:text-6xl font-serif font-light text-white leading-[1.1] mb-6 max-w-4xl">{title}</h1>
-      <p className="text-sm md:text-base text-[#C4B9A8] font-light leading-relaxed max-w-2xl">{intro}</p>
+      <p className="text-base md:text-lg text-[#D8CFC0] font-light leading-relaxed max-w-2xl">{intro}</p>
       {children}
     </div>
   </section>
@@ -183,5 +184,20 @@ export const OpeningTypes: React.FC<{ dark?: boolean }> = ({ dark }) => {
         </li>
       ))}
     </ul>
+  );
+};
+
+/** Small picture of a system: its photo or catalogue image, else its elevation. */
+export const SystemThumb: React.FC<{ system: DWSystem }> = ({ system }) => {
+  const src = system.images[0] ?? system.visual?.src;
+  return src ? (
+    <img
+      {...responsiveImg(src, "(min-width: 768px) 16vw, 100vw", 600)}
+      alt={system.images[0] ? system.name : system.visual?.alt ?? system.name}
+      loading="lazy"
+      className="w-full h-full object-cover"
+    />
+  ) : (
+    <Elevation type={elevationFor(system.id, system.family)} title={`${system.name} elevation`} className="w-full h-full p-3 text-[#121212]/70" />
   );
 };

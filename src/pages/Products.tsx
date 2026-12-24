@@ -7,7 +7,8 @@ import { collectionFaqs } from "../data/faqs";
 import { FaqSection } from "../components/FaqSection";
 import { mapSystems, buildUpText } from "../data/mapSystems";
 import { mapShades, shadesShown } from "../data/mapShades";
-import { BuildUpExplorer, CopyBlock, KeyData, ShadeCard, specClause } from "../components/map/MapTech";
+import { CopyBlock } from "../components/CopyBlock";
+import { BuildUpExplorer, KeyData, ShadeCard, specClause } from "../components/map/MapTech";
 import { whatsappLink } from "../data/business";
 import {
   MAP_BASE,
