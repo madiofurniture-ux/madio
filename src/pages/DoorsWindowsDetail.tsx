@@ -358,6 +358,10 @@ export const DoorsWindowsDetail: React.FC = () => {
             <CopyBlock text={dwSpecClause(system)} label={`${system.name} clause`} />
             <h3 className="mt-10 text-xl font-serif font-light text-[#121212]">Drawings and documents</h3>
             <ul className="mt-4 border-t border-black/15">
+              <li className="border-b border-black/10 py-3 flex items-center justify-between gap-4 text-sm">
+                <span className="text-[#121212]">Technical data for all systems, PDF</span>
+                <a href="/resources/madio-doors-windows-technical-data.pdf" download className="text-[#C5A059] hover:text-[#121212]">Download</a>
+              </li>
               {[dwResources[0], ...resourcesForSystem(system.id)].map((r) => (
                 <li key={r.id} className="border-b border-black/10 py-3 flex items-center justify-between gap-4 text-sm">
                   <span className="text-[#121212]">{r.title}</span>

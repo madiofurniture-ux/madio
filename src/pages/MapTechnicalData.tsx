@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Printer } from "lucide-react";
+import { Download } from "lucide-react";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { absoluteUrl, breadcrumbJsonLd } from "../lib/seo";
 import { mapSystems, perSqm, perUnit, type Coat } from "../data/mapSystems";
@@ -74,13 +74,13 @@ export const MapTechnicalData: React.FC = () => {
         title={<>Every system, <span className="italic text-brand-gold">coat by coat</span></>}
         lead={`${buildCount} build-ups across ${systems.length} finishes, in the order they go on the wall, with planning consumption for each coat.`}
         aside={
-          <button
-            type="button"
-            onClick={() => window.print()}
+          <a
+            href="/resources/madio-map-technical-data.pdf"
+            download
             className="no-print inline-flex items-center gap-2 border border-charcoal/80 px-6 py-3.5 text-[11px] uppercase tracking-[0.16em] text-brand-black hover:bg-charcoal hover:text-white transition-colors"
           >
-            <Printer size={14} /> Print or save as PDF
-          </button>
+            <Download size={14} /> Download PDF, 4 pages
+          </a>
         }
       />
 

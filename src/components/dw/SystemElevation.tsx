@@ -53,11 +53,11 @@ export const SystemElevation: React.FC<{ system: DWSystem; className?: string; t
   const meet = partition ? face : s.specs.interlock ? mm(s.specs.interlock) : bifold ? 70 : 90;
   const run = panels * w;
 
-  const margin = thumb ? 900 : 1700;
+  const margin = thumb ? 700 : 1300;
   const W = Math.max(run + margin * 2, ((h + sill + (thumb ? 700 : 1100)) * 4) / 3);
   const H = (W * 3) / 4;
   const floor = H * 0.88;
-  const x = thumb ? (W - run) / 2 : (W - run) / 2 + 380;
+  const x = thumb ? (W - run) / 2 : (W - run) / 2 + 330;
   const y = floor - sill - h;
   const horizon = floor - 1250;
   const frame = "#25262A";
@@ -157,7 +157,7 @@ export const SystemElevation: React.FC<{ system: DWSystem; className?: string; t
       {sill === 0 && <path d={`M${x} ${floor} H${x + run} L${x + run - run * 0.12} ${H} H${x - run * 0.12} Z`} fill={`url(#${id}f)`} />}
 
       {!thumb && (
-        <g fill="#6E6557" transform={`translate(${x - 720} ${floor + 60})`}>
+        <g fill="#6E6557" transform={`translate(${x - 640} ${floor + 60})`}>
           <circle cx="0" cy="-1590" r="112" />
           <path d="M-195 -1360 q195 -105 390 0 l34 560 h-94 l-26 800 h-94 l-15 -720 l-15 720 h-94 l-26 -800 h-94 Z" />
         </g>

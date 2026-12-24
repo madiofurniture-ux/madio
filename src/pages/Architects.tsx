@@ -74,6 +74,11 @@ const RESOURCES: { title: string; note: string; file?: string; to?: string }[] =
     file: BROCHURE_URL,
   },
   {
+    title: "Doors & Windows technical data",
+    note: "Sizes, glass, rollers and wind load for all 19 systems. 2 pages.",
+    file: "/resources/madio-doors-windows-technical-data.pdf",
+  },
+  {
     title: "Doors & Windows opening types catalogue",
     note: "49 opening options, PDF.",
     file: "/resources/madio-opening-types-49-options.pdf",
@@ -90,8 +95,8 @@ const RESOURCES: { title: string; note: string; file?: string; to?: string }[] =
   },
   {
     title: "MAP technical data",
-    note: "Every finish in one table: use, substrate, coats, consumption and packs.",
-    to: "/map/technical-data",
+    note: "Build-up, consumption, shades and packs for every finish. 4 pages.",
+    file: "/resources/madio-map-technical-data.pdf",
   },
   {
     title: "Door and window system finder",
