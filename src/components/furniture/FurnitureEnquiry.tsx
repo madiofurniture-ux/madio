@@ -6,7 +6,7 @@ import { furnitureCategories } from "../../data/furniture";
 
 /**
  * Furniture enquiry block: the shared LeadForm (which posts through
- * src/lib/enquiry.ts to the enquiry sheet and the CRM, with the honest
+ * src/lib/enquiry.ts to the CRM, with the honest
  * WhatsApp / email fallback) plus direct WhatsApp and phone options.
  * `piece` pre-fills the form and the WhatsApp message on product pages.
  */

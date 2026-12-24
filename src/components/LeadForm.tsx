@@ -5,7 +5,7 @@ import { mailtoLink, whatsappLink, EMAIL } from "../data/business";
 
 // One enquiry form for the group pages (For Architects, Visit, Contact).
 // Fields are described as data; name, phone and email are always present.
-// On submit the enquiry goes to the enquiry sheet (src/lib/enquiry.ts). When
+// On submit the enquiry goes to the CRM as a lead (src/lib/enquiry.ts). When
 // that isn't possible the visitor gets the same enquiry ready to send on
 // WhatsApp or by email, so no lead is lost and nothing pretends to be sent.
 

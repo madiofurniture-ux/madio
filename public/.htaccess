@@ -1,3 +1,8 @@
+# The CRM's enquiry address: read by api/enquiry.php only, never served.
+<Files "crm-config.php">
+  Require all denied
+</Files>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /

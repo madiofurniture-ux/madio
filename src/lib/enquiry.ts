@@ -1,18 +1,18 @@
-// Sends a website enquiry to the MADIO enquiry sheet (Google Apps Script web
-// app, VITE_GOOGLE_SHEETS_API_URL) — the same destination the contact and
-// Doors & Windows forms already use, and with the same field names
-// (name, email, subject, interestedIn, message), so new forms land in the
-// same sheet columns. Extra details are appended to the message text and also
-// sent as their own fields.
+// Sends a website enquiry to the MADIO CRM, where it becomes a lead with Source
+// "Website" (or a note on that customer's open lead).
 //
-// Each enquiry is also copied to the MADIO CRM (VITE_CRM_ENQUIRY_URL, the
-// private address from CRM → Business Settings → Website enquiries), where it
-// becomes a lead. The sheet stays as a backup; either one receiving it counts.
+// The form posts to this site's own /api/enquiry.php, which passes it on. The
+// CRM's enquiry address holds a private key, so it stays on the server
+// (CRM_ENQUIRY_URL in Hostinger's environment variables) and never reaches the
+// browser. That file also reads the CRM's answer.
 //
-// Honest by design: when the sheet URL isn't configured in this build, or the
-// request fails, the caller gets "unavailable" and shows the visitor a
-// WhatsApp / email fallback with the enquiry already written out. A form
-// never claims an enquiry was received when it wasn't sent anywhere.
+// Honest by design: "sent" means the CRM said it took the enquiry. Anything
+// else (not set up in this build, a number the CRM can't take, a time-out) is
+// "unavailable", and the caller shows the visitor a WhatsApp / email fallback
+// with the enquiry already written out.
+//
+// If VITE_GOOGLE_SHEETS_API_URL is set, the enquiry sheet gets a copy too. Its
+// answer can't be read from a browser, so it never counts as "sent".
 
 export type EnquiryResult = "sent" | "unavailable";
 
@@ -29,7 +29,16 @@ export interface Enquiry {
   source: string;
 }
 
-/** Plain-text version of the enquiry, used in the sheet and in WhatsApp/email fallbacks. */
+const ENDPOINT = "/api/enquiry.php";
+const TIMEOUT_MS = 20_000;
+
+/** "visit" for a request to come to the Experience Center, so the CRM can count visits apart from enquiries. */
+export function leadType(e: Pick<Enquiry, "source" | "details">): "visit" | "enquiry" {
+  const asksToVisit = e.details.some(([, value]) => value === "Showroom visit");
+  return e.source === "visit" || asksToVisit ? "visit" : "enquiry";
+}
+
+/** Plain-text version of the enquiry, used in the WhatsApp/email fallbacks. */
 export function enquiryText(e: Enquiry): string {
   const lines = [
     `${e.subject}`,
@@ -49,39 +58,38 @@ function sheetUrl(): string | null {
   return url;
 }
 
-function crmUrl(): string | null {
-  const url = import.meta.env.VITE_CRM_ENQUIRY_URL as string | undefined;
-  return url && url.startsWith("https://") ? url : null;
+function copyToSheet(fields: Record<string, string>): void {
+  const url = sheetUrl();
+  if (!url) return;
+  void fetch(url, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams(fields).toString(),
+  }).catch(() => undefined);
 }
 
-/** True when this build has somewhere to send enquiries (the sheet, the CRM or both). */
-export function enquiryConfigured(): boolean {
-  return Boolean(sheetUrl() || crmUrl());
-}
-
-/**
- * Posts the fields to the enquiry sheet and the CRM at once. "sent" when at
- * least one of them took it. no-cors + url-encoded body: the reliable way to
- * post from the browser to an Apps Script web app or another site.
- */
+/** Posts the fields to the CRM. "sent" only when the CRM confirmed it took them. */
 export async function deliverEnquiry(fields: Record<string, string>): Promise<EnquiryResult> {
-  const urls = [sheetUrl(), crmUrl()].filter((u): u is string => Boolean(u));
-  if (urls.length === 0) return "unavailable";
-  const body = new URLSearchParams({
+  const body = {
     page: typeof window !== "undefined" ? window.location.href : "",
+    lead_type: "enquiry",
     ...fields,
-  }).toString();
-  const results = await Promise.allSettled(
-    urls.map((url) =>
-      fetch(url, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body,
-      }),
-    ),
-  );
-  return results.some((r) => r.status === "fulfilled") ? "sent" : "unavailable";
+  };
+  copyToSheet(body);
+  try {
+    const response = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!response.ok) return "unavailable";
+    const answer = (await response.json()) as { ok?: unknown };
+    return answer.ok === true ? "sent" : "unavailable";
+  } catch {
+    return "unavailable";
+  }
 }
 
 export async function sendEnquiry(e: Enquiry): Promise<EnquiryResult> {
@@ -91,8 +99,9 @@ export async function sendEnquiry(e: Enquiry): Promise<EnquiryResult> {
     phone: e.phone ?? "",
     subject: e.subject,
     interestedIn: e.interestedIn,
-    message: enquiryText(e),
+    message: e.message?.trim() ?? "",
     source: e.source,
+    lead_type: leadType(e),
   };
   for (const [k, v] of e.details) fields[k] = v;
   return deliverEnquiry(fields);
