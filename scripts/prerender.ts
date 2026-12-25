@@ -251,7 +251,7 @@ function llmsTxt(heads: Map<string, Head>): string {
     ``,
     `- One partner for furniture, wall and floor finishes, and aluminium openings, so a single project team can specify all three.`,
     `- Madio Architectural Plasters supplies projects across India and couriers physical mock-up boards to architecture offices nationwide.`,
-    `- Madio Architectural Plasters finishes are formulated and applied in-house.`,
+    `- Madio Architectural Plasters finishes are applied in-house.`,
     `- Madio Doors and Windows supports design teams from system selection and site measurement to installation coordination and project handover, with a 10-year warranty per system.`,
     `- Prices are given as project quotations rather than published online.`,
     ...(heads.has("/doors-windows/sliding-windows-doors")
@@ -260,7 +260,7 @@ function llmsTxt(heads: Map<string, Head>): string {
     ...(heads.has("/doors-windows/mosquito-mesh")
       ? [`- Mosquito mesh is available for Madio aluminium sliding windows, sliding doors and casement windows: ${absoluteUrl("/doors-windows/mosquito-mesh")}`]
       : []),
-    `- Madio Doors and Windows systems use 6063-T5 aluminium, which is 100% recyclable, with thermal-break frames that accept double-glazed units. MAP lists a VOC rating on each finish page where published (for example Aar Coat is zero-VOC and Cimento is ultra-low VOC and water-based). More at ${absoluteUrl("/sustainability")}.`,
+    `- Madio Doors and Windows systems are made in aluminium, which is 100% recyclable. MAP lists a VOC rating on each finish page where published (for example Aar Coat is zero-VOC and Cimento is ultra-low VOC and water-based). More at ${absoluteUrl("/sustainability")}.`,
     ``,
     section("Start here", ["/"]),
     section("Madio Furniture", ["/furniture", ...furnitureCats]),
