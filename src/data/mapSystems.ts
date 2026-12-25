@@ -147,9 +147,9 @@ export const mapSystems: Record<string, FinishSystem> = {
     care: ["Wipe with a soft, damp cloth.", "Avoid excess water, soap and abrasive pads."],
   },
   marmarino: {
-    // The finish is described as semi-gloss but sealed with a matt coat, so the
-    // sheen goes by the sample until MADIO settles which is right.
-    buildUps: [{ id: "std", label: "Walls", note: "Smooth, semi-gloss", sheen: "[to approved sample]", coats: [finish("Marmarino", "2 coats", 16), puMatt] }],
+    // MADIO confirmed semi-gloss as the finished sheen (Dec 2026). No source names
+    // a semi-gloss topcoat, so the clear coat is listed without a sheen of its own.
+    buildUps: [{ id: "std", label: "Walls", note: "Smooth, semi-gloss", sheen: "semi-gloss", coats: [finish("Marmarino", "2 coats", 16), { ...puMatt, name: "Clear PU coat" }] }],
     looks: [
       { name: "Smooth", how: "Two coats, lightly burnished" },
       { name: "Micro-rough", how: "Three coats, left more open" },
