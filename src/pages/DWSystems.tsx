@@ -1,84 +1,15 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { dwSystems, getCategoryMeta, getCategoryPhotos, getSystemById } from "../data/doorsWindows";
-import type { DWCategoryId } from "../data/doorsWindows";
+import { dwSystems, getCategoryMeta, getSystemById } from "../data/doorsWindows";
 import { DW_BASE, dwApplicationGroups, hasPublicPage } from "../data/dwArchitect";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { breadcrumbJsonLd, absoluteUrl } from "../lib/seo";
-import { responsiveImg } from "../lib/image";
-import { ConsultBand, DWPageHero, OpeningTypes, SectionHeading } from "../components/dw/DWUI";
-import { Elevation, elevationFor } from "../components/dw/Elevation";
-
-const keySpecs = (id: DWCategoryId): string[] => {
-  const s = getSystemById(id);
-  if (!s) return [];
-  return [
-    s.specs.interlock && `${s.specs.interlock} interlock`,
-    s.specs.maxHeight && `up to ${s.specs.maxHeight} high`,
-    s.specs.loadCapacity && `${s.specs.loadCapacity} rollers`,
-    s.family === "glass-partitions" && s.specs.glassThickness,
-    s.family === "glass-partitions" && s.specRows.find((r) => /profile/i.test(r.label))?.value,
-  ].filter(Boolean) as string[];
-};
-
-const SystemCard: React.FC<{ id: DWCategoryId }> = ({ id }) => {
-  const meta = getCategoryMeta(id);
-  if (!meta) return null;
-  const system = getSystemById(id);
-  const isPublic = hasPublicPage(id);
-  const thumb = system?.images[0] ?? getCategoryPhotos(id)[0]?.secureUrl ?? system?.visual?.src;
-  const specs = keySpecs(id);
-
-  const body = (
-    <>
-      <div className={`relative overflow-hidden bg-[#EBE8E2] ${thumb || system ? "aspect-[4/3]" : "h-16 md:h-24"}`}>
-        {thumb ? (
-          <img
-            {...responsiveImg(thumb, "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw", 600)}
-            alt={system?.images[0] ? meta.name : system?.visual?.alt ?? meta.name}
-            loading="lazy"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          />
-        ) : system ? (
-          <Elevation
-            type={elevationFor(system.id, system.family)}
-            title={`${meta.name} elevation`}
-            heightLabel={system.specs.maxHeight && `up to ${system.specs.maxHeight}`}
-            noteLabel={system.specs.interlock && `${system.specs.interlock} interlock`}
-            className="w-full h-full p-6 text-[#121212]/70"
-          />
-        ) : null}
-      </div>
-      <div className="p-6 flex flex-col flex-grow">
-        {system?.badge && (
-          <span className="text-[9px] uppercase tracking-[0.25em] font-sans text-[#C5A059] mb-2">{system.badge}</span>
-        )}
-        <h3 className="text-lg font-serif font-light text-[#121212] mb-2 group-hover:text-[#C5A059] transition-colors">
-          {meta.name}
-        </h3>
-        <p className="text-xs text-[#6B6B6B] font-light leading-relaxed flex-grow">{system?.tagline ?? meta.description}</p>
-        {specs.length > 0 && (
-          <p className="mt-4 text-[10px] uppercase tracking-[0.12em] font-sans text-[#121212]/70 leading-relaxed">
-            {specs.join(" · ")}
-          </p>
-        )}
-        <span className="mt-5 text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-[#C5A059] inline-flex items-center gap-1.5">
-          {isPublic ? "View system" : "Details on request"} <ArrowRight size={11} />
-        </span>
-      </div>
-    </>
-  );
-
-  const cls = "group flex flex-col bg-white border border-[#EBE8E2] hover:border-[#C5A059]/40 transition-colors";
-  return isPublic ? (
-    <Link to={`${DW_BASE}/${id}`} className={cls}>{body}</Link>
-  ) : (
-    <Link to={`${DW_BASE}/consultation?interest=${encodeURIComponent(meta.name)}`} className={cls}>{body}</Link>
-  );
-};
+import { ConsultBand, DWPageHero, OpeningTypes, SectionHeading, SystemThumb } from "../components/dw/DWUI";
+import { RangeToScale, SystemFinder, SystemRow } from "../components/dw/DWTech";
 
 export const DWSystems: React.FC = () => {
+  const listed = dwApplicationGroups.filter((g) => g.systemIds.some((id) => getSystemById(id)));
   const publicIds = [...new Set(dwApplicationGroups.flatMap((g) => g.systemIds))].filter(hasPublicPage);
 
   usePageMeta(
@@ -112,13 +43,13 @@ export const DWSystems: React.FC = () => {
         breadcrumb="Architectural Systems"
         title={
           <>
-            Systems, organised by <span className="italic text-[#C5A059]">how they are used.</span>
+            Every system, <span className="italic text-[#C5A059]">with its numbers.</span>
           </>
         }
-        intro={`${dwSystems.length} systems from the Madio catalogue, grouped by application: sliding, large-format, casement, folding and glass partitions. Each system page carries its catalogue specification, options and documentation.`}
+        intro={`${dwSystems.length} aluminium systems: sliding, large-format, casement, folding and glass partitions. Start with the size of your opening, or go straight to a family.`}
       >
         <nav aria-label="Applications" className="mt-10 flex flex-wrap gap-2">
-          {dwApplicationGroups.map((g) => (
+          {listed.map((g) => (
             <a
               key={g.id}
               href={`#${g.id}`}
@@ -130,22 +61,35 @@ export const DWSystems: React.FC = () => {
         </nav>
       </DWPageHero>
 
-      {dwApplicationGroups.map((g, i) => (
-        <section
-          key={g.id}
-          id={g.id}
-          className={`scroll-mt-24 border-t border-[#EBE8E2] py-20 px-6 md:px-12 ${i % 2 === 1 ? "bg-white" : ""}`}
-        >
+      <section className="py-16 lg:py-20 px-6 md:px-12" aria-label="System finder">
+        <div className="max-w-7xl mx-auto">
+          <SystemFinder />
+        </div>
+      </section>
+
+      {listed.map((g) => (
+        <section key={g.id} id={g.id} className="scroll-mt-24 pb-16 lg:pb-20 px-6 md:px-12">
           <div className="max-w-7xl mx-auto">
-            <SectionHeading eyebrow={`0${i + 1}`.slice(-2)} title={g.title} intro={g.body} />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {g.systemIds.map((id) => (
-                <SystemCard key={id} id={id} />
-              ))}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 border-b border-black/20 pb-6">
+              <h2 className="lg:col-span-5 text-3xl md:text-4xl font-serif font-light text-[#121212]">{g.title}</h2>
+              <p className="lg:col-span-7 text-sm md:text-base text-[#6B6B6B] leading-relaxed">{g.body}</p>
             </div>
+            {g.systemIds.map((id) => {
+              const s = getSystemById(id);
+              return s ? <SystemRow key={id} system={s} thumb={<SystemThumb system={s} />} /> : null;
+            })}
           </div>
         </section>
       ))}
+
+      <section className="bg-white border-t border-black/10 py-16 lg:py-24 px-6 md:px-12" aria-labelledby="range-scale">
+        <div className="max-w-7xl mx-auto">
+          <h2 id="range-scale" className="text-3xl md:text-5xl font-serif font-light text-[#121212]">The range, to one scale</h2>
+          <div className="mt-10">
+            <RangeToScale />
+          </div>
+        </div>
+      </section>
 
       <section className="border-t border-[#EBE8E2] bg-[#121212] py-20 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
@@ -170,8 +114,12 @@ export const DWSystems: React.FC = () => {
       </section>
 
       <section className="border-t border-[#EBE8E2] py-14 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto text-sm text-[#6B6B6B] font-light leading-relaxed max-w-3xl">
-          Installed work is on the{" "}
+        <div className="max-w-7xl mx-auto text-[15px] text-[#6B6B6B] leading-relaxed max-w-3xl">
+          Motorised integrated blinds, metal ceilings, balcony railings and modular partition facades are made to order:{" "}
+          <Link to={`${DW_BASE}/consultation`} className="text-[#121212] underline underline-offset-4 hover:text-[#C5A059]">
+            tell us what you need
+          </Link>
+          . Installed work is on the{" "}
           <Link to={`${DW_BASE}/projects`} className="text-[#121212] underline underline-offset-4 hover:text-[#C5A059]">
             projects
           </Link>{" "}

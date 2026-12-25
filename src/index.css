@@ -49,6 +49,11 @@
     font-family: var(--font-serif);
   }
 
+  /* Cormorant defaults to old-style figures; sizes and codes need even ones. */
+  h1, h2, h3, h4, h5, h6, .font-serif {
+    font-variant-numeric: lining-nums;
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: var(--color-warm-white);
@@ -271,4 +276,12 @@ html {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Data sheets print cleanly: no site chrome, no hidden scroll-in blocks. */
+@media print {
+  header, footer, .no-print { display: none !important; }
+  .reveal-on-scroll { opacity: 1 !important; transform: none !important; }
+  main section { padding-top: 10mm !important; padding-bottom: 6mm !important; }
+  table, figure, li, dl > div { break-inside: avoid; }
 }

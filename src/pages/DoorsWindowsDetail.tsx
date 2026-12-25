@@ -1,12 +1,13 @@
 import React from "react";
 import { Link, useParams, Navigate } from "react-router-dom";
-import { ArrowLeft, ArrowRight, CheckCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import {
-  dwCategories,
+  dwSystems,
   getCategoryMeta,
   getCategoryPhotos,
   getSystemById,
   isDWCategoryId,
+  systemsInFamily,
 } from "../data/doorsWindows";
 import type { DWCategoryPhoto } from "../data/doorsWindows";
 import { usePageMeta } from "../hooks/usePageMeta";
@@ -15,15 +16,14 @@ import { imperialOf } from "../lib/units";
 import { systemFaqs } from "../data/dwSystemFaqs";
 import { FaqSection } from "../components/FaqSection";
 import { ExperienceCenterBand } from "../components/ExperienceCenterBand";
-import { DW_BASE, dwApplicationGroups, hasPublicPage, resourcesForSystem, dwResources } from "../data/dwArchitect";
-import { ConsultBand } from "../components/dw/DWUI";
-import { Elevation, elevationFor } from "../components/dw/Elevation";
+import { DW_BASE, dwApplicationGroups, resourcesForSystem, dwResources } from "../data/dwArchitect";
+import { ConsultBand, SystemThumb } from "../components/dw/DWUI";
+import { CopyBlock } from "../components/CopyBlock";
+import { FrameEnvelope, PartitionPlan, ShutterDrawing, SystemRow, WeightCheck, dwSpecClause } from "../components/dw/DWTech";
+import { SystemElevation, elevationCaption } from "../components/dw/SystemElevation";
 import { responsiveImg } from "../lib/image";
 
 const DW_ACCENT = "#C5A059";
-
-const hasValue = (v: string | undefined): v is string =>
-  !!v && v.trim() !== "" && v.trim().toLowerCase() !== "todo";
 
 // Category slugs from the earlier HL-named catalogue, replaced by the 2026
 // range. Old links land on the systems overview instead of the home page.
@@ -123,7 +123,6 @@ export const DoorsWindowsDetail: React.FC = () => {
   const meta = category && isDWCategoryId(category) ? getCategoryMeta(category) : undefined;
   const system = category ? getSystemById(category) : undefined;
   const clientPhotos = category && isDWCategoryId(category) ? getCategoryPhotos(category) : [];
-  const isAvailable = !!meta?.isPopulated || clientPhotos.length > 0;
 
   usePageMeta(
     meta
@@ -173,342 +172,236 @@ export const DoorsWindowsDetail: React.FC = () => {
   const isPartition = system?.family === "glass-partitions";
   const photo = system?.images[0];
   const illustration = !photo ? system?.visual : undefined;
+  const groups = system ? dwApplicationGroups.filter((g) => g.systemIds.includes(system.id)) : [];
+  const related = system
+    ? [
+        ...dwSystems.filter((x) => x.id !== system.id && groups.some((g) => g.systemIds.includes(x.id))),
+        ...dwSystems.filter((x) => x.id !== system.id),
+      ]
+        .filter((x, i, arr) => arr.findIndex((y) => y.id === x.id) === i)
+        .slice(0, 3)
+    : [];
+  const drawable = !!system && !isPartition;
+  const hasRollers = !!system?.specs.loadCapacity && !!system.specs.glassThickness;
+  const keyRows = system
+    ? isPartition
+      ? system.specRows.filter((r) => /depth|^profile$|glazing|glass type|special/i.test(r.label))
+      : system.specRows.filter((r) => /max shutter|^shutter|interlock|glass|roller cap|load bearing|wind/i.test(r.label))
+    : [];
+
+  if (!meta.isPopulated || !system) {
+    return (
+      <div className="bg-[#F4F1EA]">
+        <section className="pt-36 pb-4 px-6 md:px-12">
+          <div className="max-w-7xl mx-auto">
+            <Link to={`${DW_BASE}/systems`} className="inline-flex items-center gap-2 text-sm text-[#6B6B6B] hover:text-[#121212] transition-colors mb-8">
+              <ArrowLeft size={14} /> All systems
+            </Link>
+            <h1 className="text-4xl md:text-6xl font-serif font-light text-[#121212] leading-tight">{meta.name}</h1>
+            <p className="mt-4 text-base text-[#6B6B6B] leading-relaxed max-w-xl">{meta.description}</p>
+          </div>
+        </section>
+        <ComingSoonState categoryId={meta.id} confirmedNote={meta.confirmedNote} panelConfigs={meta.panelConfigs} photos={clientPhotos} />
+        <ConsultBand system={meta.id} />
+      </div>
+    );
+  }
 
   return (
     <div className="bg-[#F4F1EA]">
-
-      {/* ── Header banner ── */}
-      <section className="relative bg-[#F4F1EA] pt-32 pb-16 px-6 md:px-12 overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-[0.04]"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(-45deg, #C5A059 0, #C5A059 1px, transparent 0, transparent 50%)",
-            backgroundSize: "20px 20px",
-          }}
-        />
-        <div className="relative z-10 max-w-7xl mx-auto">
-          <Link
-            to={`${DW_BASE}/systems`}
-            className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.2em] font-sans text-[#6B6B6B] hover:text-[#121212] transition-colors mb-10"
-          >
-            <ArrowLeft size={13} />
-            <span>All Systems</span>
+      {/* ── Header ── */}
+      <section className="pt-32 lg:pt-36 pb-14 px-6 md:px-12">
+        <div className="max-w-7xl mx-auto">
+          <Link to={`${DW_BASE}/systems`} className="inline-flex items-center gap-2 text-sm text-[#6B6B6B] hover:text-[#121212] transition-colors mb-8">
+            <ArrowLeft size={14} /> All systems
           </Link>
-
-          <div className="max-w-3xl">
-            <span className="text-[10px] tracking-[0.3em] uppercase font-sans font-medium block mb-4" style={{ color: DW_ACCENT }}>
-              {isAvailable ? "Product System" : "On Request"}
-            </span>
-            <h1 className="text-4xl md:text-6xl font-serif font-light text-[#121212] leading-tight mb-4">
-              {meta.name}
-            </h1>
-            <p className="text-sm text-[#6B6B6B] font-light leading-relaxed max-w-xl">
-              {system?.tagline ?? meta.description}
-            </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
+            <div className="lg:col-span-5">
+              <p className="text-sm text-[#6B6B6B]">{system.tagline}</p>
+              <h1 className="mt-2 text-4xl md:text-6xl font-serif font-light text-[#121212] leading-[1.05]">{system.name}</h1>
+              <p className="mt-6 text-base md:text-[17px] text-[#6B6B6B] leading-relaxed">{system.description}</p>
+              {system.bestFor && <p className="mt-4 text-[15px] text-[#121212] leading-relaxed">For {system.bestFor.charAt(0).toLowerCase() + system.bestFor.slice(1)}</p>}
+              <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                <Link
+                  to={`${DW_BASE}/consultation?system=${system.id}`}
+                  className="inline-flex items-center justify-center gap-2 px-7 py-4 text-[11px] uppercase tracking-[0.18em] bg-[#121212] text-white hover:bg-[#C5A059] hover:text-[#121212] transition-colors"
+                >
+                  Discuss this system <ArrowRight size={13} />
+                </Link>
+                <a
+                  href="#specification"
+                  className="inline-flex items-center justify-center px-7 py-4 text-[11px] uppercase tracking-[0.18em] border border-[#121212]/80 text-[#121212] hover:bg-[#121212] hover:text-white transition-colors"
+                >
+                  Specification text
+                </a>
+              </div>
+            </div>
+            <figure className="lg:col-span-7">
+              <div className={`relative aspect-[4/3] overflow-hidden ${photo || illustration ? "bg-[#EBE8E2]" : "bg-[#E6E0D4]"}`}>
+                {photo || illustration ? (
+                  <img
+                    {...responsiveImg(photo ?? illustration!.src, "(min-width: 1024px) 58vw, 100vw", 1200)}
+                    alt={photo ? system.name : illustration!.alt}
+                    fetchPriority="high"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <SystemElevation system={system} className="w-full h-full" />
+                )}
+              </div>
+              <figcaption className="mt-2 text-xs text-[#6B6B6B]">
+                {photo
+                  ? `${system.name}.`
+                  : illustration
+                    ? "Illustration from the Madio Doors & Windows catalogue."
+                    : elevationCaption(system)}
+              </figcaption>
+            </figure>
           </div>
+          {keyRows.length > 1 && (
+            <dl className="mt-12 flex flex-wrap border-y border-black/15">
+              {keyRows.map((r) => (
+                <div key={r.label} className="flex-1 basis-[45%] md:basis-[150px] py-5 pr-5">
+                  <dt className="text-xs text-[#6B6B6B]">{r.label.replace("Max Shutter", "Largest shutter").replace("Height", "height").replace("Width", "width")}</dt>
+                  <dd className="mt-1.5 font-serif text-2xl font-light text-[#121212]">{r.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 py-16">
-        {!meta.isPopulated || !system ? (
-          <ComingSoonState
-            categoryId={meta.id}
-            confirmedNote={meta.confirmedNote}
-            panelConfigs={meta.panelConfigs}
-            photos={clientPhotos}
-          />
-        ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-
-            {/* Left: image + description + core features */}
-            <div className="lg:col-span-6 space-y-6">
-              <figure>
-                <div className="relative h-[420px] flex flex-col items-center justify-center overflow-hidden bg-[#EBE8E2]">
-                  {photo || illustration ? (
-                    <img
-                      {...responsiveImg(photo ?? illustration!.src, "(min-width: 1024px) 50vw, 100vw", 1200)}
-                      alt={photo ? system.name : illustration!.alt}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <Elevation
-                      type={elevationFor(system.id, system.family)}
-                      title={`${system.name} elevation`}
-                      heightLabel={system.specs.maxHeight && `up to ${system.specs.maxHeight}`}
-                      noteLabel={system.specs.interlock && `${system.specs.interlock} interlock`}
-                      className="w-full h-full p-10 text-[#121212]/80"
-                    />
-                  )}
-                  {system.badge && (
-                    <span className="absolute top-4 left-4 text-[9px] uppercase tracking-[0.25em] font-sans px-2.5 py-1 bg-[#121212] text-[#C5A059]">
-                      {system.badge}
-                    </span>
-                  )}
-                </div>
-                <figcaption className="mt-2 text-[10px] text-[#6B6B6B] font-light">
-                  {photo
-                    ? `${system.name}.`
-                    : illustration
-                      ? "From the Madio Doors & Windows catalogue."
-                      : "Front elevation, drawn to show how the system opens. Not to scale."}
-                </figcaption>
-              </figure>
-
-              {(photo || illustration) && (
-                <figure className="bg-white border border-[#EBE8E2] p-6 grid grid-cols-5 gap-6 items-center">
-                  <Elevation
-                    type={elevationFor(system.id, system.family)}
-                    title={`${system.name} elevation`}
-                    heightLabel={system.specs.maxHeight && `up to ${system.specs.maxHeight}`}
-                    noteLabel={system.specs.interlock && `${system.specs.interlock} interlock`}
-                    className="col-span-3 w-full h-auto text-[#121212]/80"
-                  />
-                  <figcaption className="col-span-2 text-[11px] text-[#6B6B6B] font-light leading-relaxed">
-                    <span className="block text-[9px] uppercase tracking-[0.25em] font-sans text-[#C5A059] mb-2">Elevation</span>
-                    How the {system.name} opens, drawn from the front. Not to scale; sizes and panel arrangement are set for each opening at site measurement.
-                  </figcaption>
-                </figure>
-              )}
-
-              <div>
-                <h2 className="text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#121212] mb-4">
-                  Overview
-                </h2>
-                <p className="text-sm text-[#6B6B6B] font-light leading-relaxed">{system.description}</p>
+      {/* ── Size, weight and frame, to scale ── */}
+      {drawable && (
+        <section className="bg-white border-y border-black/10 py-16 lg:py-24 px-6 md:px-12" aria-labelledby="to-scale">
+          <div className="max-w-7xl mx-auto">
+            <h2 id="to-scale" className="text-3xl md:text-5xl font-serif font-light text-[#121212]">Size, to scale</h2>
+            <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+              <div className={hasRollers ? "lg:col-span-4" : "lg:col-span-6"}>
+                <ShutterDrawing system={system} />
               </div>
-
-              {system.highlights.length > 0 && (
-                <div className="border-t border-[#EBE8E2] pt-6">
-                  <h2 className="text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#121212] mb-4">
-                    Highlights
-                  </h2>
-                  <ul className="flex flex-wrap gap-2">
-                    {system.highlights.map((h) => (
-                      <li key={h} className="text-[10px] uppercase tracking-[0.15em] font-sans border border-[#EBE8E2] bg-white px-3 py-1.5 text-[#121212]">
-                        {h}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {dwApplicationGroups.some((g) => g.systemIds.includes(system.id)) && (
-                <div className="border-t border-[#EBE8E2] pt-6">
-                  <h2 className="text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#121212] mb-4">
-                    Where it fits
-                  </h2>
-                  <ul className="space-y-4">
-                    {dwApplicationGroups
-                      .filter((g) => g.systemIds.includes(system.id))
-                      .map((g) => (
-                        <li key={g.id}>
-                          <p className="text-sm font-serif text-[#121212] mb-1">{g.title}</p>
-                          <p className="text-xs text-[#6B6B6B] font-light leading-relaxed">{g.body}</p>
-                        </li>
-                      ))}
-                  </ul>
+              <div className={hasRollers ? "lg:col-span-3" : "lg:col-span-5 lg:col-start-8"}>
+                <FrameEnvelope system={system} />
+              </div>
+              {hasRollers && (
+                <div className="lg:col-span-5">
+                  <WeightCheck key={system.id} system={system} />
                 </div>
               )}
             </div>
-
-            {/* Right: specs + warranty + CTA */}
-            <div className="lg:col-span-6 space-y-10">
-
-              <div>
-                <h2 className="text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#121212] mb-6 flex items-center space-x-2">
-                  <div className="w-4 h-[2px]" style={{ backgroundColor: DW_ACCENT }} />
-                  <span>Technical Specification</span>
-                </h2>
-                <dl className="text-xs border-t border-[#EBE8E2]">
-                  {system.specRows.map((row) => (
-                    <div key={row.label} className="grid grid-cols-5 py-3.5 border-b border-[#EBE8E2]">
-                      <dt className="col-span-2 text-[#6B6B6B] font-light">{row.label}</dt>
-                      <dd className="col-span-3 text-[#121212] font-medium pl-4 leading-relaxed">
-                        {row.value}
-                        {imperialOf(row.value) && (
-                          <span className="block text-[10px] text-[#6B6B6B] font-light mt-0.5">{imperialOf(row.value)}</span>
-                        )}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-3 text-[10px] text-[#6B6B6B] font-light">
-                  From the Madio Doors &amp; Windows catalogue. Metric values are the specification; inch and pound figures are conversions for reference.
-                </p>
-              </div>
-
-              {/* Warranty callout — hasValue-gated, per-product (see doorsWindows.ts correction note) */}
-              {hasValue(system.specs.warranty) && (
-                <div className="flex items-start space-x-3 bg-[#F4F1EA] border border-[#EBE8E2] p-5">
-                  <CheckCircle size={16} style={{ color: DW_ACCENT }} className="shrink-0 mt-0.5" />
-                  <p className="text-xs text-[#6B6B6B] font-light leading-relaxed">
-                    {isPartition
-                      ? `${system.specs.warranty} Warranty. Powder-coated finish.`
-                      : `${system.specs.warranty} warranty, documented at handover.`}
-                  </p>
-                </div>
-              )}
-
-              {/* CTA */}
-              <div className="border-t border-[#EBE8E2] pt-8 space-y-4">
-                <Link
-                  to={`${DW_BASE}/consultation?system=${system.id}`}
-                  className="flex items-center justify-center space-x-2 w-full py-4 text-xs uppercase tracking-[0.25em] font-sans font-medium text-white bg-[#C5A059] hover:bg-[#121212] transition-all duration-300"
-                >
-                  <span>Discuss This System</span>
-                  <ArrowRight size={13} />
-                </Link>
-                <Link
-                  to={`${DW_BASE}/systems`}
-                  className="flex items-center justify-center space-x-2 w-full py-4 text-xs uppercase tracking-[0.25em] font-sans font-medium border border-[#EBE8E2] text-[#6B6B6B] hover:border-[#121212] hover:text-[#121212] transition-all duration-300"
-                >
-                  <ArrowLeft size={13} />
-                  <span>All Systems</span>
-                </Link>
-              </div>
+          </div>
+        </section>
+      )}
+      {isPartition && (
+        <section className="bg-white border-y border-black/10 py-16 lg:py-24 px-6 md:px-12" aria-labelledby="plan">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-6">
+              <PartitionPlan system={system} />
+            </div>
+            <div className="lg:col-span-5 lg:col-start-8">
+              <h2 id="plan" className="text-3xl md:text-5xl font-serif font-light text-[#121212]">In plan</h2>
+              <p className="mt-5 text-base text-[#6B6B6B] leading-relaxed">
+                {/double/i.test(system.tagline)
+                  ? "Two panes sit near the faces of the frame, which leaves a clear space between them."
+                  : "One pane sits in the frame, so the partition stays light and the profile does the visual work."}{" "}
+                Compare it with the other seven partition systems below before you fix the wall thickness on plan.
+              </p>
+              <ul className="mt-8 border-t border-black/15">
+                {systemsInFamily("glass-partitions").map((p) => (
+                  <li key={p.id} className="border-b border-black/10">
+                    {p.id === system.id ? (
+                      <span className="flex justify-between py-3 text-sm text-[#C5A059]">
+                        <span>{p.name.replace("Madio ", "")}</span>
+                        <span>{p.tagline}</span>
+                      </span>
+                    ) : (
+                      <Link to={`${DW_BASE}/${p.id}`} className="flex justify-between py-3 text-sm text-[#121212] hover:text-[#C5A059] transition-colors">
+                        <span>{p.name.replace("Madio ", "")}</span>
+                        <span className="text-[#6B6B6B]">{p.tagline}</span>
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-        )}
-      </div>
+        </section>
+      )}
 
-      {/* ── Options and documentation (populated systems) ── */}
-      {meta.isPopulated && system && (() => {
-        const { specs } = system;
-        const sizeLine =
-          specs.maxHeight && specs.maxWidth
-            ? `${system.id === "bifold" ? "Panels" : "Shutters"} up to ${specs.maxHeight.replace(/\s*mm$/, "")} × ${specs.maxWidth}`
-            : specs.maxHeight
-              ? `Shutters up to ${specs.maxHeight} high`
-              : specs.maxWidth && `Shutters up to ${specs.maxWidth} wide`;
-        const configLine =
-          system.family === "casement"
-            ? "Openable casement"
-            : system.id === "bifold"
-              ? "Folding panels 500 – 900 mm wide, stacked to one side"
-              : specs.trackWidth?.threeTrack
-                ? "2-track and 3-track sliding"
-                : specs.trackWidth?.twoTrack
-                  ? "2-track sliding"
-                  : undefined;
-        const blocks = (isPartition
-          ? [
-              { title: "Glass", lines: [specs.glassThickness && `${specs.glassThickness} glass`, system.tagline] },
-              { title: "Profile", lines: system.specRows.filter((r) => /profile|board|configuration/i.test(r.label)).map((r) => `${r.label}: ${r.value}`) },
-              { title: "Finish", lines: ["Powder coated"] },
-              {
-                title: "Options",
-                lines: [...system.specRows.filter((r) => /special/i.test(r.label)).map((r) => `${r.value} option`), "Single and double glass versions in the range"],
-              },
-            ]
-          : [
-              {
-                title: "Glass",
-                lines: [specs.glassThickness && `${specs.glassThickness} glass`, "Glass type chosen for each opening within this range"],
-              },
-              {
-                title: "Hardware",
-                lines: [specs.lockingSystem && `Locking: ${specs.lockingSystem}`, specs.loadCapacity && `Rollers: ${specs.loadCapacity}`],
-              },
-              {
-                title: "Performance",
-                lines: [specs.windLoad && `Wind load: ${specs.windLoad}`, sizeLine, specs.netOption && `Mosquito net: ${specs.netOption}`],
-              },
-              { title: "Configurations", lines: [configLine] },
-            ]
-        ).filter((b) => b.lines.some(Boolean));
-        const lgCols = blocks.length >= 4 ? "lg:grid-cols-4" : blocks.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2";
-        return (
-        <section className="border-t border-[#EBE8E2] bg-white py-16 px-6 md:px-12">
-          <div className={`max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 ${lgCols} gap-px bg-[#EBE8E2] border border-[#EBE8E2]`}>
-            {blocks.map((block) => (
-              <div key={block.title} className="bg-white p-6">
-                <h2 className="text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#121212] mb-4">{block.title}</h2>
-                <ul className="space-y-2">
-                  {block.lines.filter(Boolean).map((l) => (
-                    <li key={l as string} className="text-xs text-[#6B6B6B] font-light leading-relaxed">{l}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+      {/* ── Specification ── */}
+      <section id="specification" className="scroll-mt-20 py-16 lg:py-24 px-6 md:px-12">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <h2 className="text-3xl md:text-5xl font-serif font-light text-[#121212]">Technical data</h2>
+            <dl className="mt-8 border-t border-black/15 text-[15px]">
+              {[...system.specRows.filter((r) => !/warranty/i.test(r.label)), { label: "Warranty", value: `${system.specs.warranty}, recorded at handover` }].map((r) => (
+                <div key={r.label} className="flex justify-between gap-6 py-3.5 border-b border-black/10">
+                  <dt className="text-[#6B6B6B]">{r.label}</dt>
+                  <dd className="text-[#121212] text-right">
+                    {r.value}
+                    {imperialOf(r.value) && <span className="block text-xs text-[#6B6B6B]">{imperialOf(r.value)}</span>}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            {groups.length > 0 && (
+              <p className="mt-6 text-sm text-[#6B6B6B] leading-relaxed">
+                Part of our {groups.map((g) => g.title.toLowerCase()).join(" and ")} range.
+              </p>
+            )}
           </div>
-
-          <div className="max-w-3xl mx-auto mt-14">
-            <h2 className="text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#121212] mb-4">Technical documentation</h2>
-            <ul className="border-t border-[#EBE8E2]">
+          <div className="lg:col-span-7">
+            <h2 className="text-2xl md:text-3xl font-serif font-light text-[#121212]">For your specification</h2>
+            <p className="mt-3 mb-6 text-base text-[#6B6B6B] leading-relaxed">
+              Copy the clause into your door and window schedule and fill in the brackets.
+            </p>
+            <CopyBlock text={dwSpecClause(system)} label={`${system.name} clause`} />
+            <h3 className="mt-10 text-xl font-serif font-light text-[#121212]">Drawings and documents</h3>
+            <ul className="mt-4 border-t border-black/15">
+              <li className="border-b border-black/10 py-3 flex items-center justify-between gap-4 text-sm">
+                <span className="text-[#121212]">Technical data for all systems, PDF</span>
+                <a href="/resources/madio-doors-windows-technical-data.pdf" download className="text-[#C5A059] hover:text-[#121212]">Download</a>
+              </li>
               {[dwResources[0], ...resourcesForSystem(system.id)].map((r) => (
-                <li key={r.id} className="border-b border-[#EBE8E2] py-3 flex items-center justify-between gap-4 text-xs">
+                <li key={r.id} className="border-b border-black/10 py-3 flex items-center justify-between gap-4 text-sm">
                   <span className="text-[#121212]">{r.title}</span>
                   {r.file ? (
-                    <a href={r.file} download className="text-[10px] uppercase tracking-[0.2em] text-[#C5A059]">Download</a>
+                    <a href={r.file} download className="text-[#C5A059] hover:text-[#121212]">Download</a>
                   ) : (
-                    <Link
-                      to={`${DW_BASE}/consultation?system=${system.id}&resource=${encodeURIComponent(r.title)}`}
-                      className="text-[10px] uppercase tracking-[0.2em] text-[#C5A059] whitespace-nowrap"
-                    >
-                      Request
+                    <Link to={`${DW_BASE}/consultation?system=${system.id}&resource=${encodeURIComponent(r.title)}`} className="text-[#C5A059] hover:text-[#121212] whitespace-nowrap">
+                      Ask for it
                     </Link>
                   )}
                 </li>
               ))}
             </ul>
           </div>
-        </section>
-        );
-      })()}
+        </div>
+      </section>
 
-      {/* ── Related systems strip ── */}
-      <section className="border-t border-[#EBE8E2] bg-[#F4F1EA]/40 py-16 px-6 md:px-12">
+      {/* ── Related systems ── */}
+      <section className="border-t border-black/10 bg-white py-16 lg:py-20 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
-          <h3 className="text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#121212] mb-8">
-            Related Systems
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {[
-              ...dwCategories.filter(
-                (c) => c.id !== category && dwApplicationGroups.some((g) => g.systemIds.includes(category) && g.systemIds.includes(c.id)),
-              ),
-              ...dwCategories.filter((c) => c.id !== category),
-            ]
-              .filter((c, i, arr) => arr.findIndex((x) => x.id === c.id) === i && hasPublicPage(c.id))
-              .slice(0, 3)
-              .map((c) => (
-                <Link
-                  key={c.id}
-                  to={`/doors-windows/${c.id}`}
-                  className="bg-white border border-[#EBE8E2] p-6 group hover:border-[#C5A059]/40 transition-all duration-300"
-                >
-                  <div className="w-6 h-[2px] mb-4 transition-all duration-300 group-hover:w-10" style={{ backgroundColor: DW_ACCENT }} />
-                  <span className="text-[9px] uppercase tracking-[0.2em] font-sans font-medium block mb-1" style={{ color: DW_ACCENT }}>
-                    {c.isPopulated || getCategoryPhotos(c.id).length > 0 ? "Product System" : "On Request"}
-                  </span>
-                  <p className="text-sm font-serif font-light text-[#121212] group-hover:text-[#C5A059] transition-colors">
-                    {c.name}
-                  </p>
-                </Link>
-              ))}
+          <div className="flex items-end justify-between gap-6 border-b border-black/15 pb-6">
+            <h2 className="text-3xl md:text-4xl font-serif font-light text-[#121212]">Compare with</h2>
+            <Link to={`${DW_BASE}/systems`} className="text-sm text-[#121212] hover:text-[#C5A059] inline-flex items-center gap-2">
+              All systems <ArrowRight size={14} />
+            </Link>
           </div>
-          <p className="mt-8 text-xs text-[#6B6B6B] font-light">
+          {related.map((r) => (
+            <SystemRow key={r.id} system={r} thumb={<SystemThumb system={r} />} />
+          ))}
+          <p className="mt-8 text-sm text-[#6B6B6B]">
             Finishing the walls around the opening?{" "}
-            <Link to="/map/products" className="text-[#C5A059] hover:underline">
-              See Madio Architectural Plasters finishes
+            <Link to="/map/products" className="text-[#121212] underline decoration-[#C5A059] underline-offset-4 hover:text-[#C5A059]">
+              See the Madio Architectural Plasters finishes
             </Link>
             .
           </p>
         </div>
       </section>
 
-      {meta.isPopulated && system && (
-        <FaqSection
-          items={systemFaqs(system)}
-          eyebrow="Specifier questions"
-          title={
-            <>
-              The {system.name}, <span className="italic text-[#C5A059]">answered</span>.
-            </>
-          }
-        />
-      )}
+      <FaqSection items={systemFaqs(system)} eyebrow="Specifier questions" title={<>About the {system.name.replace("Madio ", "")}</>} />
 
       <ExperienceCenterBand product={`the ${meta.name}`} brand="Madio Doors and Windows" />
 

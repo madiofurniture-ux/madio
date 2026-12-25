@@ -5,12 +5,13 @@ import { usePageMeta } from "../hooks/usePageMeta";
 import { breadcrumbJsonLd, absoluteUrl } from "../lib/seo";
 import { EXPERIENCE_CENTER } from "../data/business";
 import { collectionsData, editorial, finishesInFamily, materialFamilies } from "../components/map/mapData";
+import { showroomPhotos } from "../components/map/SiteWork";
 import { MapEnquiryBand, MapPageIntro, bodyCls, container, eyebrowCls, h2Cls } from "../components/map/MapUI";
 
 const PRINCIPLES = [
   {
     title: "Honest materials",
-    body: "Our finishes are built from mineral ingredients such as lime, quartz sand, natural carbonates and stone granules. We tell you plainly where each one works, inside or out, wet or dry, so it is chosen for the right place from the start.",
+    body: "Lime, cement, quartz and natural stone granules sit behind most of our range, with mica and metallic pigments for the pearl finishes. We tell you plainly where each one works, inside or out, wet or dry, so it is chosen for the right place from the start.",
   },
   {
     title: "Made to your idea",
@@ -54,16 +55,16 @@ export const About: React.FC = () => {
         <div className={`${container} grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center`}>
           <div className="lg:col-span-7 grid grid-cols-12 gap-4 reveal-on-scroll">
             <div className="col-span-8 aspect-[3/4] overflow-hidden bg-[#EBE6DC]">
-              <img src={editorial.aboutHero} alt="Exterior Stucco facade finish by Madio Architectural Plasters" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+              <img src={showroomPhotos.raking} alt="Hand-trowelled plaster wall with metal wall art at the MADIO showroom" loading="lazy" decoding="async" className="w-full h-full object-cover" />
             </div>
             <div className="col-span-4 self-end aspect-[3/4] overflow-hidden bg-[#EBE6DC]">
-              <img src={editorial.aboutDetail} alt="Oyster interior texture close-up" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+              <img src={showroomPhotos.mirrors} alt="Warm lime-toned plaster wall with three wooden mirrors at the MADIO showroom" loading="lazy" decoding="async" className="w-full h-full object-cover" />
             </div>
           </div>
           <div className="lg:col-span-5 reveal-on-scroll">
             <span className={eyebrowCls}>Our way of working</span>
             <h2 className={`${h2Cls} text-brand-black mt-5`}>
-              Made in Hyderabad, <span className="italic text-brand-gold">specified across India</span>
+              Based in Hyderabad, <span className="italic text-brand-gold">specified across India</span>
             </h2>
             <p className={`${bodyCls} mt-6`}>
               We still do things the hands-on way. A designer sends us a reference, we make a sample board, we adjust the
@@ -107,12 +108,12 @@ export const About: React.FC = () => {
             <div className="lg:col-span-6">
               <span className={eyebrowCls}>The range today</span>
               <h2 className={`${h2Cls} text-brand-black mt-5`}>
-                {collectionsData.length} finishes, <span className="italic text-brand-gold">six families</span>
+                {collectionsData.length} finishes, <span className="italic text-brand-gold">{materialFamilies.length} families</span>
               </h2>
             </div>
             <p className={`${bodyCls} lg:col-span-6 lg:self-end`}>
               From breathable limewash to joint-free microcement over existing tiles, the range covers interior walls,
-              floors, wet areas and facades. Every finish is on display at the Experience Center.
+              floors, wet areas and facades. Each one has a data sheet with its build-up and consumption.
             </p>
           </div>
           <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-black/10">

@@ -24,9 +24,10 @@ const columns: { title: string; links: { label: string; to: string }[] }[] = [
     title: "Madio Architectural Plasters (MAP)",
     links: [
       { label: "Overview", to: "/map" },
-      { label: "Collections", to: "/map/products" },
-      { label: "Texture Gallery", to: "/map/gallery" },
-      { label: "Color Library", to: "/map/colors" },
+      { label: "All Finishes", to: "/map/products" },
+      { label: "Technical Data", to: "/map/technical-data" },
+      { label: "Shade Library", to: "/map/colors" },
+      { label: "Gallery", to: "/map/gallery" },
       { label: "Stencils", to: "/map/stencils" },
     ],
   },

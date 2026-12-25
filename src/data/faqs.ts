@@ -3,6 +3,9 @@
 // already published elsewhere on the site (address, hours, phone numbers,
 // product ranges, warranty) — nothing new is claimed here.
 
+import { withArticle } from "../lib/withArticle";
+import { buildUpText, type FinishSystem } from "./mapSystems";
+
 export interface Faq {
   q: string;
   a: string;
@@ -41,7 +44,11 @@ export const mapFaqs: Faq[] = [
   },
   {
     q: "Which plaster and microcement finishes does MAP offer?",
-    a: "MAP collections include Cimento microcement, Marbre Venetian plaster, Aar Coat, Exterior Stucco, 2D Metallics, Oyster, Texture Bubbles, Matt Decor, Pearl Burst, Limewash, Marmarino, Urban Plast, Silcol and EarthCrete: 14 finishes in all, plus decorative wall stencils.",
+    a: "MAP has 23 finishes in six families. Microcement: Cimento, EarthCrete. Lime: Aar Coat, Marbre, Marmarino, Modera Lime, Limewash, Moon Dust, Urban Plast. Mineral: Silcol, Tattva, Terra Naturale. Facade: Exterior Stucco, Gravon, Sculp Paste. Metallic and pearl: Oyster, Pearl Polo, Pearl Dazzle Dunes, 2D Metallics, Pearl Burst, Pearl Glitter. Decorative: Texture Bubbles, Matt Decor. Wall stencils are also available.",
+  },
+  {
+    q: "What does an architect get from MAP for a specification?",
+    a: "Each finish page shows the coats in order, planning consumption per square metre, pack sizes and the shade card, with a specification clause to copy. The MAP technical data page lists every system in one table. An A4 sample board in the chosen shade follows, and stays on site as the reference.",
   },
   {
     q: "Does MAP supply outside Hyderabad?",
@@ -80,26 +87,41 @@ export interface CollectionFaqSource {
   tagline: string;
   shadesCount: string;
   shadePrefix: string;
-  specs: { thickness: string; substrate: string; coverage: string; voc: string; recommendedTools: string };
+  specs: { thickness: string; substrate: string; coverage: string; voc: string; packageSizes: string; recommendedTools: string };
 }
 
 const filled = (v: string) => v.trim() !== "" && v.trim().toLowerCase() !== "todo";
 
-export function collectionFaqs(c: CollectionFaqSource): Faq[] {
+export function collectionFaqs(c: CollectionFaqSource, system?: FinishSystem): Faq[] {
   const s = c.specs;
   const out: Faq[] = [];
   out.push({
     q: `What is ${c.name}?`,
-    a: `${c.name} is a ${c.tagline.toLowerCase()} from Madio Architectural Plasters (MAP), the decorative plaster brand of MADIO, Hyderabad.`,
+    a: `${c.name} is ${withArticle(c.tagline.toLowerCase())} from Madio Architectural Plasters (MAP), the decorative plaster brand of MADIO, Hyderabad.`,
   });
   if (filled(s.substrate)) {
     out.push({ q: `Which surfaces can ${c.name} be applied on?`, a: `${c.name} can be applied on: ${s.substrate}.` });
   }
   if (filled(s.thickness)) {
-    out.push({ q: `How thick is a ${c.name} finish?`, a: `${c.name} is applied at ${s.thickness}.` });
+    out.push({ q: `How thick is ${withArticle(c.name)} finish?`, a: `${c.name} is applied at ${s.thickness}.` });
   }
   if (filled(s.coverage)) {
     out.push({ q: `How much ${c.name} is needed per square metre?`, a: `Average coverage for ${c.name} is ${s.coverage}.` });
+  }
+  if (system) {
+    out.push({
+      q: `What are the layers of ${withArticle(c.name)} system?`,
+      a:
+        system.buildUps
+          .map((b) => `${system.buildUps.length > 1 ? `${b.label}: ` : ""}${buildUpText(b)}.`)
+          .join(" ") + " Quantities are planning figures before wastage.",
+    });
+  }
+  if (system?.care?.length) {
+    out.push({ q: `How is ${c.name} cleaned and looked after?`, a: system.care.join(" ") });
+  }
+  if (filled(s.packageSizes)) {
+    out.push({ q: `What pack sizes does ${c.name} come in?`, a: `${c.name} is supplied in ${s.packageSizes}.` });
   }
   if (filled(s.voc)) {
     out.push({ q: `What is the VOC rating of ${c.name}?`, a: `${c.name} has a VOC rating of: ${s.voc}.` });
@@ -109,7 +131,7 @@ export function collectionFaqs(c: CollectionFaqSource): Faq[] {
   if (filled(c.shadesCount) && /\bshades?\b/i.test(c.shadesCount)) {
     out.push({
       q: `How many shades does ${c.name} come in?`,
-      a: `${c.name} comes in ${c.shadesCount}${filled(c.shadePrefix) ? ` (${c.shadePrefix})` : ""}. The full set is in the MAP color library.`,
+      a: `${c.name} comes in ${c.shadesCount}${filled(c.shadePrefix) ? ` (${c.shadePrefix})` : ""}. The codes are in the MAP colour library, and the physical card is at the Experience Center.`,
     });
   }
   out.push({
@@ -190,7 +212,7 @@ export const sustainabilityFaqs: Faq[] = [
   },
   {
     q: "Which Madio Architectural Plasters finishes are low-VOC?",
-    a: "Aar Coat is zero-VOC. Cimento is ultra-low VOC and water-based, and Oyster is ultra-low VOC. EarthCrete, Exterior Stucco and 2D Metallics are low-VOC. Each finish page lists its VOC rating where it is published.",
+    a: "Aar Coat is zero-VOC. Cimento is ultra-low VOC and water-based. EarthCrete, Exterior Stucco and 2D Metallics are low-VOC. Each finish page lists its VOC rating where it is published.",
   },
   {
     q: "Can a floor or wall be renovated without breaking the old tiles?",

@@ -3,99 +3,96 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { breadcrumbJsonLd } from "../lib/seo";
-import {
-  collectionPath,
-  collectionsData,
-  finishPhoto,
-  finishesInFamily,
-  hasValue,
-  materialFamilies,
-} from "../components/map/mapData";
-import { MapEnquiryBand, MapPageIntro, PhotoComingSoon, container } from "../components/map/MapUI";
+import { whatsappLink } from "../data/business";
+import { mapShades, shadesShown, totalShadesShown } from "../data/mapShades";
+import { collectionPath, collectionsData, hasValue } from "../components/map/mapData";
+import { MapEnquiryBand, MapPageIntro, container } from "../components/map/MapUI";
+import { ShadeCard } from "../components/map/MapTech";
 
-// Count the published shade ranges ("27 shades") for the intro figure.
-const shadeTotal = collectionsData.reduce((sum, c) => {
-  const m = c.shadesCount.match(/^(\d+)\s+shades?$/i);
-  return m ? sum + Number(m[1]) : sum;
-}, 0);
-const rangedFinishes = collectionsData.filter((c) => hasValue(c.shadePrefix)).length;
+const carded = collectionsData.filter((c) => mapShades[c.id]);
+const byCode = collectionsData.filter((c) => !mapShades[c.id] && hasValue(c.shadePrefix));
+const toOrder = collectionsData.filter((c) => !mapShades[c.id] && !hasValue(c.shadePrefix));
 
 export const ColorCollections: React.FC = () => {
   usePageMeta(
-    "MAP Colour Library: Shade Ranges & Codes for Every Finish | Madio Architectural Plasters",
-    `Shade ranges and shade codes for every Madio Architectural Plasters (MAP) finish, from Cimento and EarthCrete microcement to Marmarino, Limewash and Silcol. ${shadeTotal}+ published shades; physical shade cards in Kondapur, Hyderabad.`,
-    { jsonLd: [breadcrumbJsonLd([{ name: "Madio Architectural Plasters", path: "/map" }, { name: "Colour Library", path: "/map/colors" }])] }
+    "MAP Shade Library: Shade Codes for Microcement, Lime & Metallic Finishes | Madio Architectural Plasters",
+    `${totalShadesShown} coded shades on screen across ${carded.length} Madio Architectural Plasters finishes: ${carded.map((c) => `${c.name} (${c.shadePrefix})`).join(", ")}. Physical shade cards in Kondapur, Hyderabad.`,
+    { jsonLd: [breadcrumbJsonLd([{ name: "Madio Architectural Plasters", path: "/map" }, { name: "Shade library", path: "/map/colors" }])] }
   );
 
   return (
     <div className="bg-warm-white">
       <MapPageIntro
-        eyebrow="Colour library"
-        title={<>Every shade range, <span className="italic text-brand-gold">in one place</span></>}
-        lead="Each MAP finish comes in its own range of shades, identified by code. Use this library to note the range and codes you want, then choose the exact shade from the physical card, because a screen cannot show the true colour and depth of a plaster."
+        eyebrow="Shade library"
+        title={<>{totalShadesShown} shades, <span className="italic text-brand-gold">by code</span></>}
+        lead="Read from our printed shade cards, so you can shortlist by code from your desk. Screens cannot show the depth of a plaster: choose the final shade from the physical card or a sample board."
         aside={
-          <dl className="grid grid-cols-2 gap-px bg-black/10 border border-black/10">
-            <div className="bg-white p-5">
-              <dt className="text-[10px] uppercase tracking-[0.2em] text-brand-grey">Published shades</dt>
-              <dd className="font-serif font-light text-4xl text-brand-black mt-1">{shadeTotal}+</dd>
-            </div>
-            <div className="bg-white p-5">
-              <dt className="text-[10px] uppercase tracking-[0.2em] text-brand-grey">Coded ranges</dt>
-              <dd className="font-serif font-light text-4xl text-brand-black mt-1">{rangedFinishes}</dd>
-            </div>
-          </dl>
+          <nav aria-label="Jump to a finish" className="flex flex-wrap gap-2 lg:justify-end">
+            {carded.map((c) => (
+              <a key={c.id} href={`#${c.id}`} className="px-3 py-2 text-xs border border-black/15 text-brand-grey hover:border-charcoal hover:text-brand-black transition-colors">
+                {c.name}
+              </a>
+            ))}
+          </nav>
         }
       />
 
-      <div className={`${container} py-20 lg:py-28 space-y-20`}>
-        {materialFamilies.map((f) => (
-          <section key={f.id} aria-labelledby={`c-${f.id}`}>
-            <h2 id={`c-${f.id}`} className="font-serif font-light text-3xl md:text-4xl text-brand-black border-b border-black/10 pb-5 mb-8 reveal-on-scroll">
-              {f.label}
-            </h2>
-            <div className="divide-y divide-black/10 border-y border-black/10 bg-white">
-              {finishesInFamily(f.id).map((c) => {
-                const photo = finishPhoto(c, 3);
-                return (
-                  <article key={c.id} className="grid grid-cols-12 gap-4 sm:gap-6 p-4 sm:p-6 items-center">
-                    <div className="col-span-4 sm:col-span-2 aspect-square overflow-hidden bg-[#EBE6DC]">
-                      {photo ? (
-                        <img src={photo} alt={`${c.name} surface`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
-                      ) : (
-                        <PhotoComingSoon name={c.name} className="w-full h-full [&>span:first-child]:text-base" />
-                      )}
-                    </div>
-                    <div className="col-span-8 sm:col-span-4">
-                      <h3 className="font-serif font-light text-2xl text-brand-black">
-                        <Link to={collectionPath(c.id)} className="hover:text-brand-gold transition-colors">{c.name}</Link>
-                      </h3>
-                      <p className="text-[10px] uppercase tracking-[0.2em] text-brand-gold mt-1">{c.tagline}</p>
-                    </div>
-                    <div className="col-span-6 sm:col-span-2">
-                      <span className="block text-[10px] uppercase tracking-[0.2em] text-brand-grey">Range</span>
-                      <span className="block text-base text-brand-black mt-1">{hasValue(c.shadesCount) ? c.shadesCount : "On request"}</span>
-                    </div>
-                    <div className="col-span-6 sm:col-span-2">
-                      <span className="block text-[10px] uppercase tracking-[0.2em] text-brand-grey">Codes</span>
-                      <span className="block font-mono text-xs text-brand-black mt-1.5">{hasValue(c.shadePrefix) ? c.shadePrefix : "On the card"}</span>
-                    </div>
-                    <div className="col-span-12 sm:col-span-2 flex sm:justify-end gap-4">
-                      <Link
-                        to={`/contact?source=map&collection=${c.id}`}
-                        className="text-[11px] uppercase tracking-[0.2em] text-brand-black border-b border-brand-gold pb-0.5 hover:text-brand-gold transition-colors"
-                      >
-                        Shade card
-                      </Link>
-                      <Link to={collectionPath(c.id)} aria-label={`${c.name} details`} className="text-brand-black hover:text-brand-gold transition-colors">
-                        <ArrowRight size={16} />
-                      </Link>
-                    </div>
-                  </article>
-                );
-              })}
+      <div className={`${container} py-16 lg:py-20 space-y-20`}>
+        {carded.map((c) => {
+          const total = parseInt(c.shadesCount);
+          const shown = shadesShown(c.id);
+          return (
+            <section key={c.id} id={c.id} className="scroll-mt-28" aria-labelledby={`s-${c.id}`}>
+              <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
+                <div>
+                  <h2 id={`s-${c.id}`} className="font-serif font-light text-3xl md:text-4xl text-brand-black">{c.name}</h2>
+                  <p className="text-sm text-brand-grey mt-1">
+                    {c.tagline}. {shown < total ? `${shown} of ${total} shades shown` : `${shown} shades`}, {c.shadePrefix}.
+                  </p>
+                </div>
+                <Link to={collectionPath(c.id)} className="shrink-0 inline-flex items-center gap-2 text-sm text-brand-black hover:text-brand-gold transition-colors">
+                  Data sheet <ArrowRight size={14} />
+                </Link>
+              </div>
+              <ShadeCard groups={mapShades[c.id]} dense />
+            </section>
+          );
+        })}
+
+        <section aria-labelledby="other-ranges">
+          <h2 id="other-ranges" className="font-serif font-light text-3xl md:text-4xl text-brand-black">Other ranges</h2>
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-10">
+            <dl className="border-t border-black/15">
+              {byCode.map((c) => (
+                <div key={c.id} className="flex justify-between gap-6 py-4 border-b border-black/10 text-[15px]">
+                  <dt>
+                    <Link to={collectionPath(c.id)} className="text-brand-black hover:text-brand-gold">{c.name}</Link>
+                  </dt>
+                  <dd className="text-brand-grey text-right">{c.shadesCount}, {c.shadePrefix}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="border-t border-black/15 pt-4 text-[15px] text-brand-grey leading-relaxed">
+              <p>
+                {toOrder.map((c, i) => (
+                  <React.Fragment key={c.id}>
+                    {i > 0 && (i === toOrder.length - 1 ? " and " : ", ")}
+                    <Link to={collectionPath(c.id)} className="text-brand-black hover:text-brand-gold">{c.name}</Link>
+                  </React.Fragment>
+                ))}{" "}
+                are matched to your reference on a sample board.
+              </p>
+              <a
+                href={whatsappLink("Hello Madio Architectural Plasters, please send me your shade cards.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-block text-sm text-brand-black border-b border-brand-gold pb-1 hover:text-brand-gold transition-colors"
+              >
+                Ask for the physical cards
+              </a>
             </div>
-          </section>
-        ))}
+          </div>
+        </section>
       </div>
 
       <MapEnquiryBand

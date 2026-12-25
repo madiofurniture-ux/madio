@@ -18,57 +18,60 @@ export interface MaterialFamilyInfo {
 
 export const materialFamilies: MaterialFamilyInfo[] = [
   {
-    id: "lime",
-    label: "Lime Plasters",
-    blurb:
-      "Breathable lime finishes worked by hand, from soft, cloudy limewash to polished, stone-like Marmarino and Venetian plaster.",
-  },
-  {
     id: "microcement",
     label: "Microcement",
-    blurb:
-      "Joint-free, continuous surfaces for walls, floors and wet areas, thin enough to go over existing tiles on a renovation.",
+    blurb: "Joint-free concrete surfaces for walls, floors and wet areas, thin enough to go over existing tiles.",
+  },
+  {
+    id: "lime",
+    label: "Lime Plasters",
+    blurb: "Breathable lime worked by hand, from cloudy limewash to polished Venetian plaster and lime concrete.",
   },
   {
     id: "mineral",
     label: "Mineral & Stone",
-    blurb:
-      "Natural stone granules in a grainy, cut-stone texture that works on interior and exterior walls.",
-  },
-  {
-    id: "metallic",
-    label: "Metallics & Pearl",
-    blurb:
-      "Pearl and mica finishes that catch daylight and warm lighting, for foyers, feature walls and accents.",
-  },
-  {
-    id: "decorative",
-    label: "Decorative Textures",
-    blurb:
-      "Interior textures from fine sand to soft bubbled and colour-washed matt surfaces.",
+    blurb: "Natural granules and fine aggregates in cut-stone, micro-granite and sprayed earth textures.",
   },
   {
     id: "facade",
     label: "Facade Finishes",
-    blurb:
-      "Exterior textured plaster made to take heavy monsoons, direct sun and city dust.",
+    blurb: "Exterior stucco, trowelled plaster and stamped stone effects, closed with a protective coat.",
+  },
+  {
+    id: "metallic",
+    label: "Metallics & Pearl",
+    blurb: "Pearl, mica and metallic coats over a tinted base, for foyers, feature walls and niches.",
+  },
+  {
+    id: "decorative",
+    label: "Decorative Textures",
+    blurb: "Soft relief and colour-washed matt surfaces for calm interior walls.",
   },
 ];
 
 // Which family each MAP collection (by its id in collections.ts) belongs to.
 export const familyByCollection: Record<string, MaterialFamily> = {
-  "aar-coat": "lime",
-  marbre: "lime",
-  limewash: "lime",
-  marmarino: "lime",
-  "urban-plast": "lime",
   cimento: "microcement",
   earthcrete: "microcement",
+  "aar-coat": "lime",
+  marbre: "lime",
+  marmarino: "lime",
+  "modera-lime": "lime",
+  limewash: "lime",
+  "moon-dust": "lime",
+  "urban-plast": "lime",
   silcol: "mineral",
+  tattva: "mineral",
+  "terra-naturale": "mineral",
+  "exterior-stucco": "facade",
+  gravon: "facade",
+  "sculp-paste": "facade",
+  oyster: "metallic",
+  "pearl-polo": "metallic",
+  "pearl-dazzle-dunes": "metallic",
   "metallics-2d": "metallic",
   "pearl-burst": "metallic",
-  oyster: "decorative",
+  "pearl-glitter": "metallic",
   "texture-bubbles": "decorative",
   "matt-decor": "decorative",
-  "exterior-stucco": "facade",
 };

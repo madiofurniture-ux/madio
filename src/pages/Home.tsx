@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { usePageMeta } from "../hooks/usePageMeta";
@@ -7,50 +7,38 @@ import { mapFaqs } from "../data/faqs";
 import { FaqSection } from "../components/FaqSection";
 import { ScrollCue } from "../components/ScrollCue";
 import { ProjectSteps } from "../components/PeopleAndProcess";
+import { BuildUpDrawing } from "../components/map/MapTech";
+import { SiteWork, showroomPhotos } from "../components/map/SiteWork";
+import { mapSystems, perSqm } from "../data/mapSystems";
 import mapLogo from "../assets/brand/map-logo-white.webp";
 import {
   collectionPath,
   collectionsData,
   editorial,
   finishesInFamily,
-  hasValue,
   materialFamilies,
-  placements,
-  type Placement,
 } from "../components/map/mapData";
 import {
-  FinishCard,
   MapEnquiryBand,
-  PhotoComingSoon,
   bodyCls,
+  btnPrimary,
   btnPrimaryDark,
   btnSecondaryDark,
   container,
-  eyebrowCls,
+
   h2Cls,
 } from "../components/map/MapUI";
 
-const FILTERS: ("All" | Placement)[] = ["All", "Interior walls", "Exterior & facade", "Floors", "Wet areas", "Accent walls"];
-
-// The shared MAP FAQ lists the original nine finishes; this page names all of them.
-const finishNames = collectionsData.map((c) => `${c.name} (${c.tagline.toLowerCase()})`).join(", ");
-const landingFaqs = mapFaqs.map((f) =>
-  f.q.startsWith("Which plaster")
-    ? { ...f, a: `MAP has ${collectionsData.length} finishes: ${finishNames}. Decorative wall stencils are also available.` }
-    : f
-);
-
-// Rows for the specification table: only finishes with published data.
-const specRows = collectionsData.filter(
-  (c) => hasValue(c.specs.thickness) || hasValue(c.specs.coverage) || hasValue(c.specs.voc)
-);
+const floor = mapSystems.earthcrete.buildUps[1];
+const earthcrete = collectionsData.find((c) => c.id === "earthcrete")!;
+const buildCount = Object.values(mapSystems).reduce((n, x) => n + x.buildUps.length, 0);
 
 export const Home: React.FC = () => {
   usePageMeta(
     "Madio Architectural Plasters (MAP) | Microcement, Lime & Venetian Plaster, Hyderabad",
-    `Madio Architectural Plasters (MAP), Hyderabad: ${collectionsData.length} finishes across lime plasters, microcement, mineral stone, metallics, decorative textures and facade finishes, supplied and applied in-house. See every finish in Kondapur.`,
+    `Madio Architectural Plasters (MAP), Hyderabad: ${collectionsData.length} finishes across microcement, lime plaster, stone, facade, metallic and decorative finishes, each with its coat-by-coat build-up and consumption. Supplied and applied by our own team.`,
     {
-      image: editorial.landingHero,
+      image: showroomPhotos.portal,
       jsonLd: [
         breadcrumbJsonLd([{ name: "Madio Architectural Plasters", path: "/map" }]),
         {
@@ -65,15 +53,9 @@ export const Home: React.FC = () => {
             url: absoluteUrl(collectionPath(c.id)),
           })),
         },
-        faqJsonLd(landingFaqs),
+        faqJsonLd(mapFaqs),
       ],
     }
-  );
-
-  const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
-  const shown = useMemo(
-    () => (filter === "All" ? collectionsData : collectionsData.filter((c) => placements[c.id]?.includes(filter))),
-    [filter]
   );
 
   return (
@@ -81,43 +63,30 @@ export const Home: React.FC = () => {
       {/* HERO */}
       <section className="relative min-h-[92vh] flex items-end overflow-hidden bg-charcoal">
         <img
-          src={editorial.landingHero}
-          alt="Cimento microcement surface by Madio Architectural Plasters"
+          src={showroomPhotos.portal}
+          alt="Sculpted portals finished in hand-trowelled plaster at the MADIO showroom, Kondapur"
           fetchPriority="high"
           decoding="async"
-          className="absolute inset-0 w-full h-full object-cover opacity-80"
+          className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-charcoal/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/45 to-charcoal/25" />
         <div className={`${container} relative z-10 w-full pt-40 pb-24 lg:pb-28 text-white`}>
           <img src={mapLogo} alt="Madio Architectural Plasters (MAP)" width={1400} height={416} className="w-44 md:w-56 h-auto mb-10" />
           <h1 className="font-serif font-light text-5xl md:text-6xl lg:text-7xl leading-[1.05] max-w-4xl">
             Walls and floors with <span className="italic text-brand-gold">depth</span>, made by hand.
           </h1>
           <p className="text-base md:text-lg leading-relaxed text-white/75 mt-7 max-w-2xl">
-            Microcement, Venetian and lime plasters, mineral and facade finishes, formulated and applied in-house by
-            Madio Architectural Plasters (MAP) in Hyderabad, for homes, hotels, offices and stores.
+            {collectionsData.length} microcement, lime, stone, metallic and facade finishes for homes, hotels, offices and
+            stores. Each one is a complete system, documented coat by coat, and laid by our own applicators.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row gap-4">
-            <a href="#finishes" className={btnPrimaryDark}>
-              Explore the {collectionsData.length} finishes <ArrowRight size={14} />
-            </a>
-            <Link to="/contact?source=map" className={btnSecondaryDark}>
-              Request a quote
+            <Link to="/map/products" className={btnPrimaryDark}>
+              See the {collectionsData.length} finishes <ArrowRight size={14} />
+            </Link>
+            <Link to="/map/technical-data" className={btnSecondaryDark}>
+              Technical data
             </Link>
           </div>
-          <dl className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-px bg-white/10 border border-white/10 max-w-4xl">
-            {[
-              [String(collectionsData.length), "Finishes in the range"],
-              [String(materialFamilies.length), "Material families"],
-              ["In-house", "Supplied and applied"],
-              ["Kondapur", "Every finish on display"],
-            ].map(([v, l]) => (
-              <div key={l} className="flex flex-col gap-1 bg-charcoal/60 backdrop-blur-sm px-5 py-5">
-                <dt className="text-[10px] uppercase tracking-[0.2em] text-white/60 order-2">{l}</dt>
-                <dd className="font-serif font-light text-3xl text-white">{v}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
         <ScrollCue />
       </section>
@@ -127,14 +96,13 @@ export const Home: React.FC = () => {
         <div className={container}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14 reveal-on-scroll">
             <div className="lg:col-span-6">
-              <span className={eyebrowCls}>Start with the material</span>
-              <h2 id="families" className={`${h2Cls} text-brand-black mt-5`}>
-                Six families, <span className="italic text-brand-gold">one standard</span>
+                            <h2 id="families" className={`${h2Cls} text-brand-black`}>
+                Six material <span className="italic text-brand-gold">families</span>
               </h2>
             </div>
             <p className={`${bodyCls} lg:col-span-6 lg:self-end`}>
-              Every MAP finish belongs to a family by what it is made of. Pick the character you want, lime, cement,
-              stone grain, pearl or texture, and the finishes in that family follow.
+              What a surface is made of decides how it feels, where it can go and how it ages. Start there, then choose
+              the finish.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -144,31 +112,22 @@ export const Home: React.FC = () => {
               return (
                 <Link
                   key={f.id}
-                  to={`/map/gallery?material=${f.id}`}
+                  to={`/map/products#${f.id}`}
                   className="group relative block aspect-[4/5] overflow-hidden bg-charcoal reveal-on-scroll"
                   style={{ transitionDelay: `${(i % 3) * 0.08}s` }}
                 >
-                  {img ? (
-                    <img
-                      src={img}
-                      alt={`${f.label}: ${finishes.map((c) => c.name).join(", ")}`}
-                      loading="lazy"
-                      decoding="async"
-                      className="absolute inset-0 w-full h-full object-cover opacity-85 transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <PhotoComingSoon name={finishes.map((c) => c.name).join(" · ")} dark className="absolute inset-0 pb-40" />
-                  )}
+                  <img
+                    src={img}
+                    alt={`${f.label} by Madio Architectural Plasters: ${finishes.map((c) => c.name).join(", ")}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover opacity-85 transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/20 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-7 text-white">
-                    <span className="text-[10px] uppercase tracking-[0.25em] text-brand-gold">
-                      {finishes.length} {finishes.length === 1 ? "finish" : "finishes"}
-                    </span>
-                    <h3 className="font-serif font-light text-3xl mt-2">{f.label}</h3>
+                    <h3 className="font-serif font-light text-3xl">{f.label}</h3>
                     <p className="text-sm text-white/70 leading-relaxed mt-3">{f.blurb}</p>
-                    <p className="text-[11px] uppercase tracking-[0.15em] text-white/60 mt-4">
-                      {finishes.map((c) => c.name).join(" · ")}
-                    </p>
+                    <p className="text-sm text-white/90 mt-4 leading-relaxed">{finishes.map((c) => c.name).join(", ")}</p>
                   </div>
                 </Link>
               );
@@ -177,50 +136,42 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* EVERY FINISH */}
-      <section id="finishes" className="py-20 lg:py-28 bg-white border-y border-black/10 scroll-mt-20" aria-labelledby="every-finish">
-        <div className={container}>
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-10 reveal-on-scroll">
-            <div className="max-w-2xl">
-              <span className={eyebrowCls}>The full range</span>
-              <h2 id="every-finish" className={`${h2Cls} text-brand-black mt-5`}>
-                Every finish, <span className="italic text-brand-gold">where it belongs</span>
-              </h2>
-              <p className={`${bodyCls} mt-5`}>
-                Filter by where the surface is going. A placement is shown only where the published data for that
-                finish states it; ask us about anything else.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter finishes by placement">
-              {FILTERS.map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  onClick={() => setFilter(f)}
-                  aria-pressed={filter === f}
-                  className={`px-4 py-2.5 text-[10px] uppercase tracking-[0.2em] border transition-colors ${
-                    filter === f
-                      ? "bg-charcoal text-white border-charcoal"
-                      : "border-black/15 text-brand-grey hover:border-charcoal hover:text-brand-black"
-                  }`}
-                >
-                  {f}
-                </button>
+      {/* ENGINEERED BUILD-UP */}
+      <section className="py-20 lg:py-28 bg-white border-y border-black/10" aria-labelledby="engineered">
+        <div className={`${container} grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center`}>
+          <div className="lg:col-span-6 bg-warm-white border border-black/10 p-6 sm:p-10">
+            <BuildUpDrawing build={floor} texture={earthcrete.image} name="EarthCrete microcement floor" />
+          </div>
+          <div className="lg:col-span-6">
+            <h2 id="engineered" className={`${h2Cls} text-brand-black`}>
+              A finish is a system, <span className="italic text-brand-gold">not a tin</span>
+            </h2>
+            <p className={`${bodyCls} mt-6`}>
+              What you see is the last few millimetres. What makes it last is the order beneath: primer, base,
+              reinforcement, finish and seal. This is the EarthCrete floor.
+            </p>
+            <ol className="mt-8 border-t border-black/15">
+              {floor.coats.map((k, i) => (
+                <li key={k.name} className="grid grid-cols-[2rem_1fr_auto] gap-3 py-3 border-b border-black/10 text-[15px]">
+                  <span className="font-serif text-lg text-brand-gold leading-snug">{i + 1}</span>
+                  <span className="text-brand-black leading-snug">{k.name}</span>
+                  <span className="text-brand-grey text-right whitespace-nowrap">{perSqm(k) || k.coats}</span>
+                </li>
               ))}
+            </ol>
+            <div className="mt-8 flex flex-col sm:flex-row gap-4 sm:items-center">
+              <Link to="/map/technical-data" className={btnPrimary}>
+                All {buildCount} build-ups <ArrowRight size={14} />
+              </Link>
+              <Link to="/map/products/earthcrete" className="text-sm text-brand-black border-b border-brand-gold pb-1 self-start sm:self-auto hover:text-brand-gold transition-colors">
+                EarthCrete data sheet
+              </Link>
             </div>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {shown.map((c) => (
-              <FinishCard key={c.id} c={c} slot={2} showSummary={false} />
-            ))}
-          </div>
-          <div className="mt-12 text-center">
-            <Link to="/map/products" className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-brand-black hover:text-brand-gold transition-colors border-b border-charcoal/40 pb-1">
-              Compare finishes in the collection index <ArrowRight size={13} />
-            </Link>
           </div>
         </div>
       </section>
+
+      <SiteWork />
 
       {/* ONE TEAM STORY */}
       <section className="py-20 lg:py-28">
@@ -228,8 +179,8 @@ export const Home: React.FC = () => {
           <div className="lg:col-span-6 reveal-on-scroll">
             <div className="aspect-[4/5] overflow-hidden bg-[#EBE6DC]">
               <img
-                src={editorial.landingStory}
-                alt="Exterior Stucco facade finish by Madio Architectural Plasters"
+                src={showroomPhotos.raking}
+                alt="Hand-trowelled plaster wall at the MADIO showroom under a single spotlight"
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover"
@@ -237,19 +188,17 @@ export const Home: React.FC = () => {
             </div>
           </div>
           <div className="lg:col-span-6 reveal-on-scroll">
-            <span className={eyebrowCls}>Supply and apply</span>
-            <h2 className={`${h2Cls} text-brand-black mt-5`}>
+            <h2 className={`${h2Cls} text-brand-black`}>
               One team, from the <span className="italic text-brand-gold">sample board</span> to the last coat
             </h2>
             <p className={`${bodyCls} mt-6`}>
-              Paint covers a wall; a plaster finish becomes part of it. Because MAP supplies the finish and applies it
-              with its own applicators, the people who match your shade are the same people who prepare the surface and
-              trowel it on.
+              MAP supplies the finish and lays it with its own applicators, so the people who match your shade also
+              prepare the surface and trowel it on. The wall here is in our own showroom.
             </p>
             <ul className="mt-8 space-y-5 border-t border-black/10 pt-8">
               {[
                 ["Mock-up boards", "Custom boards in your shade and texture, couriered to architecture offices on request, so you judge the finish in your own light."],
-                ["Specification-ready", "Thickness, substrate, coverage, VOC and pack sizes on each finish page, wherever the figures are published."],
+                ["Ready to specify", "Build-up, consumption, pack sizes and a clause to copy on the finish pages."],
                 ["Applied in-house", "Our applicators lay the finish coat by coat and walk you through the result at handover."],
               ].map(([t, b]) => (
                 <li key={t} className="grid grid-cols-12 gap-4">
@@ -261,51 +210,6 @@ export const Home: React.FC = () => {
             <Link to="/map/about" className="mt-10 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-brand-black hover:text-brand-gold transition-colors">
               About MAP <ArrowRight size={13} />
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* SPEC TABLE */}
-      <section className="py-20 lg:py-28 bg-white border-t border-black/10" aria-labelledby="spec-glance">
-        <div className={container}>
-          <div className="max-w-2xl mb-12 reveal-on-scroll">
-            <span className={eyebrowCls}>For specification</span>
-            <h2 id="spec-glance" className={`${h2Cls} text-brand-black mt-5`}>
-              Finish data <span className="italic text-brand-gold">at a glance</span>
-            </h2>
-            <p className={`${bodyCls} mt-5`}>
-              Published figures from the MAP range. A dash means the figure is not published yet; we share it on
-              request.
-            </p>
-          </div>
-          <div className="overflow-x-auto border border-black/10">
-            <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="bg-warm-white">
-                <tr className="text-[10px] uppercase tracking-[0.2em] text-brand-grey">
-                  <th scope="col" className="px-5 py-4 font-medium">Finish</th>
-                  <th scope="col" className="px-5 py-4 font-medium">Thickness</th>
-                  <th scope="col" className="px-5 py-4 font-medium">Coverage</th>
-                  <th scope="col" className="px-5 py-4 font-medium">VOC</th>
-                  <th scope="col" className="px-5 py-4 font-medium">Range</th>
-                </tr>
-              </thead>
-              <tbody>
-                {specRows.map((c) => (
-                  <tr key={c.id} className="border-t border-black/10 align-top">
-                    <th scope="row" className="px-5 py-4 font-normal">
-                      <Link to={collectionPath(c.id)} className="font-serif text-lg text-brand-black hover:text-brand-gold transition-colors">
-                        {c.name}
-                      </Link>
-                      <span className="block text-[10px] uppercase tracking-[0.15em] text-brand-grey mt-0.5">{c.tagline}</span>
-                    </th>
-                    <td className="px-5 py-4 text-brand-grey">{hasValue(c.specs.thickness) ? c.specs.thickness : "—"}</td>
-                    <td className="px-5 py-4 text-brand-grey">{hasValue(c.specs.coverage) ? c.specs.coverage : "—"}</td>
-                    <td className="px-5 py-4 text-brand-grey">{hasValue(c.specs.voc) ? c.specs.voc : "—"}</td>
-                    <td className="px-5 py-4 text-brand-grey">{hasValue(c.shadesCount) ? c.shadesCount : "—"}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
           </div>
         </div>
       </section>
@@ -322,7 +226,7 @@ export const Home: React.FC = () => {
         ]}
       />
 
-      <FaqSection items={landingFaqs} title={<>Plasters &amp; microcement, <span className="italic text-[#C5A059]">answered.</span></>} />
+      <FaqSection items={mapFaqs} title={<>Plasters &amp; microcement, <span className="italic text-[#C5A059]">answered.</span></>} />
 
       <MapEnquiryBand
         eyebrow="Start a conversation"

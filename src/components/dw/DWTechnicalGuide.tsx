@@ -6,7 +6,6 @@ import {
   readingSpecs,
   standards,
   standardsNote,
-  strengths,
   windNotes,
   type GuideItem,
 } from "../../data/dwTechnicalGuide";
@@ -16,7 +15,7 @@ const TermList: React.FC<{ items: GuideItem[]; cols?: string }> = ({ items, cols
     {items.map((i) => (
       <div key={i.term} className="border-t border-[#EBE8E2] pt-4">
         <dt className="text-sm font-serif text-[#121212] mb-1">{i.term}</dt>
-        <dd className="text-xs text-[#6B6B6B] font-light leading-relaxed">{i.text}</dd>
+        <dd className="text-sm text-[#6B6B6B] leading-relaxed">{i.text}</dd>
       </div>
     ))}
   </dl>
@@ -47,7 +46,7 @@ export const DWTechnicalGuide: React.FC = () => (
         </div>
         <div className="lg:col-span-7 space-y-5">
           {windNotes.paragraphs.map((p) => (
-            <p key={p.slice(0, 24)} className="text-sm text-white/75 font-light leading-relaxed">
+            <p key={p.slice(0, 24)} className="text-[15px] text-white/80 leading-relaxed">
               {p}
             </p>
           ))}
@@ -73,20 +72,6 @@ export const DWTechnicalGuide: React.FC = () => (
       </div>
     </section>
 
-    <section className="py-20 px-6 md:px-12">
-      <div className="max-w-7xl mx-auto">
-        <SectionHeading eyebrow="In numbers" title="Where the Madio range is strong." />
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#EBE8E2] border border-[#EBE8E2]">
-          {strengths.map((s) => (
-            <div key={s.term} className="bg-[#F4F1EA] p-6">
-              <p className="text-2xl md:text-3xl font-serif font-light text-[#C5A059] mb-2">{s.term}</p>
-              <p className="text-xs text-[#6B6B6B] font-light leading-relaxed">{s.text}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
     <section className="border-t border-[#EBE8E2] bg-white py-20 px-6 md:px-12">
       <div className="max-w-4xl mx-auto">
         <SectionHeading eyebrow="Ask an expert" title="Questions we are often asked." />
@@ -97,7 +82,7 @@ export const DWTechnicalGuide: React.FC = () => (
                 {f.q}
                 <span className="text-[#C5A059] text-xl leading-none transition-transform group-open:rotate-45">+</span>
               </summary>
-              <p className="mt-3 text-sm text-[#6B6B6B] font-light leading-relaxed">{f.a}</p>
+              <p className="mt-3 text-[15px] text-[#6B6B6B] leading-relaxed">{f.a}</p>
             </details>
           ))}
         </div>

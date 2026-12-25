@@ -301,19 +301,8 @@ export const dwProjects: DWProject[] = [
     ),
     installationNotes: "Installed. Photographed before interior finishing.",
   },
-  {
-    slug: "residence-fixed-window",
-    name: "Residence, fixed window system",
-    type: "Premium residences",
-    systemIds: [],
-    configurations: ["Fixed window system"],
-    // Second photo: another view of the same site (src/assets/doors-windows/casement-50mm.png).
-    photos: projectPhoto(
-      ["project-fixed-window", "Madio fixed window system during installation in a residence, site protection still in place"],
-      ["project-fixed-window-2", "Close view of the same Madio installation, glazed frames in place while site work continues"],
-    ),
-    installationNotes: "Photographed during installation.",
-  },
+  // The fixed-window site (project-fixed-window*.webp) was photographed with site
+  // protection still up; add it back once the finished opening is photographed.
 ];
 
 // --------------- Consultation form options ---------------

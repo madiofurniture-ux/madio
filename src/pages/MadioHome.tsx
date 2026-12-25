@@ -18,11 +18,12 @@ import dwLogo from "../assets/brand/madio-doors-windows-logo-gold.webp";
 
 // Photos: one per slot, none of them the division landings' own hero photos.
 import heroFurniture from "../assets/core/home-furniture-daybed.webp";
-import heroMap from "../assets/core/home-map-wall.webp";
+import heroMap from "../assets/map-sites/showroom-portal.webp";
 import heroDw from "../assets/dw2026/project-luxury-residence-sliding-2.webp";
 import rowFurniture from "../assets/core/home-furniture-terrace.webp";
 import rowMap from "../assets/core/home-map-bath.webp";
 import rowDw from "../assets/doors-windows/glass-partitions.jpeg";
+import showroomImg from "../assets/map-sites/showroom-sofa.webp";
 import architectsImg from "../assets/core/home-architects-corridor.webp";
 
 const TITLE = "Madio Gruppo | Furniture, Architectural Plasters & Doors and Windows in Hyderabad";
@@ -33,7 +34,7 @@ const brand = (key: string) => BRANDS.find((b) => b.key === key)!;
 
 const HERO_PANELS = [
   { key: "furniture", to: "/furniture", logo: furnitureLogo, logoH: "h-6", img: heroFurniture, alt: "A Madio Furniture daybed with cushions in a softly lit living room", label: "Furniture" },
-  { key: "map", to: "/map", logo: mapLogo, logoH: "h-8", img: heroMap, alt: "A charcoal Madio Architectural Plasters wall finish in a hallway", label: "Architectural Plasters" },
+  { key: "map", to: "/map", logo: mapLogo, logoH: "h-8", img: heroMap, alt: "Sculpted plaster portals behind a coral sofa at the Madio Experience Center", label: "Architectural Plasters" },
   { key: "doors-windows", to: "/doors-windows", logo: dwLogo, logoH: "h-8", img: heroDw, alt: "Floor-to-ceiling aluminium sliding doors opening a living room to the outside", label: "Doors & Windows" },
 ];
 
@@ -61,12 +62,12 @@ const DIVISION_ROWS = [
     img: rowMap,
     alt: "A green Venetian plaster wall above a timber bathtub",
     links: [
-      { label: "Collections", to: "/map/products" },
+      { label: "All 23 finishes", to: "/map/products" },
       { label: "Cimento microcement", to: "/map/products/cimento" },
       { label: "Marbre Venetian plaster", to: "/map/products/marbre" },
       { label: "Exterior Stucco", to: "/map/products/exterior-stucco" },
-      { label: "Texture Gallery", to: "/map/gallery" },
-      { label: "Stencils", to: "/map/stencils" },
+      { label: "Technical data", to: "/map/technical-data" },
+      { label: "Gallery", to: "/map/gallery" },
     ],
     cta: { label: "Explore MAP", to: "/map" },
   },
@@ -101,7 +102,7 @@ const REASONS = [
   {
     n: "03",
     title: "Finishes by our own hands",
-    text: "Madio Architectural Plasters are formulated and applied in-house, so the wall you approved on a mock-up board is the wall you get.",
+    text: "Madio Architectural Plasters are supplied and laid by our own applicators, so the wall you approved on a mock-up board is the wall you get.",
   },
   {
     n: "04",
@@ -279,6 +280,7 @@ export const MadioHome: React.FC = () => {
 
       {/* ============================ EXPERIENCE CENTER ============================ */}
       <section className="bg-charcoal text-white">
+        <img src={showroomImg} width={2000} height={1256} alt="Wall art above a leather sofa on a trowelled plaster wall at the Madio Experience Center, Kondapur" loading="lazy" decoding="async" className="w-full h-[46vh] lg:h-[64vh] object-cover" />
         <div className={`${CONTAINER} ${SECTION} grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16`}>
           <div className="lg:col-span-6 reveal-on-scroll">
             <Eyebrow>The Experience Center</Eyebrow>

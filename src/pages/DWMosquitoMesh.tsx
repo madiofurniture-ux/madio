@@ -83,7 +83,7 @@ export const DWMosquitoMesh: React.FC = () => {
             {meshMaterials.map((m) => (
               <li key={m.name} className="border border-[#EBE8E2] p-6 bg-[#F4F1EA]/50">
                 <h3 className="text-lg font-serif font-light text-[#121212] mb-2">{m.name}</h3>
-                <p className="text-sm text-[#6B6B6B] font-light leading-relaxed">{m.body}</p>
+                <p className="text-[15px] text-[#6B6B6B] leading-relaxed">{m.body}</p>
               </li>
             ))}
           </ul>
@@ -101,7 +101,7 @@ export const DWMosquitoMesh: React.FC = () => {
             ids={["vista-slim", "ultra-slim", "elite-gulf", "retro-gulf", "eco-gulf"]}
             note={(id) => dwSystems.find((s) => s.id === id)?.specs.netOption}
           />
-          <p className="mt-8 text-sm text-[#6B6B6B] font-light leading-relaxed max-w-2xl">
+          <p className="mt-8 text-[15px] text-[#6B6B6B] leading-relaxed max-w-2xl">
             See every sliding type on our{" "}
             <Link to={`${DW_BASE}/sliding-windows-doors`} className="text-[#121212] underline underline-offset-4 hover:text-[#C5A059]">
               aluminium sliding windows and doors

@@ -50,6 +50,7 @@ export function getRoutes(): string[] {
     "/map",
     "/map/about",
     "/map/products",
+    "/map/technical-data",
     "/map/gallery",
     "/map/colors",
     "/map/stencils",

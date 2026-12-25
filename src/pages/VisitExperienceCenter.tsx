@@ -7,8 +7,12 @@ import { visitFaqs } from "../data/faqs";
 import { FaqSection } from "../components/FaqSection";
 import { LeadForm } from "../components/LeadForm";
 import { EXPERIENCE_CENTER, PHONES, whatsappLink } from "../data/business";
+import portalImg from "../assets/map-sites/showroom-portal.webp";
+import treeImg from "../assets/map-sites/showroom-tree.webp";
+import mirrorsImg from "../assets/map-sites/showroom-mirrors.webp";
+import rakingImg from "../assets/map-sites/showroom-raking-light.webp";
 import { BROCHURE_NOTE, BROCHURE_URL } from "../lib/brochure";
-import { BODY, BODY_DARK, CONTAINER, Eyebrow, H1, H2, PhotoPlaceholder, SECTION, btn } from "../components/core/ui";
+import { BODY, BODY_DARK, CONTAINER, Eyebrow, H1, H2, SECTION, btn } from "../components/core/ui";
 
 const ROLES = ["Homeowner", "Architect", "Interior designer", "Builder / developer", "Other"];
 
@@ -152,11 +156,11 @@ export const VisitExperienceCenter: React.FC = () => {
             ))}
           </ol>
 
-          {/* Photos of the Experience Center itself are not in the repo yet */}
           <div className="mt-3 grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <PhotoPlaceholder label="Showroom photo coming soon" className="aspect-[4/3] col-span-2" />
-            <PhotoPlaceholder label="Finishes wall photo coming soon" className="aspect-[4/3]" />
-            <PhotoPlaceholder label="Systems display photo coming soon" className="aspect-[4/3]" />
+            <img src={portalImg} width={1600} height={891} alt="A coral leather sofa in front of sculpted plaster portals at the Madio Experience Center" loading="lazy" decoding="async" className="col-span-2 row-span-2 w-full h-full object-cover min-h-[280px]" />
+            <img src={treeImg} width={1200} height={1674} alt="A daybed under the skylight tree at the Madio Experience Center" loading="lazy" decoding="async" className="row-span-2 w-full h-full object-cover" />
+            <img src={mirrorsImg} width={1600} height={974} alt="Timber-framed mirrors on a trowelled plaster wall" loading="lazy" decoding="async" className="aspect-[4/3] w-full h-full object-cover" />
+            <img src={rakingImg} width={1200} height={1512} alt="Wall art on a plaster wall lit from above, showing the trowel marks" loading="lazy" decoding="async" className="aspect-[4/3] w-full h-full object-cover" />
           </div>
         </div>
       </section>
