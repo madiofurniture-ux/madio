@@ -31,12 +31,14 @@ import {
 
 const floor = mapSystems.earthcrete.buildUps[1];
 const earthcrete = collectionsData.find((c) => c.id === "earthcrete")!;
+// Finishes with a published build-up; the rest have none on file yet.
+const documentedCount = collectionsData.filter((c) => mapSystems[c.id]).length;
 const buildCount = Object.values(mapSystems).reduce((n, x) => n + x.buildUps.length, 0);
 
 export const Home: React.FC = () => {
   usePageMeta(
     "Madio Architectural Plasters (MAP) | Microcement, Lime & Venetian Plaster, Hyderabad",
-    `Madio Architectural Plasters (MAP), Hyderabad: ${collectionsData.length} finishes across microcement, lime plaster, stone, facade, metallic and decorative finishes, each with its coat-by-coat build-up and consumption. Supplied and applied by our own team.`,
+    `Madio Architectural Plasters (MAP), Hyderabad: ${collectionsData.length} finishes across microcement, lime plaster, stone, facade, metallic and decorative finishes, with coat-by-coat build-ups and consumption for ${documentedCount} of them. Supplied and applied by our own team.`,
     {
       image: showroomPhotos.portal,
       jsonLd: [
@@ -77,7 +79,7 @@ export const Home: React.FC = () => {
           </h1>
           <p className="text-base md:text-lg leading-relaxed text-white/75 mt-7 max-w-2xl">
             {collectionsData.length} microcement, lime, stone, metallic and facade finishes for homes, hotels, offices and
-            stores. Each one is a complete system, documented coat by coat, and laid by our own applicators.
+            stores. {documentedCount} of them are documented coat by coat, and all are laid by our own applicators.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row gap-4">
             <Link to="/map/products" className={btnPrimaryDark}>

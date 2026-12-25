@@ -17,7 +17,7 @@ export const MapFooter: React.FC = () => {
               <img src={mapLogo} alt="Madio Architectural Plasters (MAP)" width={1400} height={416} loading="lazy" className="h-10 w-auto" />
             </Link>
             <p className="text-sm leading-relaxed mt-6 max-w-sm">
-              Microcement, Venetian and lime plasters, mineral and facade finishes, formulated and applied in-house. A
+              Microcement, Venetian and lime plasters, mineral and facade finishes, applied in-house. A
               MADIO brand, Hyderabad.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
