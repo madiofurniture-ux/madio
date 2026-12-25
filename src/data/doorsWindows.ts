@@ -195,11 +195,12 @@ const visuals = import.meta.glob<string>("../assets/dw2026/*.webp", { eager: tru
 // Catalogue images that show a different kind of opening from the system they
 // were filed under (Phantom: ornate glazed screens; Titan 40: arched hinged
 // doors). These systems are drawn as elevations instead until a real photo
-// of the system exists.
+// of the system exists. Division 82's image shows perimeter windows, not a
+// partition.
 // Catalogue images shared by more than one partition system (byte-identical
 // files) are shown once only, on the first system that uses them, so no two
 // system pages carry the same picture.
-const offTopicVisuals = new Set<string>(["division-85-dg", "ultraslim-16x25", "slimwall-25x50", "grandwall-100"]);
+const offTopicVisuals = new Set<string>(["division-82", "division-85-dg", "ultraslim-16x25", "slimwall-25x50", "grandwall-100"]);
 const visual = (id: string, alt: string): DWVisual | undefined => {
   if (offTopicVisuals.has(id)) return undefined;
   const src = visuals[`../assets/dw2026/${id}.webp`];

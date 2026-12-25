@@ -48,7 +48,7 @@ export const mapFaqs: Faq[] = [
   },
   {
     q: "What does an architect get from MAP for a specification?",
-    a: "Each finish page shows the coats in order, planning consumption per square metre, pack sizes and the shade card, with a specification clause to copy. The MAP technical data page lists every system in one table. An A4 sample board in the chosen shade follows, and stays on site as the reference.",
+    a: "For 20 of the 23 finishes, the finish page shows the coats in order, planning consumption per square metre and pack sizes, with a specification clause to copy. The MAP technical data page lists those build-ups in one table. An A4 sample board in the chosen shade follows, and stays on site as the reference.",
   },
   {
     q: "Does MAP supply outside Hyderabad?",
