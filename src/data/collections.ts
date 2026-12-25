@@ -161,14 +161,14 @@ export const collectionsData: Collection[] = [
   {
     id: "marmarino",
     name: "Marmarino",
-    tagline: "Semi-Gloss Lime Plaster",
+    tagline: "Matt Lime Plaster",
     description:
-      "A lime plaster worked by hand with a steel trowel to a soft, stone-like sheen. Thin layers are compressed as they set, so the wall gains depth without heavy texture. Two coats give a smooth face, three a micro-rough one.",
+      "A lime plaster worked by hand with a steel trowel to a soft, stone-like matt face. Thin layers are compressed as they set, so the wall gains depth without heavy texture. Two coats give a smooth face, three a micro-rough one.",
     shadesCount: "32 shades",
     shadePrefix: "AVMN-01 to AVMN-32",
     specs: {
       application:
-        "Two thin trowelled coats, lightly burnished, for a smooth finish; a third coat for a micro-rough one. Seal with one clear PU coat by roller or spray.",
+        "Two thin trowelled coats, lightly burnished, for a smooth finish; a third coat for a micro-rough one. Seal with one clear matt PU coat by roller or spray.",
       thickness: "",
       substrate: "",
       coverage: "0.67 kg / m² for 2 coats (16 sq ft per kg)",
