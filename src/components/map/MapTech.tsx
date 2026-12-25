@@ -2,7 +2,7 @@
 // table, the quantity guide, the digital shade card and the specification
 // clause. All figures come from src/data/mapSystems.ts and collections.ts.
 import React, { useId, useMemo, useState } from "react";
-import { perSqm, perUnit, quantity, type BuildUp, type Coat, type CoatRole } from "../../data/mapSystems";
+import { perSqm, perUnit, quantity, sheenOf, type BuildUp, type Coat, type CoatRole } from "../../data/mapSystems";
 import type { ShadeGroup } from "../../data/mapShades";
 import { hasValue, type Collection } from "./mapData";
 
@@ -146,7 +146,7 @@ export const BuildUpExplorer: React.FC<{ c: Collection; builds: BuildUp[] }> = (
       )}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         <div className="lg:col-span-5 bg-warm-white border border-black/10 p-5 sm:p-7">
-          <BuildUpDrawing build={build} texture={c.image} name={c.name} />
+          <BuildUpDrawing build={build} texture={c.swatch ?? c.image} name={c.name} />
         </div>
         <div className="lg:col-span-7">
           <p className="text-sm text-brand-grey">
@@ -266,11 +266,21 @@ export const ShadeCard: React.FC<{ groups: ShadeGroup[]; dense?: boolean }> = ({
 
 /* ------------------------------------------------- specification clause */
 
+/** Sheen as the build-up fixes it. Finishes with no stated sheen get no line. */
+function sheenLine(builds: BuildUp[]): string {
+  const known = builds.map((b) => ({ label: b.label, sheen: sheenOf(b) })).filter((x) => x.sheen);
+  if (!known.length) return "";
+  const same = known.every((x) => x.sheen === known[0].sheen);
+  return `Final sheen: ${same ? known[0].sheen : known.map((x) => `${x.sheen} (${x.label})`).join("; ")}.`;
+}
+
 export function specClause(c: Collection, builds: BuildUp[]): string {
   const lines = [
     `${c.name.toUpperCase()}: ${c.tagline.toLowerCase()}, by Madio Architectural Plasters (MADIO), Hyderabad.`,
-    `Shade: ${hasValue(c.shadePrefix) ? `[code from the ${c.name} card: ${c.shadePrefix}]` : "[to approved sample]"}. Final sheen: [matt / satin / gloss].`,
+    `Shade: ${hasValue(c.shadePrefix) ? `[code from the ${c.name} card: ${c.shadePrefix}]` : "[to approved sample]"}.`,
   ];
+  const sheen = c.sheen ? `Final sheen: ${c.sheen}.` : sheenLine(builds);
+  if (sheen) lines.push(sheen);
   if (hasValue(c.specs.substrate)) lines.push(`Substrate: ${c.specs.substrate}. Sound, dry, clean and level before work starts.`);
   else lines.push("Substrate: sound, dry, clean and level before work starts; suitability confirmed by MADIO at site survey.");
   if (hasValue(c.specs.thickness)) lines.push(`Finish thickness: ${c.specs.thickness}.`);

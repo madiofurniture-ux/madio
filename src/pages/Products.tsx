@@ -52,6 +52,20 @@ const crumbsBase = [
   { name: "Collections", path: `${MAP_BASE}/products` },
 ];
 
+// What the finish page holds, for its search description. Only finishes with a
+// build-up on file are said to have one.
+function pageHolds(c: Collection): string {
+  if (mapSystems[c.id]) return "Coat-by-coat build-up, consumption per m², pack sizes, shade card and a specification clause.";
+  const parts = [
+    hasValue(c.specs.coverage) && "coverage",
+    hasValue(c.specs.packageSizes) && "pack sizes",
+    hasValue(c.shadePrefix) && "shade codes",
+  ].filter(Boolean);
+  if (!parts.length) return "";
+  const list = `${parts.join(", ")} and a specification clause.`;
+  return list.charAt(0).toUpperCase() + list.slice(1);
+}
+
 // Search and AI answer engines read each finish as its own page: one URL,
 // its own title, the specs as Product properties, and its FAQs.
 function collectionMeta(c: Collection) {
@@ -126,7 +140,7 @@ export const Products: React.FC = () => {
       ? `${active.name} ${active.tagline}, Hyderabad | Madio Architectural Plasters`
       : `MAP Finishes: ${collectionsData.length} Plaster, Microcement & Facade Systems | Hyderabad`,
     active
-      ? `${active.name} by Madio Architectural Plasters (MAP): ${active.tagline.toLowerCase()}${hasValue(active.shadesCount) ? `, ${active.shadesCount}` : ""}. Coat-by-coat build-up, consumption per m², pack sizes, shade card and a specification clause. Samples in Kondapur, Hyderabad.`
+      ? `${active.name} by Madio Architectural Plasters (MAP): ${active.tagline.toLowerCase()}${hasValue(active.shadesCount) ? `, ${active.shadesCount}` : ""}.${pageHolds(active) && ` ${pageHolds(active)}`} Samples in Kondapur, Hyderabad.`
       : `The complete Madio Architectural Plasters (MAP) index, grouped by material: ${collectionsData.map((c) => c.name).join(", ")}. Specs, shades and samples in Hyderabad.`,
     active ? collectionMeta(active) : listMeta
   );
@@ -405,7 +419,7 @@ const FinishDetail: React.FC<{ c: Collection }> = ({ c }) => {
             <div className="lg:col-span-7">
               <h2 className="font-serif font-light text-3xl md:text-4xl text-brand-black">For your specification</h2>
               <p className="mt-4 mb-6 text-base text-brand-grey leading-relaxed">
-                Copy the clause, choose the shade and sheen, and drop it into your finishes schedule.
+                Copy the clause, fill in the brackets, and drop it into your finishes schedule.
               </p>
               <CopyBlock text={specClause(c, builds)} label={`${c.name} clause`} />
             </div>

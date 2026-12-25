@@ -427,6 +427,15 @@ export const SystemRow: React.FC<{ system: DWSystem; thumb?: React.ReactNode }> 
 
 /* ------------------------------------------------- specification clause */
 
+/** Glass line of the clause: the range to choose in, the fixed pane, or an open bracket where no figure is published. */
+function glassMakeUp(s: DWSystem): string {
+  const glass = s.specs.glassThickness;
+  if (!glass) return "[type and thickness, to be agreed with MADIO for the panel size]";
+  if (/\d\s*[–-]\s*\d/.test(glass)) return "[type and thickness within the range above]";
+  const double = s.specRows.some((r) => /glazing/i.test(r.label) && /double/i.test(r.value));
+  return double ? `two panes, ${glass} each` : `one pane, ${glass}`;
+}
+
 export function dwSpecClause(s: DWSystem): string {
   const partition = s.family === "glass-partitions";
   return [
@@ -434,7 +443,7 @@ export function dwSpecClause(s: DWSystem): string {
     `Opening reference: [W01]. Structural opening: [width] × [height] mm. Configuration: [number of panels and direction].`,
     ...s.specRows.filter((r) => !/warranty/i.test(r.label)).map((r) => `${r.label}: ${r.value}.`),
     ...(partition ? [] : ["Finish: powder coated, colour [to approved sample]."]),
-    `Glass make-up: [type and thickness within the range above].`,
+    `Glass make-up: ${glassMakeUp(s)}.`,
     `Shop drawings: submitted for approval after site measurement and before production.`,
     `Installation: by MADIO's trained team, sealed, aligned and signed off after a quality check.`,
     `Warranty: ${s.specs.warranty}, recorded for the system at handover.`,

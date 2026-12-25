@@ -19,6 +19,8 @@ export interface BuildUp {
   label: string;
   /** What this version is for, or how it looks. */
   note?: string;
+  /** Final sheen, only where the topcoat does not settle it (see sheenOf). */
+  sheen?: string;
   coats: Coat[];
 }
 
@@ -133,7 +135,7 @@ export const mapSystems: Record<string, FinishSystem> = {
   },
   marbre: {
     buildUps: [
-      { id: "gloss", label: "Marbre Gloss", note: "Polished by trowel, no separate seal", coats: [finish("Marbre Gloss", "3 coats", 20)] },
+      { id: "gloss", label: "Marbre Gloss", note: "Polished by trowel, no separate seal", sheen: "gloss", coats: [finish("Marbre Gloss", "3 coats", 20)] },
       { id: "matt", label: "Marbre Matt", note: "Moroccan clay look", coats: [finish("Marbre Matt", "3 coats", 25), puMatt] },
     ],
     steps: [
@@ -145,7 +147,9 @@ export const mapSystems: Record<string, FinishSystem> = {
     care: ["Wipe with a soft, damp cloth.", "Avoid excess water, soap and abrasive pads."],
   },
   marmarino: {
-    buildUps: [{ id: "std", label: "Walls", note: "Smooth, semi-gloss", coats: [finish("Marmarino", "2 coats", 16), puMatt] }],
+    // The finish is described as semi-gloss but sealed with a matt coat, so the
+    // sheen goes by the sample until MADIO settles which is right.
+    buildUps: [{ id: "std", label: "Walls", note: "Smooth, semi-gloss", sheen: "[to approved sample]", coats: [finish("Marmarino", "2 coats", 16), puMatt] }],
     looks: [
       { name: "Smooth", how: "Two coats, lightly burnished" },
       { name: "Micro-rough", how: "Three coats, left more open" },
@@ -221,6 +225,14 @@ export const mapSystems: Record<string, FinishSystem> = {
     buildUps: [{ id: "std", label: "Stone effect", note: "5 to 6 mm deep", coats: [finish("Sculp Paste", "1 thick coat", 2), sealGloss] }],
   },
 };
+
+/** Final sheen of a build-up, read from its clear topcoat; "" where none is stated. */
+export function sheenOf(b: BuildUp): string {
+  if (b.sheen) return b.sheen;
+  const top = b.coats.filter((c) => c.role === "Protection").pop();
+  const m = top?.name.match(/matt or gloss|matt|gloss/)?.[0] ?? "";
+  return m.includes(" or ") ? `[${m}]` : m;
+}
 
 /* ------------------------------------------------------------ arithmetic */
 

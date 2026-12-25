@@ -39,7 +39,7 @@ const PREP = [
 
 const SPEC_STEPS = [
   ["Choose the system", "Pick the finish and the version from the table. The version decides the base and the texture."],
-  ["Fix the shade and sheen", "Quote the shade code and the protective coat: matt, satin or gloss."],
+  ["Fix the shade and sheen", "Quote the shade code. The version fixes the sheen, except on EarthCrete floors and Exterior Stucco, where you choose it."],
   ["Approve a board", "We make an A4 board in that shade and texture. It stays on site as the reference."],
   ["Survey and quantities", "We measure, check the substrate and confirm quantities with wastage before work starts."],
 ];

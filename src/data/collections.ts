@@ -38,6 +38,10 @@ import silcolStudy from "../assets/map-textures/silcol.webp";
 import tattvaStudy from "../assets/map-textures/tattva.webp";
 import terraNaturaleStudy from "../assets/map-textures/terra-naturale.webp";
 import urbanPlastStudy from "../assets/map-textures/urban-plast.webp";
+// Plain wall areas cropped from the finish's own photos, for the layer drawing.
+import oysterSwatch from "../assets/map-textures/swatch-oyster.webp";
+import marbreSwatch from "../assets/map-textures/swatch-marbre.webp";
+import mattDecorSwatch from "../assets/map-textures/swatch-matt-decor.webp";
 
 export interface Collection {
   id: string;
@@ -59,6 +63,11 @@ export interface Collection {
   textureImage: string;
   // True while image/textureImage are texture studies, not photos.
   photoPending?: boolean;
+  // Wall surface alone, where the room photo would show furnishings in the
+  // layer drawing.
+  swatch?: string;
+  /** Sheen wording for the clause where there is no build-up to read it from. */
+  sheen?: string;
 }
 
 export const collectionsData: Collection[] = [
@@ -147,6 +156,7 @@ export const collectionsData: Collection[] = [
     },
     image: marbreHero,
     textureImage: marbreTexture,
+    swatch: marbreSwatch,
   },
   {
     id: "marmarino",
@@ -332,6 +342,7 @@ export const collectionsData: Collection[] = [
     },
     image: oysterHero,
     textureImage: oysterTexture,
+    swatch: oysterSwatch,
   },
   {
     id: "pearl-polo",
@@ -478,6 +489,7 @@ export const collectionsData: Collection[] = [
     },
     image: mattDecorHero,
     textureImage: mattDecorTexture,
+    swatch: mattDecorSwatch,
   },
   {
     id: "exterior-stucco",
@@ -499,6 +511,7 @@ export const collectionsData: Collection[] = [
     },
     image: exteriorStuccoHero,
     textureImage: exteriorStuccoTexture,
+    sheen: "[matt / satin / gloss]",
   },
   {
     id: "gravon",
