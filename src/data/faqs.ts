@@ -146,6 +146,10 @@ export function collectionFaqs(c: CollectionFaqSource, system?: FinishSystem): F
 // Doors & Windows architect services and technical resources.
 export const architectFaqs: Faq[] = [
   {
+    q: "What does \"grow and let grow\" mean at MADIO?",
+    a: "It is how MADIO works with architects and interior designers. The designer's vision leads; MADIO supports the project with private client consultations at the Experience Center, MAP mock-up boards couriered to studios, site measurement, itemised quotations and drawings for approval. Architects and designers who introduce clients are recognised under MADIO's trade partner terms, shared on registration.",
+  },
+  {
     q: "Does MADIO work with architects, interior designers and builders?",
     a: "Yes. Architects, interior designers, builders and developers can specify furniture, decorative plaster finishes and aluminium door and window systems from one place: Madio Furniture, Madio Architectural Plasters (MAP) and Madio Doors and Windows.",
   },
@@ -220,7 +224,15 @@ export const sustainabilityFaqs: Faq[] = [
   },
   {
     q: "How long are Madio door and window systems covered?",
-    a: "Each Madio Doors and Windows system has a 10-year warranty, documented per system at handover, with annual maintenance guidance and lifetime technical support.",
+    a: "Each Madio Doors and Windows system has a 10-year warranty, documented per system at handover, with annual maintenance guidance.",
+  },
+  {
+    q: "Which MADIO wall finishes are breathable?",
+    a: "Aar Coat, a zero-VOC lime concrete finish, and Limewash, a lime coating under half a millimetre thick, are both breathable. Each finish page on madio.io lists its substrates, coverage and VOC rating where published.",
+  },
+  {
+    q: "Can MADIO products help a project aiming for a green building rating?",
+    a: "That depends on the project and the rating system, and your green building consultant decides what counts. MADIO shares the VOC ratings, glass options and product data they ask for, finish by finish and system by system.",
   },
 ];
 

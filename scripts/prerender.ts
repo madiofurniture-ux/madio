@@ -260,7 +260,8 @@ function llmsTxt(heads: Map<string, Head>): string {
     ...(heads.has("/doors-windows/mosquito-mesh")
       ? [`- Mosquito mesh is available for Madio aluminium sliding windows, sliding doors and casement windows: ${absoluteUrl("/doors-windows/mosquito-mesh")}`]
       : []),
-    `- Madio Doors and Windows systems are made in aluminium, which is 100% recyclable. MAP lists a VOC rating on each finish page where published (for example Aar Coat is zero-VOC and Cimento is ultra-low VOC and water-based). More at ${absoluteUrl("/sustainability")}.`,
+    `- Madio Doors and Windows systems are made in aluminium, which is recyclable and non-combustible. MAP lists a VOC rating on each finish page where published (for example Aar Coat is zero-VOC and Cimento is ultra-low VOC and water-based). Green building choices, space by space: ${absoluteUrl("/sustainability")}.`,
+    `- "Grow and let grow" is how MADIO works with architects and interior designers: the designer's vision leads, MADIO supports client consultations, samples, measurement and quotations, and introducing designers are recognised under trade partner terms shared on registration: ${absoluteUrl("/architects")}`,
     ``,
     section("Start here", ["/"]),
     section("Madio Furniture", ["/furniture", ...furnitureCats]),

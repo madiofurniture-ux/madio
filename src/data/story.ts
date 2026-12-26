@@ -83,12 +83,13 @@ export interface Pillar {
 export const SUSTAINABILITY_PILLARS: Pillar[] = [
   {
     title: "Made to last",
-    text: "Aluminium door and window systems that resist corrosion and are built to stay in service for decades, with a 10-year warranty documented per system, annual maintenance guidance and lifetime technical support.",
+    text: "Aluminium door and window systems that resist corrosion and are built to stay in service for decades, with a 10-year warranty documented per system and annual maintenance guidance.",
     link: { label: "Why aluminium", to: "/doors-windows/design-materials" },
   },
   {
     title: "Circular by nature",
-    text: "Aluminium is 100% recyclable without loss of quality, and needs comparatively little energy to recycle. A frame that comes down can become a frame again.",
+    text: "Aluminium is recyclable, so a frame that comes down at the end of its life can go back into the material stream instead of landfill. It is also non-combustible, and it resists rust and corrosion.",
+    link: { label: "Aluminium compared", to: "/doors-windows/design-materials" },
   },
   {
     title: "Less energy in use",
@@ -112,6 +113,89 @@ export const SUSTAINABILITY_PILLARS: Pillar[] = [
   {
     title: "Light and air",
     text: "Slim sightlines and large-format glazing bring daylight deeper into a building, and opening types such as tilt and turn let rooms ventilate naturally.",
+    link: { label: "Opening types", to: "/doors-windows/resources" },
+  },
+];
+
+// "Grow and let grow": the owner's own phrase (Dec 26) for how MADIO works with
+// architects and interior designers. Each point restates something already
+// published on the architects pages; the partner terms stay general, with no
+// percentage named.
+export const GROW_TOGETHER = {
+  eyebrow: "Grow and let grow",
+  intro:
+    "Grow and let grow is how we work with architects and interior designers. Your design leads. Our part is to help it reach the site the way you drew it, and to support you in front of your client. When your projects go well, your practice grows, and the work you bring us helps MADIO grow too. Neither of us has to grow at the other's expense.",
+  points: [
+    {
+      title: "Your design leads",
+      text: "Door and window systems are recommended opening by opening and finishes are matched to your intent, with drawings for your approval.",
+    },
+    {
+      title: "Your client, well looked after",
+      text: "Bring your client to the Experience Center for a private consultation. Book ahead and the pieces, finishes and systems for your project are ready when you arrive.",
+    },
+    {
+      title: "Less legwork for your studio",
+      text: "MAP mock-up boards couriered to your studio, site measurement and itemised quotations, so your time goes into design.",
+    },
+    {
+      title: "Growth that is shared",
+      text: "Architects and designers who introduce clients to MADIO are recognised under our trade partner terms, which we share when you register.",
+    },
+  ],
+};
+
+// Green choices by space for the sustainability page. Each line restates a
+// published fact: VOC ratings and substrates in collections.ts, aluminium
+// properties in doorsWindows.ts, glass ranges in faqs.ts / doorsWindows.ts.
+export interface GreenChoice {
+  space: string;
+  choice: string;
+  why: string;
+  link: { label: string; to: string };
+}
+
+export const GREEN_CHOICES: GreenChoice[] = [
+  {
+    space: "Living rooms and bedrooms",
+    choice: "Aar Coat or Limewash on the walls",
+    why: "Aar Coat is zero-VOC and breathable. Limewash is a breathable lime coating under half a millimetre thick.",
+    link: { label: "Aar Coat", to: "/map/products/aar-coat" },
+  },
+  {
+    space: "Floors and wet areas",
+    choice: "Cimento microcement",
+    why: "Ultra-low VOC and water-based, and joint-free across floors, walls and wet areas.",
+    link: { label: "Cimento", to: "/map/products/cimento" },
+  },
+  {
+    space: "Kitchen and bathroom renovations",
+    choice: "EarthCrete over the existing tiles",
+    why: "Low-VOC microcement that goes over tiles once the glaze is sanded off and the joints are filled, so less is torn out and thrown away.",
+    link: { label: "EarthCrete", to: "/map/products/earthcrete" },
+  },
+  {
+    space: "Facades",
+    choice: "Exterior Stucco",
+    why: "A low-VOC facade finish.",
+    link: { label: "Exterior Stucco", to: "/map/products/exterior-stucco" },
+  },
+  {
+    space: "Window and door frames",
+    choice: "Aluminium systems",
+    why: "Recyclable, non-combustible, and resistant to rust and corrosion, so frames last a long time before they need replacing.",
+    link: { label: "Why aluminium", to: "/doors-windows/design-materials" },
+  },
+  {
+    space: "Sun-facing openings",
+    choice: "Glass chosen for the opening",
+    why: "Glass for heat and noise can be specified within each system's glass range, from 4 mm up to 38 mm by system.",
+    link: { label: "Systems and glass", to: "/doors-windows/systems" },
+  },
+  {
+    space: "Rooms that need fresh air",
+    choice: "Opening types such as tilt and turn",
+    why: "Windows that open for ventilation as well as light.",
     link: { label: "Opening types", to: "/doors-windows/resources" },
   },
 ];
