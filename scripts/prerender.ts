@@ -182,8 +182,25 @@ async function main() {
   writeFileSync(path.join(distDir, "llms.txt"), llmsTxt(heads));
   writeFileSync(path.join(distDir, "llms-full.txt"), llmsFullTxt(heads));
 
+  writeCrmConfig();
+
   rmSync(ssrDir, { recursive: true, force: true });
   console.log(`[prerender] wrote ${ok.length}/${routes.length} routes + sitemap.xml`);
+}
+
+// The CRM's private enquiry address for public/api/enquiry.php, from the
+// CRM_ENQUIRY_URL environment variable. Only written where PHP runs (Hostinger):
+// Netlify and Vercel would serve the file as plain text and show the key.
+function writeCrmConfig(): void {
+  const url = process.env.CRM_ENQUIRY_URL?.trim();
+  if (!url || process.env.NETLIFY || process.env.VERCEL) {
+    console.log("[prerender] enquiry forms: no CRM address in this build, so they offer WhatsApp / email");
+    return;
+  }
+  if (!/^https:\/\/[^\s'"\\<>]+$/.test(url)) throw new Error("CRM_ENQUIRY_URL must be a plain https:// address");
+  mkdirSync(path.join(distDir, "api"), { recursive: true });
+  writeFileSync(path.join(distDir, "api", "crm-config.php"), `<?php\nreturn '${url}';\n`);
+  console.log("[prerender] enquiry forms: send to the CRM");
 }
 
 // Search and AI crawlers are welcome everywhere except the admin tool and API.

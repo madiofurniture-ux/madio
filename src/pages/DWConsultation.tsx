@@ -16,7 +16,7 @@ import {
 import { usePageMeta } from "../hooks/usePageMeta";
 import { breadcrumbJsonLd } from "../lib/seo";
 import { DWPageHero } from "../components/dw/DWUI";
-import { deliverEnquiry, enquiryConfigured } from "../lib/enquiry";
+import { deliverEnquiry } from "../lib/enquiry";
 
 // The opening schedule mirrors the line format of Madio's own D&W quotations
 // in the CRM (typology, specification, W × H mm, sft = W×H/90,000, qty), so
@@ -124,7 +124,7 @@ export const DWConsultation: React.FC = () => {
   });
   const [interests, setInterests] = useState<string[]>([...new Set(initialInterests)]);
   const [rows, setRows] = useState<OpeningRow[]>([]);
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "fallback" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   const set = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
@@ -168,17 +168,10 @@ export const DWConsultation: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!enquiryConfigured()) {
-      // No lead endpoint configured: never pretend it was sent. Offer email
-      // and WhatsApp with the full brief instead.
-      setStatus("fallback");
-      return;
-    }
     setStatus("sending");
     try {
-      // Same Google Apps Script endpoint and core fields as the main contact
-      // form (name, email, subject, interestedIn, message), plus the project
-      // fields individually for the sheet.
+      // Same core fields as the main contact form (name, email, subject,
+      // interestedIn, message), plus the project fields individually.
       const result = await deliverEnquiry({
         name: form.name,
         email: form.email,
@@ -261,13 +254,11 @@ export const DWConsultation: React.FC = () => {
                   The Madio Doors & Windows team will contact you. If you have drawings, email them to {DW_EMAIL} with your name in the subject.
                 </p>
               </div>
-            ) : status === "fallback" || status === "error" ? (
+            ) : status === "error" ? (
               <div className="py-10" role="alert">
                 <h2 className="text-2xl font-serif font-light text-[#121212] mb-3">Send your brief by email or WhatsApp</h2>
                 <p className="text-sm text-[#6B6B6B] font-light leading-relaxed mb-8 max-w-xl">
-                  {status === "error"
-                    ? "We could not send the form just now. Your brief is ready below; send it by email or WhatsApp and nothing is lost."
-                    : "Online submission is not available right now. Your brief is ready below; send it by email or WhatsApp and nothing is lost."}
+                  We could not send the form just now. Your brief is ready below; send it by email or WhatsApp and nothing is lost.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 mb-8">
                   <a href={mailto} className="inline-flex items-center justify-center gap-2 px-8 py-4 text-xs uppercase tracking-[0.25em] font-sans font-medium bg-[#C5A059] text-white hover:bg-[#121212] transition-colors">

@@ -46,7 +46,7 @@ import {
 import { usePageMeta } from "../hooks/usePageMeta";
 import { Eyebrow, Hatch } from "../components/dw/DWUI";
 import dwLogoOfficial from "../assets/brand/madio-doors-windows-logo-gold.webp";
-import { deliverEnquiry, enquiryConfigured } from "../lib/enquiry";
+import { deliverEnquiry } from "../lib/enquiry";
 
 const PHONE_DISPLAY = "+91 99486 01899";
 const PHONE_TEL = "tel:+919948601899";
@@ -188,7 +188,7 @@ const EnquiryForm: React.FC<{
   onRequirement: (v: string) => void;
 }> = ({ idPrefix, placement, requirement, onRequirement }) => {
   const [form, setForm] = useState({ name: "", phone: "", location: "", stage: "" });
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "fallback" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const id = (f: string) => `${idPrefix}-${f}`;
 
   const set = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
@@ -204,11 +204,6 @@ const EnquiryForm: React.FC<{
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!enquiryConfigured()) {
-      // No lead endpoint configured: never pretend it was sent.
-      setStatus("fallback");
-      return;
-    }
     setStatus("sending");
     // Read at submit time: the ad-click parameters are on the landing URL.
     const params = new URLSearchParams(window.location.search);
@@ -218,7 +213,7 @@ const EnquiryForm: React.FC<{
       if (v) tracking[k] = v.slice(0, 200);
     });
     try {
-      // Same Apps Script endpoint and core fields as the consultation form,
+      // Same endpoint and core fields as the consultation form,
       // plus the ad-click parameters for campaign attribution.
       const result = await deliverEnquiry({
         name: form.name,
@@ -267,12 +262,12 @@ const EnquiryForm: React.FC<{
     );
   }
 
-  if (status === "fallback" || status === "error") {
+  if (status === "error") {
     return (
       <div className="py-2" role="alert">
         <h3 className="text-xl font-serif font-light text-[#121212] mb-3">Send your enquiry on WhatsApp or email</h3>
         <p className="text-sm text-[#6B6B6B] font-light leading-relaxed mb-6">
-          {status === "error" ? "We could not send the form just now." : "Online submission is not available right now."} Your details are ready below, so nothing is lost.
+          We could not send the form just now. Your details are ready below, so nothing is lost.
         </p>
         <div className="flex flex-col gap-3 mb-5">
           <a
