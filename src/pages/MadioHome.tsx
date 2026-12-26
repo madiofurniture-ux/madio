@@ -357,12 +357,12 @@ export const MadioHome: React.FC = () => {
             />
           </div>
           <div className="lg:col-span-6 reveal-on-scroll">
-            <Eyebrow>For architects &amp; interior designers</Eyebrow>
-            <h2 className={`${H2} mt-6 text-brand-black`}>Specify three trades with one partner.</h2>
+            <Eyebrow>Grow and let grow · For architects &amp; interior designers</Eyebrow>
+            <h2 className={`${H2} mt-6 text-brand-black`}>We grow when you grow.</h2>
             <p className={`${BODY} mt-6`}>
-              Register your studio for project support across all three brands: private consultations for you and your
-              client, MAP mock-up boards to judge in your own light, and door and window systems recommended opening by
-              opening, with drawings for approval.
+              Specify three trades with one partner. Your design leads, and we help it reach the site the way you drew
+              it: private consultations for you and your client, MAP mock-up boards to judge in your own light, and door
+              and window systems recommended opening by opening, with drawings for approval.
             </p>
             <ul className="mt-8 space-y-3 text-sm text-brand-black font-light">
               {[
@@ -377,8 +377,8 @@ export const MadioHome: React.FC = () => {
               ))}
             </ul>
             <div className="mt-10 flex flex-col sm:flex-row gap-3">
-              <Link to="/architects" className={btn.primary}>
-                The trade programme <ArrowRight size={13} aria-hidden="true" />
+              <Link to="/architects#grow" className={btn.primary}>
+                Grow and let grow <ArrowRight size={13} aria-hidden="true" />
               </Link>
               <Link to="/architects#register" className={btn.secondary}>
                 Register your studio

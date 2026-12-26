@@ -5,14 +5,15 @@ import { usePageMeta } from "../hooks/usePageMeta";
 import { absoluteUrl, breadcrumbJsonLd, faqJsonLd } from "../lib/seo";
 import { sustainabilityFaqs } from "../data/faqs";
 import { FaqSection } from "../components/FaqSection";
-import { SUSTAINABILITY_PILLARS } from "../data/story";
+import { GREEN_CHOICES, SUSTAINABILITY_PILLARS } from "../data/story";
 import { whatsappLink } from "../data/business";
 import heroImg from "../assets/core/sustainability-hallway.webp";
 import limeImg from "../assets/core/sustainability-cimento.webp";
 import { CONTAINER, PageHero, btn } from "../components/core/ui";
 
-// Our sustainability vision. "Where we stand today" repeats published product
-// facts only (see SUSTAINABILITY_PILLARS in src/data/story.ts).
+// Green building and sustainability. "Where we stand today" and "Green choices,
+// space by space" repeat published product facts only (see
+// SUSTAINABILITY_PILLARS and GREEN_CHOICES in src/data/story.ts).
 //
 // MADIO's own commitments (goals, dates, certifications) have not been
 // supplied yet. Add them to COMMITMENTS below once the owner confirms them;
@@ -22,8 +23,8 @@ const COMMITMENTS: { goal: string; by?: string; detail?: string }[] = [];
 
 export const Sustainability: React.FC = () => {
   usePageMeta(
-    "Sustainability at MADIO | Durable Aluminium Systems and Low-VOC Finishes",
-    "MADIO's sustainability vision: recyclable aluminium door and window systems that do not rust, warp or fade, low and zero-VOC Madio Architectural Plasters finishes, and furniture, finishes and openings chosen to last.",
+    "Green Building & Sustainability | Eco-Friendly Finishes and Aluminium Windows | MADIO",
+    "Green, environment-friendly choices from MADIO in Hyderabad: zero and low-VOC Madio Architectural Plasters finishes, breathable lime finishes, renovation over existing tiles, and recyclable, non-combustible aluminium windows and doors built to last.",
     {
       jsonLd: [
         breadcrumbJsonLd([
@@ -33,9 +34,16 @@ export const Sustainability: React.FC = () => {
         {
           "@context": "https://schema.org",
           "@type": "WebPage",
-          name: "Sustainability at MADIO",
+          name: "Green building and sustainability at MADIO",
           url: absoluteUrl("/sustainability"),
           about: { "@id": absoluteUrl("/#organization") },
+          keywords: "green building, eco-friendly wall finishes, low-VOC plaster, zero-VOC, breathable lime finish, recyclable aluminium windows, Hyderabad",
+          hasPart: GREEN_CHOICES.map((c) => ({
+            "@type": "WebPageElement",
+            name: `${c.space}: ${c.choice}`,
+            description: c.why,
+            url: absoluteUrl(c.link.to),
+          })),
         },
         faqJsonLd(sustainabilityFaqs),
       ],
@@ -45,16 +53,17 @@ export const Sustainability: React.FC = () => {
   return (
     <div className="bg-warm-white">
       <PageHero
-        eyebrow="Our sustainability vision"
+        eyebrow="Green building · Sustainability"
         title={
           <>
-            Made to last, <span className="italic text-brand-gold">chosen with care.</span>
+            Greener spaces, <span className="italic text-brand-gold">built to last.</span>
           </>
         }
         intro={
           <p>
-            Longevity comes first: door and window systems built for decades of service, wall finishes with published VOC
-            ratings, and furniture worth keeping. Below is what is already true of what we make, product by product.
+            The greenest material is the one you never have to replace. We start there: door and window systems built
+            for decades of service, wall finishes with published VOC ratings, and finishes that renew a room without
+            tearing it out. Below is what is already true of what we make, and how to specify it, space by space.
           </p>
         }
         image={heroImg}
@@ -89,6 +98,39 @@ export const Sustainability: React.FC = () => {
                     {p.link.label} <ArrowUpRight size={12} />
                   </Link>
                 )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Green choices, space by space */}
+      <section id="choices" className="bg-white border-t border-[#EBE8E2] py-20 lg:py-28">
+        <div className={CONTAINER}>
+          <span className="text-[11px] tracking-[0.3em] uppercase font-sans font-medium block mb-5 text-brand-gold">
+            Specify greener
+          </span>
+          <h2 className="text-4xl md:text-5xl font-serif font-light text-[#121212] leading-[1.1] max-w-3xl">
+            Green choices, <span className="italic text-[#C5A059]">space by space.</span>
+          </h2>
+          <p className="mt-6 max-w-2xl text-sm md:text-base text-[#6B6B6B] font-light leading-relaxed">
+            A quick guide for architects, interior designers and homeowners. Each choice links to the product page with
+            its full specification.
+          </p>
+          <ul className="mt-12 divide-y divide-[#EBE8E2] border-y border-[#EBE8E2]">
+            {GREEN_CHOICES.map((c) => (
+              <li key={c.space} className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-6 md:items-baseline">
+                <span className="md:col-span-3 text-[11px] tracking-[0.2em] uppercase font-sans font-medium text-[#6B6B6B]">
+                  {c.space}
+                </span>
+                <span className="md:col-span-3 font-serif text-xl font-light text-[#121212]">{c.choice}</span>
+                <p className="md:col-span-4 text-sm text-[#6B6B6B] font-light leading-relaxed">{c.why}</p>
+                <Link
+                  to={c.link.to}
+                  className="md:col-span-2 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] font-sans font-medium text-[#C5A059] hover:text-[#121212] md:justify-end"
+                >
+                  {c.link.label} <ArrowUpRight size={12} />
+                </Link>
               </li>
             ))}
           </ul>
@@ -135,6 +177,13 @@ export const Sustainability: React.FC = () => {
                 <MessageCircle size={13} /> WhatsApp
               </a>
             </div>
+            <p className="mt-8 text-sm text-[#6B6B6B] font-light leading-relaxed">
+              We work with architects and interior designers on a simple idea: grow and let grow.{" "}
+              <Link to="/architects#grow" className="text-[#121212] underline underline-offset-4 decoration-[#C5A059]/60 hover:text-[#C5A059]">
+                See what that means for your studio
+              </Link>
+              .
+            </p>
           </div>
         </div>
       </section>
@@ -167,7 +216,7 @@ export const Sustainability: React.FC = () => {
         eyebrow="Good questions"
         title={
           <>
-            Sustainability, <span className="italic text-[#C5A059]">answered plainly.</span>
+            Green building, <span className="italic text-[#C5A059]">answered plainly.</span>
           </>
         }
       />

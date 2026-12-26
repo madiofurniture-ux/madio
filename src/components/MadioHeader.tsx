@@ -90,6 +90,7 @@ const DIVISIONS: Division[] = [
 const GROUP_LINKS: SubLink[] = [
   { path: "/about", label: "About" },
   { path: "/architects", label: "Architects" },
+  { path: "/sustainability", label: "Green Building" },
   { path: "/visit", label: "Visit" },
   { path: "/contact", label: "Contact" },
 ];
@@ -320,7 +321,7 @@ export const MadioHeader: React.FC = () => {
               { path: "/about", label: "About MADIO" },
               { path: "/architects", label: "For Architects & Designers" },
               { path: "/visit", label: "Visit the Experience Center" },
-              { path: "/sustainability", label: "Sustainability" },
+              { path: "/sustainability", label: "Green Building & Sustainability" },
               { path: "/contact", label: "Contact" },
             ].map((l) => (
               <li key={l.path}>

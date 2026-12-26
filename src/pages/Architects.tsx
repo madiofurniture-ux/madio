@@ -13,6 +13,7 @@ import mapImg from "../assets/map-sites/showroom-mirrors.webp";
 import heroImg from "../assets/map-sites/showroom-raking-light.webp";
 import dwImg from "../assets/dw2026/slidefold.webp";
 import { BROCHURE_NOTE, BROCHURE_URL } from "../lib/brochure";
+import { GROW_TOGETHER } from "../data/story";
 import { CONTAINER, PageHero, btn } from "../components/core/ui";
 
 const BRAND_IMAGES: Record<string, { src: string; alt: string; next: { label: string; to: string } }> = {
@@ -117,7 +118,7 @@ const RESOURCES: { title: string; note: string; file?: string; to?: string }[] =
 export const Architects: React.FC = () => {
   usePageMeta(
     "For Architects & Interior Designers | MADIO Hyderabad Trade Programme",
-    "Specify furniture, Madio Architectural Plasters (microcement, Venetian plaster) and aluminium doors and windows from one Hyderabad partner. Client visits at the Kondapur Experience Center, sample boards couriered across India, project quotes.",
+    "Grow and let grow: specify furniture, Madio Architectural Plasters (microcement, Venetian plaster) and aluminium doors and windows from one Hyderabad partner, with client visits at the Kondapur Experience Center, sample boards couriered across India and trade partner terms.",
     {
       jsonLd: [
         breadcrumbJsonLd([
@@ -170,6 +171,38 @@ export const Architects: React.FC = () => {
         }
       />
 
+      {/* Grow and let grow */}
+      <section id="grow" className="bg-white border-b border-[#EBE8E2] py-20 lg:py-28 scroll-mt-24">
+        <div className={`${CONTAINER} grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16`}>
+          <div className="lg:col-span-5">
+            <span className="text-[11px] tracking-[0.3em] uppercase font-sans font-medium block mb-5 text-brand-gold">
+              {GROW_TOGETHER.eyebrow}
+            </span>
+            <h2 className="text-4xl md:text-5xl font-serif font-light text-[#121212] leading-[1.1]">
+              We grow <span className="italic text-[#C5A059]">when you grow.</span>
+            </h2>
+            <p className="mt-6 text-sm md:text-base text-[#6B6B6B] font-light leading-relaxed">{GROW_TOGETHER.intro}</p>
+            <div className="mt-8 flex flex-col sm:flex-row gap-3">
+              <a href="#register" className={btn.primary}>
+                Grow with us <ArrowRight size={12} aria-hidden="true" />
+              </a>
+              <Link to="/sustainability" className={btn.secondary}>
+                How we build green
+              </Link>
+            </div>
+          </div>
+          <ul className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#EBE8E2] border border-[#EBE8E2] self-start">
+            {GROW_TOGETHER.points.map((p, i) => (
+              <li key={p.title} className="bg-[#F4F1EA] p-8 reveal-on-scroll">
+                <span className="text-[10px] font-mono text-[#C5A059] block mb-3">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="text-xl font-serif font-light text-[#121212] mb-2">{p.title}</h3>
+                <p className="text-sm text-[#6B6B6B] font-light leading-relaxed">{p.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Three brands to specify */}
       <section className="py-20 lg:py-28">
         <div className={CONTAINER}>
@@ -217,10 +250,6 @@ export const Architects: React.FC = () => {
             <p className="mt-6 text-sm text-[#6B6B6B] font-light leading-relaxed">
               Specify a whole space with one partner. The same small team follows your project from the first client
               visit to the day the keys are handed over, so nothing is lost between vendors.
-            </p>
-            <p className="mt-4 text-sm text-[#6B6B6B] font-light leading-relaxed">
-              Architects and designers who introduce clients to MADIO are recognised under our trade partner terms,
-              which we share when you register.
             </p>
           </div>
           <ol className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-px bg-[#EBE8E2] border border-[#EBE8E2]">

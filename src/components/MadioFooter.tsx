@@ -47,7 +47,7 @@ const columns: { title: string; links: { label: string; to: string }[] }[] = [
       { label: "About MADIO", to: "/about" },
       { label: "For Architects & Designers", to: "/architects" },
       { label: "Visit the Experience Center", to: "/visit" },
-      { label: "Sustainability", to: "/sustainability" },
+      { label: "Green Building", to: "/sustainability" },
       { label: "Contact", to: "/contact" },
     ],
   },
