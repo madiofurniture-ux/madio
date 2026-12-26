@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin, MessageCircle, Phone } from "lucide-react";
 import { getProductById, isFurnitureCategoryId } from "../data/furniture";
 import type { FurnitureProduct } from "../data/furniture";
+import { furnitureDescription } from "../data/furnitureDescriptions";
 import { PHONES, whatsappLink } from "../data/business";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { cld, responsiveImg } from "../lib/image";
@@ -26,6 +27,21 @@ import {
 
 const RELATED_COUNT = 4;
 
+/** The written description for a product, or "" where there isn't one yet. */
+const descriptionOf = (p: FurnitureProduct) => p.description?.trim() || furnitureDescription(p.sku);
+
+/** Search snippet: as many whole sentences as fit, then the name, code and place. */
+function searchDescription(p: FurnitureProduct, text: string): string {
+  const tail = `${hasName(p) ? `${p.name} (${p.sku})` : productTitle(p)}, Madio Furniture, Hyderabad.`;
+  const [first, ...rest] = text.replace(/\.$/, "").split(". ").map((t) => `${t}.`);
+  let out = first;
+  for (const sentence of rest) {
+    if (`${out} ${sentence} ${tail}`.length > 165) break;
+    out = `${out} ${sentence}`;
+  }
+  return `${out} ${tail}`;
+}
+
 function metaFor(p: FurnitureProduct) {
   const cat = getCategory(p.category);
   const title = productTitle(p);
@@ -33,9 +49,10 @@ function metaFor(p: FurnitureProduct) {
   const image = cld(p.images[0], 1200);
   const material = p.specs.material ? cleanSpecText(p.specs.material) : "";
   const dimensions = p.specs.dimensions ? cleanSpecText(p.specs.dimensions) : "";
-  const description =
-    p.description?.trim() ||
-    `${title}${hasName(p) ? ` (code ${p.sku})` : ""} from Madio Furniture, Hyderabad.${material ? ` Material: ${material}.` : ""}${
+  const written = descriptionOf(p);
+  const description = written
+    ? searchDescription(p, written)
+    : `${title}${hasName(p) ? ` (code ${p.sku})` : ""} from Madio Furniture, Hyderabad.${material ? ` Material: ${material}.` : ""}${
       dimensions ? ` Size: ${dimensions}.` : ""
     } See it at the Experience Center in Kondapur or enquire for options and a quotation.`;
   return {
@@ -52,7 +69,7 @@ function metaFor(p: FurnitureProduct) {
           mpn: p.sku,
           url: absoluteUrl(path),
           ...(image ? { image: absoluteUrl(image) } : {}),
-          description,
+          description: written || description,
           ...(material ? { material } : {}),
           ...(cat ? { category: cat.name } : {}),
           brand: { "@type": "Brand", name: "Madio Furniture" },
@@ -88,6 +105,7 @@ export const FurnitureProductDetail: React.FC = () => {
   const cat = getCategory(category);
   const title = productTitle(product);
   const rows = specRows(product);
+  const description = descriptionOf(product);
   const url = absoluteUrl(productPath(product));
   const activeIndex = active.id === product.id ? Math.min(active.i, Math.max(0, product.images.length - 1)) : 0;
   const mainImg = product.images[activeIndex];
@@ -185,8 +203,8 @@ export const FurnitureProductDetail: React.FC = () => {
               <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-brand-grey">
                 Reference code <span className="ml-2 font-mono text-sm normal-case tracking-wider text-brand-black">{product.sku}</span>
               </p>
-              {product.description?.trim() && (
-                <p className="mt-6 text-base md:text-lg leading-relaxed text-brand-grey">{product.description}</p>
+              {description && (
+                <p className="mt-6 text-base md:text-lg leading-relaxed text-brand-grey">{description}</p>
               )}
 
               {rows.length > 0 ? (
